@@ -38,7 +38,7 @@
   const pin = (o, klasa) => {
     const [x, y] = MAPA.naMapie(o.szer, o.dl), lewo = o.podpis === "l";
     return `<g class="${klasa}" ${o.id ? `data-id="${o.id}"` : ""} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-      <circle class="pole" r="30"/><circle class="kropka" r="8"/>
+      <circle class="pole" r="30"/><circle class="kropka" r="${klasa === "stolica" ? 14 : 8}"/>
       <text x="${lewo ? -16 : 16}" y="7" text-anchor="${lewo ? "end" : "start"}">${esc(o.nazwa)}</text></g>`;
   };
   const [mx, my] = MAPA.naMapie(45.464, 9.190);

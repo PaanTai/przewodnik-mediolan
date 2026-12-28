@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Przewodnik po Mediolanie i okolicy: co zobaczyć, gdzie pospacerować, co zjeść i dokąd pojechać na jeden dzień.">
 <meta name="theme-color" content="#0b0907">
+<link rel="icon" href="img/ikona.png">
+<link rel="apple-touch-icon" href="img/ikona.png">
+<meta name="apple-mobile-web-app-title" content="Mediolan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;600&display=swap">
@@ -38,9 +41,12 @@
     <button type="button" id="lokalizuj">Udostępnij lokalizację</button>
   </div>
   <div class="uklad">
-    <div class="ramka-mapy">
-      <div id="mapa-miejsc"></div>
-      <div id="karta" hidden></div>
+    <div>
+      <div class="ramka-mapy">
+        <div id="mapa-miejsc"></div>
+        <div id="karta" hidden></div>
+      </div>
+      <p class="podpowiedz">Mapę przesuwasz i przybliżasz dwoma palcami.</p>
     </div>
     <div>
       <h3 id="tytul-listy">Miejsca w przewodniku</h3>

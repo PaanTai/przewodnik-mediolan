@@ -148,18 +148,23 @@
     if (pierwszy) wysrodkuj();
     pokazListe(); pokazKarte(); sprawdzMiejsca();
   };
+  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const JAK_ODBLOKOWAC = IOS ? "Otwórz Ustawienia, Prywatność i ochrona, Usługi lokalizacji i zezwól na nią swojej przeglądarce. Potem odśwież stronę."
+    : /Android/.test(navigator.userAgent) ? "Dotknij ikony obok adresu strony, wejdź w Uprawnienia i włącz lokalizację. Sprawdź też, czy jest włączona w telefonie."
+    : "Zezwól na nią w ustawieniach strony (ikona obok adresu) i spróbuj ponownie.";
   const nieMa = b => {
     if (b.code === 1) {
       navigator.geolocation.clearWatch(obserwacja); obserwacja = null; ja = null;
       mapa?.ja(null); pokazListe(); pokazKarte();
-      stan("Przeglądarka blokuje lokalizację. Zezwól na nią w ustawieniach tej strony (ikona obok adresu) i spróbuj ponownie.", "Spróbuj ponownie");
+      stan(`Lokalizacja jest zablokowana. ${JAK_ODBLOKOWAC}`, "Spróbuj ponownie");
     } else if (!ja) stan("Nie udało się ustalić, gdzie jesteś. Sprawdź, czy telefon ma włączoną lokalizację.", "Spróbuj ponownie");
   };
+  const OPCJE = { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 };
   const lokalizuj = () => {
     if (!navigator.geolocation) return stan("Ta przeglądarka nie obsługuje lokalizacji.", "Spróbuj ponownie");
     if (obserwacja !== null) navigator.geolocation.clearWatch(obserwacja);
     stan("Ustalam, gdzie jesteś…", "Spróbuj ponownie");
-    obserwacja = navigator.geolocation.watchPosition(jestem, nieMa, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+    obserwacja = navigator.geolocation.watchPosition(jestem, nieMa, OPCJE);
   };
   $("#lokalizuj").addEventListener("click", () => ja ? (wPoblizu() ? wysrodkuj() : mapa?.pokaz(MEDIOLAN, 13)) : lokalizuj());
 
@@ -167,7 +172,14 @@
   const zgoda = $("#zgoda");
   $("#zgoda-tak").addEventListener("click", () => { zgoda.close(); lokalizuj(); });
   $("#zgoda-nie").addEventListener("click", () => zgoda.close());
-  zgoda.showModal();
+  if (zgoda.showModal) zgoda.showModal(); else zgoda.remove(); // bardzo stare przeglądarki: zostaje przycisk przy mapie
+
+  // Telefon usypia lokalizację w tle, więc po powrocie na stronę włączamy ją od nowa.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden || obserwacja === null) return;
+    navigator.geolocation.clearWatch(obserwacja);
+    obserwacja = navigator.geolocation.watchPosition(jestem, nieMa, OPCJE);
+  });
 
   // ── „Jesteś na miejscu. Odhaczyć?” ──
   const sprawdzMiejsca = () => {
