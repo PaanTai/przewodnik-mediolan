@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ruch.css">
 </head>
 <body>
 <a class="pomin" href="#miejsca">Przejdź do treści</a>
@@ -22,16 +23,26 @@
   <nav aria-label="Główna nawigacja">
     <a href="#gdzie-jestem">Gdzie jestem?</a><a href="#miejsca">Miejsca</a><a href="#plan">Plan</a><a href="#dzielnice">Dzielnice</a><a href="#jedzenie">Jedzenie</a><a href="#okolica">Okolica</a><a href="#transport">Transport</a><a href="#praktyczne">Praktyczne</a>
   </nav>
+  <div id="postep-strony" aria-hidden="true"></div>
 </header>
 
 <main>
 <section id="start">
-  <div>
-    <h1>Mediolan i okolice</h1>
+  <div class="scena" aria-hidden="true">
+    <div class="gwiazdy"></div><div class="gwiazdy pozniej"></div>
+    <div class="ksiezyc" data-glebia=".28"></div>
+    <div class="dachy dalsze" data-glebia=".2"></div>
+    <div class="katedra" data-glebia=".1"><div class="blask"></div><img src="img/duomo.svg" alt="" width="900" height="855"></div>
+    <div class="dachy"></div>
+    <div class="golebie"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="plac"></div>
+    <img class="tramwaj" src="img/tramwaj.svg" alt="" width="420" height="150">
+  </div>
+  <div class="powitanie">
+    <h1><span><b>Mediolan</b></span> <span><b>i okolice</b></span></h1>
     <p>Przewodnik na weekend i trochę dłużej. Najważniejsze miejsca, gotowy plan na dwa dni, lokalna kuchnia i sześć wycieczek pociągiem za miasto.</p>
     <p class="przyciski"><a href="#miejsca">Zobacz miejsca</a><a href="#okolica">Wycieczki za miasto</a></p>
   </div>
-  <img src="img/duomo.svg" alt="Fasada katedry Duomo w Mediolanie nocą" width="1000" height="1000">
 </section>
 
 <section id="gdzie-jestem">
@@ -156,8 +167,10 @@
 <script src="js/ustawienia.js"></script>
 <script src="js/mapa.js"></script>
 <script src="js/dane.js"></script>
+<script src="js/rysunki.js"></script>
 <script src="js/zwiedzone.js"></script>
 <script src="js/app.js"></script>
 <script src="js/gdzie-jestem.js"></script>
+<script src="js/ruch.js"></script>
 </body>
 </html>

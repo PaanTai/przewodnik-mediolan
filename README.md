@@ -8,13 +8,15 @@ Strona HTML w czarno-złotej oprawie: Mediolan i wycieczki po okolicy. Zwykły H
 | --- | --- |
 | `js/dane.js` | Cała treść: miejsca, plan, dzielnice, jedzenie, wycieczki, lotniska. Tu dodajesz nowe wpisy. |
 | `css/style.css` | Wygląd. Kolory są na samej górze pliku. |
+| `css/ruch.css`, `js/ruch.js` | Scena na początku strony, animacje i przejścia. |
+| `js/rysunki.js` | Rysunki miejsc w arkadach. |
 | `index.html` | Układ strony i teksty praktyczne. |
 | `js/app.js` | Składa stronę z treści. |
 | `js/ustawienia.js` | Klucz do Map Google. |
 | `js/gdzie-jestem.js` | Zakładka „Gdzie jestem?”: mapa, lokalizacja, pytanie o odhaczenie. |
 | `js/zwiedzone.js` | Zapamiętuje odhaczone miejsca w przeglądarce. |
 | `js/mapa.js` | Jeziora, rzeki i granica na mapie (Natural Earth, domena publiczna). |
-| `img/duomo.svg` | Rysunek katedry. |
+| `img/` | Katedra, tramwaj, dachy i ikona strony. |
 
 ## Mapy Google
 

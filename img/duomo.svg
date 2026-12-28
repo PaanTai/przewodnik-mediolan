@@ -1,19 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Fasada katedry Duomo w Mediolanie nocą">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 55 900 855" role="img" aria-label="Fasada katedry Duomo w Mediolanie nocą">
 <defs><linearGradient id="k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6c26a"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
 <linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6524"/><stop offset="1" stop-color="#513812"/></linearGradient>
-<radialGradient id="s" cy=".55"><stop offset="0" stop-color="#6b4a14"/><stop offset=".55" stop-color="#33230b"/><stop offset="1" stop-color="#0b0907"/></radialGradient>
-<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3410"/><stop offset="1" stop-color="#0b0907"/></linearGradient></defs>
-<circle cx="500" cy="560" r="500" fill="url(#s)"/>
-<circle cx="120" cy="190" r="2" fill="#f4dc98"/>
-<circle cx="210" cy="90" r="1.6" fill="#f4dc98"/>
-<circle cx="300" cy="220" r="1.5" fill="#f4dc98"/>
-<circle cx="720" cy="120" r="2" fill="#f4dc98"/>
-<circle cx="840" cy="230" r="1.6" fill="#f4dc98"/>
-<circle cx="900" cy="120" r="1.4" fill="#f4dc98"/>
-<circle cx="60" cy="330" r="1.5" fill="#f4dc98"/>
-<circle cx="640" cy="60" r="1.4" fill="#f4dc98"/>
-<circle cx="390" cy="110" r="1.4" fill="#f4dc98"/>
-<circle cx="950" cy="340" r="1.6" fill="#f4dc98"/>
+
+</defs>
+
 <path fill="#7d5b20" d="M165 640V583L175 490V640Z"/><path fill="#4d3611" d="M185 640V583L175 490V640Z"/><path fill="#f4dc98" d="M160.6 583h28.8v3h-28.8Z"/><circle cx="175" cy="487" r="2.6" fill="#f4dc98"/>
 <path fill="#7d5b20" d="M215 640V567.8L225 450V640Z"/><path fill="#4d3611" d="M235 640V567.8L225 450V640Z"/><path fill="#f4dc98" d="M210.6 567.8h28.8v3h-28.8Z"/><circle cx="225" cy="447" r="2.6" fill="#f4dc98"/>
 <path fill="#7d5b20" d="M275 640V550.7L285 405V640Z"/><path fill="#4d3611" d="M295 640V550.7L285 405V640Z"/><path fill="#f4dc98" d="M270.6 550.7h28.8v3h-28.8Z"/><circle cx="285" cy="402" r="2.6" fill="#f4dc98"/>
@@ -110,14 +100,5 @@
 <path fill="#f7e3a8" d="M841 697h38v5h-38Z"/><path fill="#6b4914" d="M855 713h10v34h-10Z"/>
 <path fill="#f7e3a8" d="M841 769h38v5h-38Z"/><path fill="#6b4914" d="M855 785h10v34h-10Z"/>
 <path fill="#e3bd62" d="M846 585V533.7L860 450V585Z"/><path fill="#a87a26" d="M874 585V533.7L860 450V585Z"/><path fill="#f4dc98" d="M839.8 533.7h40.3v3h-40.3Z"/><circle cx="860" cy="447" r="2.6" fill="#f4dc98"/>
-<path fill="#f0d48a" d="M112 890H888V900H112Z"/><path fill="#a87a26" d="M96 900H904V910H96Z"/><path fill="url(#p)" d="M0 910H1000V1000H0Z"/>
-<path fill="#080604" d="M75 938l2-18h6l2 18Z"/><circle cx="80" cy="915" r="4" fill="#080604"/>
-<path fill="#080604" d="M91 938l2-16h6l2 16Z"/><circle cx="96" cy="917" r="4" fill="#080604"/>
-<path fill="#080604" d="M245 938l2-20h6l2 20Z"/><circle cx="250" cy="913" r="4" fill="#080604"/>
-<path fill="#080604" d="M415 938l2-19h6l2 19Z"/><circle cx="420" cy="914" r="4" fill="#080604"/>
-<path fill="#080604" d="M431 938l2-17h6l2 17Z"/><circle cx="436" cy="916" r="4" fill="#080604"/>
-<path fill="#080604" d="M605 938l2-20h6l2 20Z"/><circle cx="610" cy="913" r="4" fill="#080604"/>
-<path fill="#080604" d="M700 938l2-18h6l2 18Z"/><circle cx="705" cy="915" r="4" fill="#080604"/>
-<path fill="#080604" d="M900 938l2-19h6l2 19Z"/><circle cx="905" cy="914" r="4" fill="#080604"/>
-<path fill="#080604" d="M915 938l2-17h6l2 17Z"/><circle cx="920" cy="916" r="4" fill="#080604"/>
+<path fill="#f0d48a" d="M112 890H888V900H112Z"/><path fill="#a87a26" d="M96 900H904V910H96Z"/>
 </svg>

@@ -7,14 +7,13 @@
 
   // Miejsca i filtry
   const pokazMiejsca = rodzaj => {
-    $("#lista-miejsc").innerHTML = MIEJSCA.filter(m => rodzaj === "wszystkie" || m.rodzaj === rodzaj).map(m => `
-      <li>
-        <h3>${esc(m.nazwa)}</h3>
-        ${Zwiedzone.przycisk(m.id)}
-        <p class="metro">${esc(m.metro)}</p>
-        <p>${esc(m.opis)}</p>
+    $("#lista-miejsc").innerHTML = MIEJSCA.filter(m => rodzaj === "wszystkie" || m.rodzaj === rodzaj).map((m, i) => `
+      <li data-miejsce="${m.id}" class="${Zwiedzone.ma(m.id) ? "byl" : ""}" style="--i:${i}">
+        <div class="arkada" aria-hidden="true"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">${RYSUNKI[m.id] || RYSUNKI.domyslny}</svg><span class="pieczatka">Visitato<small>Milano</small></span></div>
+        <div class="naglowek"><h3>${esc(m.nazwa)}</h3><p class="metro">${esc(m.metro)}</p>${Zwiedzone.przycisk(m.id)}</div>
+        <div class="tresc"><p>${esc(m.opis)}</p>
         <p class="rada">${m.pilne ? "<strong>Zarezerwuj wcześniej.</strong> " : ""}${esc(m.rada)}</p>
-        <p class="linki">${zewn(mapy(m.nazwa + ", Milano"), "Pokaż na mapie")}${m.www ? zewn(m.www, "Oficjalna strona") : ""}</p>
+        <p class="linki">${zewn(mapy(m.nazwa + ", Milano"), "Pokaż na mapie")}${m.www ? zewn(m.www, "Oficjalna strona") : ""}</p></div>
       </li>`).join("");
   };
   pokazMiejsca("wszystkie");
@@ -22,8 +21,16 @@
     const b = e.target.closest("button");
     if (!b) return;
     document.querySelectorAll("#filtry button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("#lista-miejsc").classList.add("zmiana");
     pokazMiejsca(b.dataset.rodzaj);
   });
+
+  // Pieczątka na rysunku po odhaczeniu
+  document.addEventListener("zwiedzone", () => document.querySelectorAll("[data-miejsce]").forEach(li => {
+    const jest = Zwiedzone.ma(li.dataset.miejsce);
+    li.classList.toggle("stempel", jest && (li.classList.contains("stempel") || !li.classList.contains("byl")));
+    li.classList.toggle("byl", jest);
+  }));
 
   $("#dni").innerHTML = PLAN.map(d => `
     <article><h3>${esc(d.dzien)}</h3><p>${esc(d.tytul)}</p>
@@ -44,10 +51,11 @@
   const [mx, my] = MAPA.naMapie(45.464, 9.190);
   $("#mapa").innerHTML = `
     <path class="rzeki" d="${MAPA.rzeki}"/><path class="jeziora" d="${MAPA.jeziora}"/><path class="granica" d="${MAPA.granica}"/>
-    ${OKOLICA.map(o => { const [x, y] = MAPA.naMapie(o.szer, o.dl); return `<path class="trasa" data-id="${o.id}" d="M${mx} ${my}L${x} ${y}"/>`; }).join("")}
+    ${OKOLICA.map(o => { const [x, y] = MAPA.naMapie(o.szer, o.dl); return `<path class="trasa" pathLength="1" data-id="${o.id}" d="M${mx} ${my}L${x} ${y}"/>`; }).join("")}
     <text class="woda" x="275" y="205" text-anchor="end">Lago Maggiore</text>
     <text class="woda" x="560" y="150">Lago di Como</text>
     <text class="kraj" x="330" y="112" text-anchor="middle">Szwajcaria</text>
+    <circle id="pociag" r="6" cx="${mx}" cy="${my}"/>
     ${pin({ nazwa: "Mediolan", szer: 45.464, dl: 9.190, podpis: "l" }, "stolica")}
     ${OKOLICA.map(o => pin(o, "cel")).join("")}`;
 
@@ -55,6 +63,10 @@
     const o = OKOLICA.find(x => x.id === id);
     document.querySelectorAll("#mapa [data-id]").forEach(e => e.classList.toggle("wybrany", e.dataset.id === id));
     document.querySelectorAll("#cele button").forEach(e => e.setAttribute("aria-pressed", e.dataset.id === id));
+    const [cx, cy] = MAPA.naMapie(o.szer, o.dl);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $("#pociag").animate?.(
+      [{ transform: "translate(0, 0)", opacity: 1 }, { transform: `translate(${cx - mx}px, ${cy - my}px)`, opacity: 1, offset: .9 }, { transform: `translate(${cx - mx}px, ${cy - my}px)`, opacity: 0 }],
+      { duration: 1300, easing: "ease-in-out" });
     $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(o.czas)}</p><p class="skad">Pociągiem ${esc(o.skad)}.</p>
       <p>${esc(o.opis)}</p><p class="rada">${esc(o.rada)}</p>
       <p class="linki">${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;

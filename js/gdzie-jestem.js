@@ -172,7 +172,8 @@
   const zgoda = $("#zgoda");
   $("#zgoda-tak").addEventListener("click", () => { zgoda.close(); lokalizuj(); });
   $("#zgoda-nie").addEventListener("click", () => zgoda.close());
-  if (zgoda.showModal) zgoda.showModal(); else zgoda.remove(); // bardzo stare przeglądarki: zostaje przycisk przy mapie
+  // Chwila na animację początku strony, potem pytanie.
+  if (zgoda.showModal) setTimeout(() => { if (obserwacja === null) zgoda.showModal(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1800); else zgoda.remove(); // bardzo stare przeglądarki: zostaje przycisk przy mapie
 
   // Telefon usypia lokalizację w tle, więc po powrocie na stronę włączamy ją od nowa.
   document.addEventListener("visibilitychange", () => {
