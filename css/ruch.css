@@ -107,8 +107,8 @@ header { box-shadow: 0 3px 14px rgb(80 35 10 / .2); }
 @keyframes uderzenie { 40% { transform: translateY(4px) rotate(-.6deg); } }
 
 /* ── Plan: linia rysuje się przy przewijaniu ── */
-#dni ol { position: relative; border-left-color: var(--zloto-cien); }
-#dni ol::before { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: var(--zloto); transform: scaleY(var(--droga, 1)); transform-origin: top; }
+.dni ol { position: relative; border-left-color: var(--zloto-cien); }
+.dni ol::before { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: var(--zloto); transform: scaleY(var(--droga, 1)); transform-origin: top; }
 
 /* ── Dzielnice jak marmurowe tabliczki ulic ── */
 #lista-dzielnic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }

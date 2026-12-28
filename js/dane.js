@@ -21,7 +21,7 @@ const MIEJSCA = [
     dojazd: [["Tramwaj", "Linia 16, przystanek Santa Maria delle Grazie, tuż przy wejściu."], ["Metro", "M1 Conciliazione albo M1 i M2 Cadorna, potem około 8 min pieszo."], ["Autobus", "Linie 50 i 169, przystanek Via Boccaccio."]],
     zBergamo: [["Pociąg", "RE2 z Bergamo do Milano Centrale, około 50 min, mniej więcej co godzinę, około 6–7 €."], ["Metro", "M2 (zielona) z Centrale do Cadorna, potem około 8 min pieszo."]],
     opis: "Malowidło Leonarda da Vinci w dawnym refektarzu klasztoru Santa Maria delle Grazie. Wchodzi się w małych grupach, najwyżej 40 osób, na 15 minut.",
-    rada: "Rezerwacja jest obowiązkowa dla każdego, także dla niemowląt. Bądź 30 minut przed czasem. W poniedziałki zamknięte.",
+    rada: "Rezerwacja jest obowiązkowa dla każdego, także dla niemowląt. Od 2027 roku bilet kosztuje 25 €, a w każdą środę o 12 dochodzi dodatkowa pula na następny tydzień. Bądź 30 minut przed czasem. W poniedziałki zamknięte.",
     www: "https://cenacolovinciano.org/en/info/", pilne: true },
   { id: "galleria", nazwa: "Galleria Vittorio Emanuele II", szer: 45.4656, dl: 9.1900, promien: 90, rodzaj: "zabytki",
     dojazd: [["Metro", "M1 lub M3, stacja Duomo, potem około 3 min pieszo."], ["Tramwaj", "Linia 1, przystanek Teatro alla Scala, po drugiej stronie pasażu."]],
@@ -81,6 +81,28 @@ const PLAN = [
     ["Obiad", "Coś szybkiego: panzerotto albo michetta"],
     ["Po południu", "Porta Nuova, Bosco Verticale i dzielnica Isola"],
     ["Wieczór", "Navigli o zachodzie słońca"] ] }
+];
+
+// Trzy dni z noclegiem w Bergamo, ułożone pod dni zamknięcia (w poniedziałek muzea są nieczynne)
+const PLAN_BERGAMO = [
+  { dzien: "Niedziela", tytul: "Mediolan", kroki: [
+    ["8:02", "Pociąg z Bergamo, o 8:51 jesteś na Milano Centrale"],
+    ["Rano", "Duomo i tarasy, potem Galleria i plac La Scali"],
+    ["Obiad", "Risotto w Trattoria Masuelli, w niedzielę czynnej tylko w porze obiadu"],
+    ["Po południu", "Ostatnia Wieczerza z rezerwacją, potem Sant’Ambrogio"],
+    ["Pod wieczór", "Navigli. W ostatnią niedzielę miesiąca zacznij od nich, bo stoi tam targ antyków"],
+    ["Powrót", "Pociąg z Milano Centrale cztery minuty po pełnej godzinie"] ] },
+  { dzien: "Poniedziałek", tytul: "Jezioro Como, bo muzea w Mediolanie są zamknięte", kroki: [
+    ["8:02", "Pociąg z Bergamo i przesiadka na Milano Centrale do Como San Giovanni"],
+    ["Przed południem", "Katedra i promenada nad jeziorem"],
+    ["Po południu", "Kolejka do Brunate, 7 minut na punkt widokowy. Po zimowym przeglądzie rusza 1 marca 2027"],
+    ["Wieczór", "Casoncelli w Bergamo. W poniedziałek działa Osteria D’Ambrosio „Da Giuliana” przy Via Broseta 58, płatność tylko gotówką"] ] },
+  { dzien: "Wtorek", tytul: "Bergamo i Górne Miasto", kroki: [
+    ["Rano", "Kolejką do Città Alta, Piazza Vecchia i dzwonnica Campanone, czynna od 10"],
+    ["Przed południem", "Bazylika Santa Maria Maggiore i kaplica Colleoni, zamykana od 12:30 do 14"],
+    ["Obiad", "Trattoria La Colombina, Via Borgo Canale 12. Zarezerwuj kilka dni wcześniej"],
+    ["Po południu", "Lody stracciatella w La Marianna przy Colle Aperto i spacer po weneckich murach"],
+    ["Zamiast tego", "Jeśli wyjeżdżasz późno, wróć do Mediolanu na Pinakotekę Brera i Porta Nuova"] ] }
 ];
 
 const DZIELNICE = [

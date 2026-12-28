@@ -42,9 +42,11 @@
     li.classList.toggle("byl", jest);
   }));
 
-  $("#dni").innerHTML = PLAN.map(d => `
+  const plan = dni => dni.map(d => `
     <article><h3>${esc(d.dzien)}</h3><p>${esc(d.tytul)}</p>
       <ol>${d.kroki.map(([kiedy, co]) => `<li><span>${esc(kiedy)}</span>${esc(co)}</li>`).join("")}</ol></article>`).join("");
+  $("#dni").innerHTML = plan(PLAN);
+  $("#dni-bergamo").innerHTML = plan(PLAN_BERGAMO);
 
   $("#lista-dzielnic").innerHTML = DZIELNICE.map(d =>
     `<li><h3>${esc(d.nazwa)} <small>${esc(d.dla)}</small></h3><p>${esc(d.opis)}</p></li>`).join("");

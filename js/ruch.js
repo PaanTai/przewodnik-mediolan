@@ -11,7 +11,7 @@
       x.target.classList.replace("ukryj", "widac");
       setTimeout(() => x.target.classList.remove("widac"), 1800);
     }), { rootMargin: "0px 0px -8% 0px" });
-    wszystkie("h2:not(dialog h2, #dotarles h2), #lista-miejsc > li, #dni > article, #lista-dzielnic > li, #dania > li, .zwyczaje > div, #okolica .uklad > *, #lotniska > li, .ceny > div, .lista > li, #slowka > div").forEach(e => {
+    wszystkie("h2:not(dialog h2, #dotarles h2), #lista-miejsc > li, .dni > article, #lista-dzielnic > li, #dania > li, .zwyczaje > div, #okolica .uklad > *, #lotniska > li, .ceny > div, .lista > li, #slowka > div").forEach(e => {
       e.style.setProperty("--k", Math.min([...e.parentElement.children].indexOf(e) % 4, 3));
       e.classList.add("ukryj");
       odslon.observe(e);
@@ -27,7 +27,7 @@
   const nav = document.querySelector("nav");
   let aktywna = null;
 
-  const warstwy = wszystkie("[data-glebia]"), postep = document.querySelector("#postep-strony"), plany = wszystkie("#dni ol");
+  const warstwy = wszystkie("[data-glebia]"), postep = document.querySelector("#postep-strony"), plany = wszystkie(".dni ol");
   let czeka = false;
   const rysuj = () => {
     czeka = false;
