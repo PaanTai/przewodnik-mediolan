@@ -1,9 +1,9 @@
 /* Scena, arkady, tabliczki i animacje w klimacie starych Włoch.
    Kto ma w telefonie włączone „ogranicz ruch”, widzi wszystko bez animacji (koniec pliku). */
-:root { --terakota: #a4472a; --papier: #f1e2bd; --wyjscie: cubic-bezier(.2, .8, .2, 1); }
+:root { --terakota: #a4472a; --papier: #fffaf0; --wyjscie: cubic-bezier(.2, .8, .2, 1); }
 
 /* Delikatne ziarno starego papieru */
-body::after { content: ""; position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: .045; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23z)'/%3E%3C/svg%3E"); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: .07; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23z)'/%3E%3C/svg%3E"); }
 
 /* Nagłówek */
 #postep-strony { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--zloto); transform: scaleX(0); transform-origin: left; }
@@ -13,42 +13,66 @@ nav a.tu { color: var(--zloto); }
 nav a.tu::after { transform: scaleX(1); }
 
 /* ── Scena ── */
-#start { position: relative; display: flex; align-items: center; min-height: clamp(560px, calc(100vh - 60px), 860px); padding-block: 40px 200px; overflow: hidden; background: linear-gradient(#0b0907 0%, #23110a 42%, #5b2a15 74%, #a8592a 92%); }
+#start { position: relative; display: flex; align-items: center; min-height: clamp(560px, calc(100vh - 60px), 860px); padding-block: 40px 200px; overflow: hidden; background: linear-gradient(#79b9c9 0%, #b9d6c8 30%, #fbe3ae 58%, #f9b978 78%, #ee9560 92%); }
 .powitanie { position: relative; z-index: 2; max-width: 520px; }
-.powitanie p { font-size: 19px; margin-top: 20px; text-shadow: 0 1px 14px #1a0c05; }
-.powitanie h1 { font-size: clamp(50px, 7vw, 92px); }
+.powitanie p { font-size: 19px; margin-top: 20px;  }
+.powitanie h1 { color: #a3201a; font-size: clamp(50px, 7vw, 92px); }
 h1 span { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.1em; }
 h1 b { display: block; font-weight: inherit; animation: wjazd 1.1s var(--wyjscie) both .15s; }
 h1 span + span b { animation-delay: .3s; }
 .powitanie p { animation: pojaw 1s var(--wyjscie) both .55s; }
 .powitanie .przyciski { animation-delay: .75s; text-shadow: none; }
-.powitanie .przyciski a:last-child { background: rgb(11 9 7 / .55); }
+.powitanie .przyciski a:last-child { background: rgb(255 250 240 / .8); }
 .scena, .scena > * { position: absolute; }
 .scena { inset: 0; }
-.gwiazdy { inset: 0 0 45%; background-image: radial-gradient(1.4px 1.4px at 40px 60px, #f4dc98, transparent), radial-gradient(1px 1px at 170px 130px, #f4dc98, transparent), radial-gradient(1.6px 1.6px at 260px 40px, #fff3cf, transparent), radial-gradient(1px 1px at 330px 190px, #f4dc98, transparent), radial-gradient(1.2px 1.2px at 90px 220px, #f4dc98, transparent); background-size: 380px 260px; animation: migotanie 4s ease-in-out infinite alternate; }
-.gwiazdy.pozniej { background-size: 310px 230px; background-position: 120px 50px; animation-delay: -2.2s; animation-duration: 5.5s; }
-.ksiezyc { right: 7%; top: 9%; width: clamp(56px, 7vw, 96px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6da, #f0cf86 70%); box-shadow: 0 0 70px 18px rgb(240 207 134 / .35); }
+.chmura { width: 260px; height: 56px; border-radius: 60px; background: #fff8ea; opacity: .75; animation: chmury 70s linear infinite; }
+.chmura::before, .chmura::after { content: ""; position: absolute; bottom: 14px; border-radius: 50%; background: inherit; }
+.chmura::before { left: 46px; width: 92px; height: 92px; } .chmura::after { left: 118px; width: 70px; height: 70px; }
+.chmura { top: 17%; animation-delay: -22s; } .chmura.druga { top: 7%; scale: .6; animation-duration: 95s; animation-delay: -60s; } .chmura.trzecia { top: 33%; scale: .42; animation-duration: 120s; animation-delay: -78s; }
+.ksiezyc { right: 7%; top: 24%; width: clamp(90px, 13vw, 180px); aspect-ratio: 1; border-radius: 50%; background: #fff3c9; box-shadow: 0 0 90px 40px rgb(255 236 170 / .75); }
 .katedra { right: max(1vw, calc(50vw - 640px)); bottom: 62px; width: min(56vw, 700px, 88vh); }
 .katedra img { position: relative; display: block; width: 100%; height: auto; animation: wznoszenie 1.5s var(--wyjscie) both; }
-.blask { position: absolute; inset: 0 -18% -5%; background: radial-gradient(closest-side, rgb(240 170 80 / .55), transparent); animation: oddech 6s ease-in-out infinite alternate; }
+.blask { position: absolute; inset: 0 -18% -5%; background: radial-gradient(closest-side, rgb(255 240 190 / .9), transparent); animation: oddech 6s ease-in-out infinite alternate; }
 .dachy { left: 0; bottom: 60px; width: calc(50% - 40px); height: 150px; background: url(../img/dachy.svg) left bottom / auto 100% repeat-x; -webkit-mask-image: linear-gradient(to right, #000 75%, transparent); mask-image: linear-gradient(to right, #000 75%, transparent); }
-.dachy.dalsze { width: 100%; height: 210px; background-position: -340px bottom; opacity: .5; -webkit-mask-image: none; mask-image: none; }
-.plac { inset: auto 0 0; height: 64px; background: repeating-linear-gradient(90deg, rgb(11 9 7 / .3) 0 2px, transparent 2px 46px), linear-gradient(#6b3a1c 0 3px, #3a1f10 3px, #0b0907); }
-.plac::before { content: ""; position: absolute; inset: 26px 0 auto; height: 2px; background: #c9973f; opacity: .7; box-shadow: 0 9px 0 #c9973f; }
+.dachy.dalsze { width: 100%; height: 210px; background-position: -340px bottom; opacity: .55; -webkit-mask-image: none; mask-image: none; }
+.plac { inset: auto 0 0; height: 64px; background: repeating-linear-gradient(90deg, rgb(120 60 35 / .16) 0 2px, transparent 2px 46px), linear-gradient(#fff0d2 0 3px, #dba878 3px, #b97a52); }
+.plac::before { content: ""; position: absolute; inset: 26px 0 auto; height: 2px; background: #7d5a48; opacity: .7; box-shadow: 0 9px 0 #7d5a48; }
 .tramwaj { left: 0; bottom: 24px; width: clamp(200px, 27vw, 340px); height: auto; will-change: transform; animation: tramwaj 24s linear infinite 1.6s both; }
-.golebie { left: 0; top: 24%; width: 100%; animation: przelot 26s linear infinite 3s both; }
-.golebie i { position: absolute; width: 18px; height: 7px; border: solid #1a0c05; border-width: 3px 0 0; border-radius: 50% 50% 0 0; animation: skrzydla .45s ease-in-out infinite alternate; }
+.vespa { left: 0; bottom: 2px; width: clamp(92px, 11vw, 140px); height: auto; will-change: transform; animation: vespa 21s linear infinite 6s both, podskok .22s ease-in-out infinite alternate; }
+.golebie { left: 0; top: 11%; width: 100%; animation: przelot 26s linear infinite 3s both; }
+.golebie i { position: absolute; width: 18px; height: 7px; border: solid #5a353a; border-width: 3px 0 0; border-radius: 50% 50% 0 0; animation: skrzydla .45s ease-in-out infinite alternate; }
 .golebie i:nth-child(2) { left: 34px; top: 16px; animation-delay: -.2s; } .golebie i:nth-child(3) { left: 62px; top: -6px; animation-delay: -.35s; } .golebie i:nth-child(4) { left: 84px; top: 22px; animation-delay: -.1s; } .golebie i:nth-child(5) { left: 118px; top: 6px; animation-delay: -.28s; }
 .spi, .spi * { animation-play-state: paused !important; }
 
 @keyframes wjazd { from { transform: translateY(110%); } }
 @keyframes pojaw { from { opacity: 0; transform: translateY(24px); } }
 @keyframes wznoszenie { from { opacity: 0; transform: translateY(14%); } }
-@keyframes migotanie { from { opacity: .35; } }
+@keyframes chmury { from { transform: translateX(-60vw); } to { transform: translateX(190vw); } }
+@keyframes przeslona { from { clip-path: circle(0 at 50% 55%); } to { clip-path: circle(120% at 50% 55%); } }
+@keyframes vespa { from { transform: translateX(-110%); } 45%, to { transform: translateX(100vw); } }
+@keyframes podskok { to { translate: 0 -3px; } }
 @keyframes oddech { from { opacity: .55; } }
 @keyframes tramwaj { from { transform: translateX(-100%); } 62%, to { transform: translateX(100vw); } }
 @keyframes przelot { from { transform: translate(-160px, 40px); } 55%, to { transform: translate(105vw, -90px); } }
 @keyframes skrzydla { to { transform: scaleY(-.7); } }
+
+/* Otwarcie przesłony jak w starym filmie */
+main { background: #35201a; }
+#start { animation: przeslona 1.5s cubic-bezier(.6, 0, .3, 1) both; }
+
+/* ── Ściany: każda sekcja w innym kolorze włoskiej ulicy ── */
+section { background: var(--czern); color: var(--tekst); }
+#miejsca, #transport { --czern: #f6cf84; --czern2: #ffe9bd; --zloto: #942f15; --zloto-cien: #cf9a4a; --tekst2: #5f3d2a; }
+#plan { --czern: #3f5e43; --czern2: #345038; --zloto: #ffd277; --na-akcencie: #35201a; --zloto-cien: #7d9a75; --tekst: #fff4dc; --tekst2: #dce3c4; }
+#dzielnice { --czern: #bf5232; --zloto: #fff0cf; --na-akcencie: #7d2712; }
+#jedzenie { --czern: #fff8ea; --zloto: #b3221a; }
+#okolica { --czern: #bfe0e0; --czern2: #f4e7c4; --zloto: #a3301a; --zloto-cien: #c79a72; --tekst2: #4c4a48; }
+footer { --zloto: #ffd277; background: #35201a; color: #fff4dc; }
+header { box-shadow: 0 3px 14px rgb(80 35 10 / .2); }
+/* Pranie na sznurze między sekcjami */
+#dzielnice { position: relative; padding-top: clamp(150px, 14vw, 180px); }
+#dzielnice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 108px; background: url(../img/pranie.svg) center top / 640px 110px repeat-x; transform-origin: top; animation: markiza 3.6s ease-in-out infinite alternate; }
+.fine { position: absolute; left: 0; right: 0; top: 26px; text-align: center; font: italic 600 clamp(80px, 11vw, 120px)/1 var(--tytul); color: #a3201a; }
 
 /* ── Wejście sekcji ── (klasa „ukryj” dodawana tylko przez skrypt) */
 .ukryj { opacity: 0; transform: translateY(34px); }
@@ -56,17 +80,17 @@ h1 span + span b { animation-delay: .3s; }
 
 /* Portyk: pas arkad na granicy sekcji */
 #miejsca, #okolica, #praktyczne { position: relative; }
-#miejsca::before, #okolica::before, #praktyczne::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44'%3E%3Cpath fill='none' stroke='%235a4317' stroke-width='2' d='M0 1h64M0 6h64M6 44V30a26 26 0 0 1 52 0v14M12 44V30a20 20 0 0 1 40 0v14M0 44V26M64 44V26'/%3E%3Cpath fill='%23d9b154' d='M29 3h6l-1 9h-4Z'/%3E%3C/svg%3E") center top / 64px 44px repeat-x; }
+#miejsca::before, #okolica::before, #praktyczne::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: var(--zloto); opacity: .75; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44'%3E%3Cpath fill='none' stroke='%235a4317' stroke-width='2' d='M0 1h64M0 6h64M6 44V30a26 26 0 0 1 52 0v14M12 44V30a20 20 0 0 1 40 0v14M0 44V26M64 44V26'/%3E%3Cpath fill='%23d9b154' d='M29 3h6l-1 9h-4Z'/%3E%3C/svg%3E") center top / 64px 44px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44'%3E%3Cpath fill='none' stroke='%235a4317' stroke-width='2' d='M0 1h64M0 6h64M6 44V30a26 26 0 0 1 52 0v14M12 44V30a20 20 0 0 1 40 0v14M0 44V26M64 44V26'/%3E%3Cpath fill='%23d9b154' d='M29 3h6l-1 9h-4Z'/%3E%3C/svg%3E") center top / 64px 44px repeat-x; }
 #miejsca, #okolica, #praktyczne { padding-top: clamp(96px, 10vw, 136px); }
 
 /* ── Miejsca w arkadach ── */
 #lista-miejsc { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 #lista-miejsc li { display: grid; grid-template-columns: 172px 1fr; grid-template-rows: auto 1fr; gap: 0 26px; }
 #lista-miejsc.zmiana li { animation: pojaw .6s var(--wyjscie) both; animation-delay: calc(var(--i) * 60ms); }
-.arkada { grid-row: 1 / 3; position: relative; align-self: start; aspect-ratio: 200 / 260; border: 3px solid var(--zloto); outline: 1px solid var(--zloto-cien); outline-offset: 5px; border-radius: 999px 999px 0 0; }
+.arkada { grid-row: 1 / 3; position: relative; align-self: start; aspect-ratio: 200 / 260; border: 6px solid #fffaf0; outline: 2px solid #c98f5c; box-shadow: 0 16px 24px -14px rgb(90 35 10 / .8); border-radius: 999px 999px 0 0; }
 .arkada svg { display: block; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; clip-path: inset(0 round 999px 999px 0 0); transition: filter .5s; }
 .arkada svg > * { transform-origin: 50% 80%; }
-.arkada::after { content: ""; position: absolute; left: -11px; right: -11px; bottom: -14px; height: 9px; background: var(--zloto); }
+.arkada::after { content: ""; position: absolute; left: -15px; right: -15px; bottom: -17px; height: 13px; background: #fffaf0; box-shadow: 0 5px 0 #c98f5c; }
 .naglowek h3 { font-size: 29px; }
 .metro { color: var(--zloto); margin: 6px 0 12px; font-size: 15px; }
 .tresc { margin-top: 14px; }
@@ -77,7 +101,7 @@ h1 span + span b { animation-delay: .3s; }
 .pieczatka { position: absolute; left: 50%; top: 56%; width: 122px; height: 122px; margin: -61px; display: grid; place-content: center; text-align: center; font: 600 21px/1 var(--tytul); font-variation-settings: "opsz" 11; color: #fff0d0; background: rgb(141 31 26 / .9); border: 3px double #fff0d0; outline: 4px solid rgb(141 31 26 / .9); border-radius: 50%; transform: rotate(-14deg) scale(0); opacity: 0; }
 .pieczatka small { font-size: 15px; margin-top: 5px; padding-top: 5px; border-top: 1px solid; }
 .byl .pieczatka { transform: rotate(-14deg); opacity: 1; }
-.byl .arkada svg { filter: saturate(.55) brightness(.75); }
+.byl .arkada svg { filter: sepia(.5) saturate(.8); }
 .stempel .pieczatka { animation: stempel .55s cubic-bezier(.3, 1.4, .5, 1); }
 .stempel .arkada { animation: uderzenie .3s .2s; }
 @keyframes stempel { from { transform: rotate(16deg) scale(2.6); opacity: 0; } 45% { transform: rotate(-14deg) scale(.92); opacity: 1; } }
@@ -89,23 +113,23 @@ h1 span + span b { animation-delay: .3s; }
 
 /* ── Dzielnice jak marmurowe tabliczki ulic ── */
 #lista-dzielnic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-#lista-dzielnic li { position: relative; padding: 30px 28px 26px; color: #2a1a0c; background: radial-gradient(circle at 14px 14px, #8b7440 4px, transparent 5px), radial-gradient(circle at calc(100% - 14px) 14px, #8b7440 4px, transparent 5px), radial-gradient(circle at 14px calc(100% - 14px), #8b7440 4px, transparent 5px), radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #8b7440 4px, transparent 5px), linear-gradient(125deg, #f7ecd0, #e8d5a6 45%, #f3e4bd 60%, #dfc88f); box-shadow: inset 0 0 0 5px var(--papier), inset 0 0 0 7px #2a1a0c, 0 14px 26px -12px #000; }
+#lista-dzielnic li { position: relative; padding: 30px 28px 26px; color: #2a1a0c; background: radial-gradient(circle at 14px 14px, #8b7440 4px, transparent 5px), radial-gradient(circle at calc(100% - 14px) 14px, #8b7440 4px, transparent 5px), radial-gradient(circle at 14px calc(100% - 14px), #8b7440 4px, transparent 5px), radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #8b7440 4px, transparent 5px), linear-gradient(125deg, #fffdf6, #f1e8d8 45%, #fffaf0 60%, #e9dcc6); box-shadow: inset 0 0 0 5px var(--papier), inset 0 0 0 7px #2a1a0c, 0 14px 22px -10px rgb(60 15 5 / .7); }
 #lista-dzielnic h3 { font-size: 31px; }
 #lista-dzielnic small { display: block; font: 600 15px/1.5 Figtree, system-ui, sans-serif; color: #8d2f17; }
 #lista-dzielnic p { margin-top: 8px; }
 
 /* ── Markiza trattorii ── */
 #jedzenie { position: relative; padding-top: clamp(120px, 12vw, 160px); }
-#jedzenie::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 62px; transform-origin: top; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='62'%3E%3Cpath fill='%23a4472a' d='M0 0h44v44a22 16 0 0 1-44 0Z'/%3E%3Cpath fill='%23f1e2bd' d='M44 0h44v44a22 16 0 0 1-44 0Z'/%3E%3Cpath fill='%230b0907' opacity='.22' d='M0 0h88v9H0Z'/%3E%3C/svg%3E") center top / 88px 62px repeat-x; filter: drop-shadow(0 7px 0 rgb(90 44 23 / .3)); animation: markiza 5s ease-in-out infinite alternate; }
+#jedzenie::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 62px; transform-origin: top; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='62'%3E%3Cpath fill='%23c7291e' d='M0 0h44v44a22 16 0 0 1-44 0Z'/%3E%3Cpath fill='%23fffaf0' d='M44 0h44v44a22 16 0 0 1-44 0Z'/%3E%3Cpath fill='%235a1a0c' opacity='.2' d='M0 0h88v9H0Z'/%3E%3C/svg%3E") center top / 88px 62px repeat-x; filter: drop-shadow(0 7px 0 rgb(90 44 23 / .3)); animation: markiza 5s ease-in-out infinite alternate; }
 @keyframes markiza { from { transform: skewX(-.7deg) scaleY(.96); } to { transform: skewX(.7deg) scaleY(1.03); } }
 
 /* ── Mapa wycieczek ── */
 .trasa { stroke-dasharray: 1; }
 .trasa.wybrany { animation: rysuj 1.1s ease-in-out; }
 @keyframes rysuj { from { stroke-dashoffset: 1; } }
-#pociag { fill: #fff3cf; opacity: 0; }
+#pociag { fill: #a83a1c; opacity: 0; }
 .cel.wybrany .kropka { animation: puls 1.8s ease-out infinite; }
-@keyframes puls { from { stroke: rgb(217 177 84 / .8); stroke-width: 0; } to { stroke: rgb(217 177 84 / 0); stroke-width: 34px; } }
+@keyframes puls { from { stroke: rgb(168 58 28 / .7); stroke-width: 0; } to { stroke: rgb(168 58 28 / 0); stroke-width: 34px; } }
 #cel > * { animation: pojaw .5s var(--wyjscie) both; }
 #cel > :nth-child(n+3) { animation-delay: 80ms; }
 #cel > :nth-child(n+5) { animation-delay: 160ms; }
@@ -124,8 +148,8 @@ dialog[open]::backdrop { animation: zaslona .5s; }
 @keyframes wysun { from { transform: translateY(60%); opacity: 0; } }
 
 /* Stopka z dachami */
-footer { position: relative; padding-top: 150px !important; margin-top: 0; overflow: hidden; }
-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 120px; background: url(../img/dachy.svg) center bottom / auto 100% repeat-x, linear-gradient(#0b0907, #5b2a15 60%, #a8592a); }
+footer { position: relative; padding-top: 300px !important; margin-top: 0; overflow: hidden; }
+footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 270px; background: url(../img/dachy.svg) center bottom / auto 120px repeat-x, linear-gradient(#79b9c9, #fbe3ae 55%, #f3a56a); }
 
 @media (hover: hover) {
   .przyciski a, .przyciski button { position: relative; overflow: hidden; }
@@ -143,7 +167,7 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 120px
   #start { align-items: flex-start; min-height: 0; padding-block: 36px calc(min(86vw, 560px) + 70px); }
   .katedra { width: min(86vw, 560px); right: 50%; transform: translateX(50%); }
   .dachy { display: none; } .dachy.dalsze { display: block; height: 190px; }
-  .ksiezyc { top: 3%; }
+  .ksiezyc { right: 7%; top: 24%; width: clamp(90px, 13vw, 180px); aspect-ratio: 1; border-radius: 50%; background: #fff3c9; box-shadow: 0 0 90px 40px rgb(255 236 170 / .75); }
 }
 @media (max-width: 520px) {
   .powitanie p { font-size: 17px; }
@@ -157,10 +181,15 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 120px
   #lista-dzielnic { grid-template-columns: 1fr; }
   #jedzenie::before { background-size: 66px 46px; height: 46px; }
 }
-@media (max-height: 520px) and (min-width: 821px), (max-height: 520px) and (orientation: landscape) { #start { padding-block: 28px 110px; } .powitanie { max-width: 50vw; } .katedra { width: min(42vw, 115vh); right: 2vw; transform: none; } .dachy, .dachy.dalsze { height: 90px; } .ksiezyc { right: 45%; } }
+@media (max-height: 520px) and (min-width: 821px), (max-height: 520px) and (orientation: landscape) { #start { padding-block: 28px 110px; } .powitanie { max-width: 50vw; } .katedra { width: min(42vw, 115vh); right: 2vw; transform: none; } .dachy, .dachy.dalsze { height: 90px; } .ksiezyc { right: 7%; top: 24%; width: clamp(90px, 13vw, 180px); aspect-ratio: 1; border-radius: 50%; background: #fff3c9; box-shadow: 0 0 90px 40px rgb(255 236 170 / .75); } }
 
+#miejsca, #dzielnice, #jedzenie, #okolica { overflow-x: clip; }
+
+@media (max-width: 700px) { .golebie { top: 57%; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tramwaj { transform: translateX(8vw); }
+  .vespa { transform: translateX(46vw); }
+  .chmura { left: 30%; } .chmura.druga { left: 60%; } .chmura.trzecia { left: 8%; }
   .golebie { left: 60%; }
 }

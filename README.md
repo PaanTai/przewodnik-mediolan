@@ -1,6 +1,6 @@
 # Przewodnik po Mediolanie
 
-Strona HTML w czarno-złotej oprawie: Mediolan i wycieczki po okolicy. Zwykły HTML, CSS i JavaScript, bez instalowania czegokolwiek.
+Strona HTML w kolorach starego włoskiego kina: Mediolan i wycieczki po okolicy. Zwykły HTML, CSS i JavaScript, bez instalowania czegokolwiek.
 
 **Podgląd:** otwórz `index.html` w przeglądarce.
 
