@@ -39,7 +39,12 @@
   $("#lista-dzielnic").innerHTML = DZIELNICE.map(d =>
     `<li><h3>${esc(d.nazwa)} <small>${esc(d.dla)}</small></h3><p>${esc(d.opis)}</p></li>`).join("");
 
-  $("#dania").innerHTML = JEDZENIE.map(([n, o]) => `<div><dt lang="it">${esc(n)}</dt><dd>${esc(o)}</dd></div>`).join("");
+  $("#dania").innerHTML = JEDZENIE.map(d => `
+    <li>${d.zdjecie ? `<figure><img src="img/jedzenie/${esc(d.zdjecie)}" alt="${esc(d.nazwa)}" width="800" height="600" loading="lazy" decoding="async">
+        <figcaption>Fot. ${zewn("https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(d.plik), esc(d.autor))}, ${esc(d.licencja)}</figcaption></figure>` : `<div class="bez-zdjecia" lang="it" aria-hidden="true">${esc(d.nazwa)}</div>`}
+      <h3 lang="it">${esc(d.nazwa)}</h3><p>${esc(d.opis)}</p>
+      <div class="lokal"><h4 lang="it">${esc(d.lokal)}</h4><p lang="it">${esc(d.adres)}</p><p>${esc(d.kiedy)}</p>
+        ${zewn(mapy(d.lokal + ", " + d.adres + ", Milano"), "Pokaż na mapie")}</div></li>`).join("");
 
   // Mapa okolicy
   const pin = (o, klasa) => {

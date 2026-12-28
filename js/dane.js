@@ -70,15 +70,30 @@ const DZIELNICE = [
   { nazwa: "CityLife", dla: "na architekturę", opis: "Trzy wieżowce, park i trasa sztuki w plenerze na dawnych terenach targowych. Metro M5 Tre Torri." }
 ];
 
+// zdjecie: plik w img/jedzenie, autor i licencja muszą zostać przy zdjęciu (Wikimedia Commons)
 const JEDZENIE = [
-  ["Risotto alla milanese", "Kremowe risotto zabarwione szafranem na złoto. Obowiązkowe na początek."],
-  ["Ossobuco", "Duszona goleń cielęca z kością szpikową, często podawana właśnie z risotto."],
-  ["Cotoletta alla milanese", "Kotlet cielęcy w panierce. Wzmianka o nim pochodzi już z 1148 roku."],
-  ["Mondeghili", "Mediolańskie klopsiki z wołowiny, chleba i jajek. Dobre do aperitivo."],
-  ["Cassœula", "Sycący gulasz z wieprzowiny i kapusty. Danie na zimę."],
-  ["Michetta", "Pusta w środku bułka w kształcie róży, idealna na kanapkę."],
-  ["Panettone", "Wysoka bożonarodzeniowa babka, która narodziła się w Mediolanie."],
-  ["Barbajada", "Kawa z czekoladą, wymyślona w kawiarni obok La Scali."]
+  { nazwa: "Risotto alla milanese", opis: "Kremowe risotto zabarwione szafranem na złoto. Obowiązkowe na początek.",
+    lokal: "Trattoria Masuelli San Marco", adres: "Viale Umbria 80", kiedy: "Kolacja od wtorku do soboty, obiad od środy do niedzieli. W poniedziałek zamknięte.",
+    zdjecie: "risotto.jpg", autor: "Vaselineeeeeeee", licencja: "CC BY-SA 4.0", plik: "Cotoletta_alla_milanese_in_milano.jpg" },
+  { nazwa: "Ossobuco", opis: "Duszona goleń cielęca z kością szpikową, podawana z szafranowym risotto.",
+    lokal: "Antica Trattoria della Pesa", adres: "Viale Pasubio 10", kiedy: "Otwarta od 1880 roku. Od poniedziałku do soboty, warto zarezerwować stolik.",
+    zdjecie: "ossobuco.jpg", autor: "pier", licencja: "CC BY-SA 4.0", plik: "Ossobuco_con_risotto_alla_milanese.jpg" },
+  { nazwa: "Cotoletta alla milanese", opis: "Kotlet cielęcy z kością, smażony na klarowanym maśle. Wzmianka o nim pochodzi już z 1148 roku.",
+    lokal: "Trattoria Milanese", adres: "Via Santa Marta 11", kiedy: "Działa od 1933 roku. Od poniedziałku do soboty, warto zarezerwować stolik.",
+    zdjecie: "cotoletta.jpg", autor: "Vaselineeeeeeee", licencja: "CC BY-SA 4.0", plik: "Cotoletta_alla_milanese_in_milano.jpg" },
+  { nazwa: "Mondeghili", opis: "Mediolańskie klopsiki z wołowiny, chleba i jajek. Dobre na przystawkę.",
+    lokal: "Osteria del Treno", adres: "Via San Gregorio 46", kiedy: "Blisko dworca Centrale. W tygodniu obiad i kolacja, w weekend tylko kolacja.",
+    zdjecie: "mondeghili.jpg", autor: "SWT666", licencja: "CC BY-SA 4.0", plik: "Mondeghili_traditional_shape.jpg" },
+  { nazwa: "Cassœula", opis: "Sycący gulasz z wieprzowiny i kapusty. Danie na zimę.",
+    lokal: "Al Matarel", adres: "Via Laura Solera Mantegazza", kiedy: "Boczna uliczka przy Corso Garibaldi. We wtorek zamknięte, w środę tylko kolacja." },
+  { nazwa: "Panzerotto", opis: "Smażony pierożek z mozzarellą i pomidorami, najlepszy na szybki obiad przy Duomo. Kosztuje około 3\u00a0€.",
+    lokal: "Luini", adres: "Via Santa Radegonda 16", kiedy: "Od poniedziałku do soboty, 10–20." },
+  { nazwa: "Michetta", opis: "Pusta w środku bułka w kształcie róży, idealna na kanapkę.",
+    lokal: "Panificio Davide Longoni", adres: "Mercato Centrale, Via G. B. Sammartini 2", kiedy: "W hali targowej przy dworcu Centrale.",
+    zdjecie: "michetta.jpg", autor: "Yorick39", licencja: "CC BY-SA 3.0", plik: "Micchetta_(Milano).jpg" },
+  { nazwa: "Panettone", opis: "Wysoka bożonarodzeniowa babka, która narodziła się w Mediolanie.",
+    lokal: "Pasticceria Cucchi", adres: "Corso Genova 1", kiedy: "Cukiernia z 1936 roku. Panettone piecze przez cały rok.",
+    zdjecie: "panettone.jpg", autor: "Nicola", licencja: "CC BY 2.0", plik: "Panettone_-_Nicolettone_2017_-_IMG_7092_(31752504105).jpg" }
 ];
 
 // szer/dl i promien: jak w MIEJSCA (bez promienia przyjmujemy 1500 m od centrum)

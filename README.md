@@ -16,6 +16,7 @@ Strona HTML w kolorach starego włoskiego kina: Mediolan i wycieczki po okolicy.
 | `js/gdzie-jestem.js` | Zakładka „Gdzie jestem?”: mapa, lokalizacja, pytanie o odhaczenie. |
 | `js/zwiedzone.js` | Zapamiętuje odhaczone miejsca w przeglądarce. |
 | `js/mapa.js` | Jeziora, rzeki i granica na mapie (Natural Earth, domena publiczna). |
+| `img/jedzenie/` | Zdjęcia dań z Wikimedia Commons, przycięte. Autor i licencja każdego są w `js/dane.js` i pod zdjęciem na stronie; muszą tam zostać. |
 | `img/` | Katedra, tramwaj, dachy i ikona strony. |
 
 ## Mapy Google

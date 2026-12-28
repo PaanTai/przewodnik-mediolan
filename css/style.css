@@ -52,8 +52,22 @@ nav a { flex: none; padding: 17px 11px; color: var(--tekst); text-decoration: no
 #dni li span { display: block; color: var(--zloto); font-size: 15px; }
 
 
-#dania { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 36px; }
-#dania dt { font-variation-settings: "opsz" 18; font: 600 25px/1.1 var(--tytul); margin-bottom: 8px; }
+#dania { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; }
+#dania li { display: flex; flex-direction: column; }
+@supports (grid-template-rows: subgrid) { #dania li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; } }
+#dania figure { margin: 0 0 14px; }
+#dania img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 8px solid #fff; box-shadow: 0 6px 18px rgb(90 44 23 / .28); background: var(--zloto-cien); }
+#dania figcaption { margin-top: 8px; font-size: 13px; color: var(--tekst2); }
+#dania figcaption a { color: inherit; }
+.bez-zdjecia { aspect-ratio: 4 / 3; display: grid; place-items: center; align-self: start; margin-bottom: 14px; border: 8px solid #fff; box-shadow: 0 6px 18px rgb(90 44 23 / .28); background: #bf5232; color: #fff4dc; font: italic 600 30px/1 var(--tytul); }
+#dania h3 { margin-bottom: 6px; }
+#dania li > p { margin-bottom: 14px; }
+.lokal { padding-top: 14px; border-top: 1px solid var(--zloto-cien); }
+.lokal h4 { font: 600 17px/1.35 Figtree, "Segoe UI", system-ui, sans-serif; color: var(--zloto); }
+.lokal p + p { color: var(--tekst2); font-size: 15px; margin-top: 4px; }
+.lokal { padding-bottom: 34px; }
+.lokal a { display: inline-block; padding-block: 10px; min-height: 44px; }
+.uwaga { margin-top: 0; font-size: 15px; color: var(--tekst2); max-width: 70ch; }
 .zwyczaje { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 48px; margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--zloto); }
 .zwyczaje h3 { margin-bottom: 6px; }
 
@@ -108,7 +122,7 @@ footer p + p { margin-top: 10px; }
 }
 @media (max-width: 520px) {
   body { font-size: 16px; }
-  #dania { grid-template-columns: 1fr; gap: 24px; }
+  #dania { grid-template-columns: 1fr; }
   #mapa text { font-size: 30px; }
   #mapa .woda, #mapa .kraj { font-size: 24px; }
 }
