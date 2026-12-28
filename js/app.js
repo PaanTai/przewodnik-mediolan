@@ -10,6 +10,7 @@
     $("#lista-miejsc").innerHTML = MIEJSCA.filter(m => rodzaj === "wszystkie" || m.rodzaj === rodzaj).map(m => `
       <li>
         <h3>${esc(m.nazwa)}</h3>
+        ${Zwiedzone.przycisk(m.id)}
         <p class="metro">${esc(m.metro)}</p>
         <p>${esc(m.opis)}</p>
         <p class="rada">${m.pilne ? "<strong>Zarezerwuj wcześniej.</strong> " : ""}${esc(m.rada)}</p>
@@ -54,7 +55,7 @@
     const o = OKOLICA.find(x => x.id === id);
     document.querySelectorAll("#mapa [data-id]").forEach(e => e.classList.toggle("wybrany", e.dataset.id === id));
     document.querySelectorAll("#cele button").forEach(e => e.setAttribute("aria-pressed", e.dataset.id === id));
-    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3><p class="czas">${esc(o.czas)}</p><p class="skad">Pociągiem ${esc(o.skad)}.</p>
+    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(o.czas)}</p><p class="skad">Pociągiem ${esc(o.skad)}.</p>
       <p>${esc(o.opis)}</p><p class="rada">${esc(o.rada)}</p>
       <p class="linki">${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;
   };

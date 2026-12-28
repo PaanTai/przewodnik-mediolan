@@ -4,41 +4,44 @@
 //  Skopiuj istniejący wpis w nawiasach { ... }, i podmień tekst.
 // ─────────────────────────────────────────────────────────────
 
+// id: krótka, niepowtarzalna nazwa. Nie zmieniaj jej później, bo po niej zapamiętujemy „Zwiedzone”.
 // rodzaj: "zabytki" | "sztuka" | "spacery"
+// szer/dl: współrzędne geograficzne (w Mapach Google kliknij miejsce prawym przyciskiem)
+// promien: z ilu metrów strona ma zapytać, czy odhaczyć miejsce
 const MIEJSCA = [
-  { nazwa: "Duomo", rodzaj: "zabytki", metro: "M1, M3 Duomo",
+  { id: "duomo", nazwa: "Duomo", szer: 45.4642, dl: 9.1914, promien: 130, rodzaj: "zabytki", metro: "M1, M3 Duomo",
     opis: "Katedra, od której wszystko się tu zaczyna. Budowę rozpoczęto w 1386 roku i prowadzono przez niemal pięć stuleci. Najwyższa iglica ze złotą Madonniną sięga 108,5 m.",
     rada: "Wejdź na tarasy. Spaceruje się po dachu między iglicami, a przy dobrej pogodzie widać Alpy. Zwykle czynne 9–19, ostatnie bilety około 18.",
     www: "https://www.duomomilano.it" },
-  { nazwa: "Ostatnia Wieczerza", rodzaj: "sztuka", metro: "M1 Conciliazione, M1 i M2 Cadorna",
+  { id: "wieczerza", nazwa: "Ostatnia Wieczerza", szer: 45.4658, dl: 9.1711, promien: 90, rodzaj: "sztuka", metro: "M1 Conciliazione, M1 i M2 Cadorna",
     opis: "Malowidło Leonarda da Vinci w dawnym refektarzu klasztoru Santa Maria delle Grazie. Wchodzi się w małych grupach, najwyżej 40 osób, na 15 minut.",
     rada: "Rezerwacja jest obowiązkowa dla każdego, także dla niemowląt. Bądź 30 minut przed czasem. W poniedziałki zamknięte.",
     www: "https://cenacolovinciano.org/en/info/", pilne: true },
-  { nazwa: "Galleria Vittorio Emanuele II", rodzaj: "zabytki", metro: "M1, M3 Duomo",
+  { id: "galleria", nazwa: "Galleria Vittorio Emanuele II", szer: 45.4656, dl: 9.1900, promien: 90, rodzaj: "zabytki", metro: "M1, M3 Duomo",
     opis: "XIX-wieczny pasaż pod szklanym dachem, łączący plac katedralny z placem przed La Scalą. Wejście jest bezpłatne.",
     rada: "Przyjdź rano, zanim zrobi się tłoczno, i spójrz w górę pod centralną kopułą." },
-  { nazwa: "Teatro alla Scala", rodzaj: "sztuka", metro: "M1, M3 Duomo",
+  { id: "scala", nazwa: "Teatro alla Scala", szer: 45.4675, dl: 9.1892, promien: 70, rodzaj: "sztuka", metro: "M1, M3 Duomo",
     opis: "Jedna z najsłynniejszych oper świata, otwarta w 1778 roku. Skromna fasada kryje złoto-czerwoną widownię.",
     rada: "Nie masz biletu na spektakl? Przy teatrze działa muzeum. Godziny sprawdź na stronie opery.",
     www: "https://www.teatroallascala.org" },
-  { nazwa: "Pinacoteca di Brera", rodzaj: "sztuka", metro: "M2 Lanza, M3 Montenapoleone",
+  { id: "brera", nazwa: "Pinacoteca di Brera", szer: 45.4719, dl: 9.1881, promien: 90, rodzaj: "sztuka", metro: "M2 Lanza, M3 Montenapoleone",
     opis: "Najważniejsza galeria malarstwa w mieście: Mantegna, Rafael, Caravaggio i „Pocałunek” Hayeza.",
     rada: "Czynna od wtorku do niedzieli, 8:30–19:15, ostatnie wejście o 18. Potrzebna rezerwacja, a spóźnienie powyżej 15 minut oznacza utratę wejścia.",
     www: "https://pinacotecabrera.org/en/visit/hours/", pilne: true },
-  { nazwa: "Castello Sforzesco", rodzaj: "zabytki", metro: "M1 Cairoli, M2 Lanza",
+  { id: "castello", nazwa: "Castello Sforzesco", szer: 45.4700, dl: 9.1786, promien: 170, rodzaj: "zabytki", metro: "M1 Cairoli, M2 Lanza",
     opis: "Zamek Sforzów z rozległymi dziedzińcami. W środku czeka Pietà Rondanini, ostatnia, niedokończona rzeźba Michała Anioła.",
     rada: "Dziedzińce są bezpłatne i otwarte codziennie od rana. Muzea od wtorku do niedzieli, 10–17:30.",
     www: "https://www.milanocastello.it" },
-  { nazwa: "Parco Sempione i Arco della Pace", rodzaj: "spacery", metro: "M1 Cairoli, M2 Lanza",
+  { id: "sempione", nazwa: "Parco Sempione i Arco della Pace", szer: 45.4740, dl: 9.1750, promien: 330, rodzaj: "spacery", metro: "M1 Cairoli, M2 Lanza",
     opis: "Park zaczyna się tuż za zamkiem. Na jego drugim końcu stoi Łuk Pokoju, przed którym wieczorem spotyka się pół miasta.",
     rada: "Połącz park z zamkiem w jeden spacer i zakończ go aperitivo przy łuku." },
-  { nazwa: "Sant’Ambrogio", rodzaj: "zabytki", metro: "M2, M4 Sant’Ambrogio",
+  { id: "ambrogio", nazwa: "Sant’Ambrogio", szer: 45.4624, dl: 9.1758, promien: 100, rodzaj: "zabytki", metro: "M2, M4 Sant’Ambrogio",
     opis: "Romańska bazylika patrona miasta, założona w IV wieku. Ma ceglany dziedziniec z arkadami i dużo spokojniejszą atmosferę niż Duomo.",
     rada: "To czynny kościół, więc zwiedzaj poza godzinami mszy i zakryj ramiona." },
-  { nazwa: "Navigli", rodzaj: "spacery", metro: "M2 Porta Genova",
+  { id: "navigli", nazwa: "Navigli", szer: 45.4518, dl: 9.1755, promien: 350, rodzaj: "spacery", metro: "M2 Porta Genova",
     opis: "Dwa kanały, stare kamienice i mosty. Najładniej jest tu przed zachodem słońca, kiedy zapełniają się stoliki nad wodą.",
     rada: "Zwykle w ostatnią niedzielę miesiąca wzdłuż Naviglio Grande rozstawia się wielki targ antyków." },
-  { nazwa: "Porta Nuova i Bosco Verticale", rodzaj: "spacery", metro: "M2, M5 Garibaldi FS, M5 Isola",
+  { id: "portanuova", nazwa: "Porta Nuova i Bosco Verticale", szer: 45.4850, dl: 9.1903, promien: 230, rodzaj: "spacery", metro: "M2, M5 Garibaldi FS, M5 Isola",
     opis: "Nowy Mediolan: wieżowce wokół placu Gae Aulenti i dwie wieże mieszkalne porośnięte drzewami.",
     rada: "Najlepszy widok na zielone wieże jest z parku Biblioteca degli Alberi." }
 ];
@@ -78,7 +81,7 @@ const JEDZENIE = [
   ["Barbajada", "Kawa z czekoladą, wymyślona w kawiarni obok La Scali."]
 ];
 
-// szer/dl: współrzędne geograficzne (z Map Google: kliknij prawym przyciskiem na miejsce)
+// szer/dl i promien: jak w MIEJSCA (bez promienia przyjmujemy 1500 m od centrum)
 // podpis: po której stronie kropki stoi nazwa: "l" (lewa) albo "p" (prawa)
 const OKOLICA = [
   { id: "como", nazwa: "Como", szer: 45.810, dl: 9.084, podpis: "l", czas: "około 40 min", skad: "z Milano Centrale do Como San Giovanni, albo około godziny z Cadorna do Como Lago, tuż przy jeziorze",

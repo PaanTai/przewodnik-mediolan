@@ -17,7 +17,7 @@
 <header>
   <a class="logo" href="#start">Mediolan</a>
   <nav aria-label="Główna nawigacja">
-    <a href="#miejsca">Miejsca</a><a href="#plan">Plan</a><a href="#dzielnice">Dzielnice</a><a href="#jedzenie">Jedzenie</a><a href="#okolica">Okolica</a><a href="#transport">Transport</a><a href="#praktyczne">Praktyczne</a>
+    <a href="#gdzie-jestem">Gdzie jestem?</a><a href="#miejsca">Miejsca</a><a href="#plan">Plan</a><a href="#dzielnice">Dzielnice</a><a href="#jedzenie">Jedzenie</a><a href="#okolica">Okolica</a><a href="#transport">Transport</a><a href="#praktyczne">Praktyczne</a>
   </nav>
 </header>
 
@@ -29,6 +29,25 @@
     <p class="przyciski"><a href="#miejsca">Zobacz miejsca</a><a href="#okolica">Wycieczki za miasto</a></p>
   </div>
   <img src="img/duomo.svg" alt="Fasada katedry Duomo w Mediolanie nocą" width="1000" height="1000">
+</section>
+
+<section id="gdzie-jestem">
+  <h2>Gdzie jestem?</h2>
+  <div class="pasek-lokalizacji">
+    <p id="stan" role="status">Lokalizacja jest wyłączona. Mapa pokazuje wszystkie miejsca z przewodnika.</p>
+    <button type="button" id="lokalizuj">Udostępnij lokalizację</button>
+  </div>
+  <div class="uklad">
+    <div class="ramka-mapy">
+      <div id="mapa-miejsc"></div>
+      <div id="karta" hidden></div>
+    </div>
+    <div>
+      <h3 id="tytul-listy">Miejsca w przewodniku</h3>
+      <p id="postep"></p>
+      <ul id="blisko" tabindex="0" aria-labelledby="tytul-listy"></ul>
+    </div>
+  </div>
 </section>
 
 <section id="miejsca">
@@ -115,8 +134,24 @@
 </footer>
 <noscript><p style="padding:20px">Do wyświetlenia treści przewodnika potrzebny jest włączony JavaScript.</p></noscript>
 
+<dialog id="zgoda" aria-labelledby="zgoda-tytul">
+  <h2 id="zgoda-tytul">Udostępnić lokalizację?</h2>
+  <p>Pokażemy na mapie, gdzie jesteś, i co masz w pobliżu. Gdy dotrzesz do miejsca z przewodnika, zapytamy, czy je odhaczyć.</p>
+  <p>Przewodnik nie zapisuje Twojej lokalizacji.</p>
+  <div class="przyciski"><button type="button" id="zgoda-tak">Tak, udostępnij</button><button type="button" id="zgoda-nie">Nie teraz</button></div>
+</dialog>
+
+<div id="dotarles" role="alertdialog" aria-labelledby="dotarles-tytul" hidden>
+  <h2 id="dotarles-tytul"></h2>
+  <p>Odhaczyć to miejsce jako „Zwiedzone”?</p>
+  <div class="przyciski"><button type="button" id="dotarles-tak">Tak, zwiedzone</button><button type="button" id="dotarles-nie">Jeszcze nie</button></div>
+</div>
+
+<script src="js/ustawienia.js"></script>
 <script src="js/mapa.js"></script>
 <script src="js/dane.js"></script>
+<script src="js/zwiedzone.js"></script>
 <script src="js/app.js"></script>
+<script src="js/gdzie-jestem.js"></script>
 </body>
 </html>
