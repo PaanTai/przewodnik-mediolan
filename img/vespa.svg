@@ -1,9 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190">
-<path fill="#c7291e" d="M62 62q-28-14-54-4 14 4 20 10-14 0-22 8 26 4 54-4Z"/>
-<circle cx="56" cy="160" r="21" fill="#2b1a14"/><circle cx="56" cy="160" r="10" fill="#f3e6cc"/><circle cx="172" cy="160" r="21" fill="#2b1a14"/><circle cx="172" cy="160" r="10" fill="#f3e6cc"/>
-<path fill="#7fb0a5" d="M26 158q-4-46 38-50h42q10 30 34 34l12-52q3-8 12-6l12 44q22 6 24 30-22-12-44 2l-6 4H82q-2-26-26-26-24 0-30 20Z"/><path fill="#5f9287" d="M82 164q-2-26-26-26-10 0-16 4 20-20 44-14 18 8 20 36Z"/><path fill="#a9d0c5" d="M40 116q14-8 34-6l-6 6q-18-2-32 8Z"/>
-<path fill="#5a2c17" d="M50 104q26-10 66 0l-2 9H52Z"/><path fill="none" stroke="#2b1a14" stroke-width="4" stroke-linecap="round" d="M156 88l-4-16h-14"/><circle cx="164" cy="98" r="8" fill="#ffe9ad"/><path fill="#fff" d="M150 60l14 2-4 26-9-2Z" opacity=".45"/>
-<path fill="#f7ecd6" d="M48 104q2-34 20-38 14 2 14 38Z"/><path fill="#c7291e" d="M44 102q22-8 42 2l12 34q-22 8-32-8l-14-2q-14-8-8-26Z"/><path fill="#e8b48f" d="M84 132l16-2 4 18-8 4ZM60 76l34 8 2 8-34-6Z"/>
-<path fill="#3a4a63" d="M84 106q-2-40 18-42 18 2 16 42Z"/><path fill="#3a4a63" d="M104 70l34 10 2 8-36-4Z"/><path fill="#e8b48f" d="M134 78l12-2 1 7-10 4Z"/><path fill="#7a5a3c" d="M88 104h30l24 14-6 26-10-1 2-18-20-4Z"/><path fill="#2b1a14" d="M124 142h16v7h-18Z"/>
-<circle cx="66" cy="50" r="13" fill="#e8b48f"/><path fill="#c7291e" d="M52 54q-6-24 14-24 14 0 14 14-10-4-14 4 0 12-6 16-6-2-8-10Z"/><path fill="#2b1a14" d="M70 46h11v6h-9Z"/>
-<circle cx="104" cy="46" r="13" fill="#e2a77f"/><path fill="#2b1a14" d="M90 46q-2-18 14-18 12 0 13 11l-14 1-4 8ZM106 43h12v6h-10Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 236" width="240" height="236">
+<defs><pattern id="k" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path fill="#b3202a" d="M0 0h14v14H0Z"/><path fill="#22304f" d="M0 0h5v14H0Z" opacity=".75"/><path fill="#22304f" d="M0 0h14v5H0Z" opacity=".75"/><path stroke="#f0c04a" stroke-width="1" d="M9.5 0v14M0 9.5h14"/></pattern></defs>
+<g transform="translate(14 46)"><circle cx="56" cy="160" r="21" fill="#2b1c18"/><circle cx="56" cy="160" r="10" fill="#f3e6cc"/><circle cx="172" cy="160" r="21" fill="#2b1c18"/><circle cx="172" cy="160" r="10" fill="#f3e6cc"/>
+<path fill="#7fb0a5" d="M26 158q-4-46 38-50h42q10 30 34 34l12-52q3-8 12-6l12 44q22 6 24 30-22-12-44 2l-6 4H82q-2-26-26-26-24 0-30 20Z"/><path fill="#5f9287" d="M82 164q-2-26-26-26-10 0-16 4 20-20 44-14 18 8 20 36Z"/><path fill="#a9d0c5" d="M34 122q10-12 30-10l-4 5q-16-1-26 5Z"/>
+<path fill="#5a2c17" d="M42 104q30-10 74 0l-2 9H44Z"/><circle cx="166" cy="98" r="8" fill="#ffe9ad"/></g>
+<!-- on: płaszcz, bluza, spodnie, buty -->
+<path fill="#a97439" d="M100 146q-14 18-34 26 22 8 48-6Z"/>
+<path fill="none" stroke="#a39480" stroke-width="15" stroke-linejoin="round" d="M120 153l32 10-4 26"/><path fill="none" stroke="#c3b59f" stroke-width="1" d="M124 152l30 9-4 28"/>
+<path fill="#fffaf0" d="M139 199h28v5h-28Z"/><path fill="#2b1c18" d="M139 199v-11h15q3 6 13 7v4Z"/><path stroke="#fffaf0" stroke-width="1.8" d="M148 198l4-7M152 198l4-6M156 198l3-5"/>
+<path fill="#1d191b" d="M120 102l20 4q12 20 8 50h-28Z"/><path fill="#c9924f" d="M98 160q-4-48 22-60l12 4q4 26 4 58Z"/><path fill="#a97439" d="M130 104q9 24 6 58l-6 0q4-32-4-58Z"/>
+<path fill="#1d191b" d="M106 108q2-16 20-16 14 2 16 14-18 8-36 2Z"/>
+<!-- głowa -->
+<path fill="#e3ab86" d="M122 82h16v18q-8 6-16 0Z"/><path fill="#edbd9b" d="M114 60q0-22 22-22 18 0 19 20l4 9-4 2q1 24-18 24-20-2-23-33Z"/>
+<path fill="#2b1c18" d="M118 66l5 0 3 9q8 2 14 0 6-5 14-3l2 4-4 1q5 3 2 9-3 12-16 11-18-4-20-31Z"/><path fill="none" stroke="#b5574c" stroke-width="2" stroke-linecap="round" d="M146 79q4 2 7-1.500"/>
+<path fill="#2b1c18" d="M112 64q-8-22 4-30l-2-5 8 1 2-6 7 4 5-6 5 5 8-3-1 6 8 1-3 6q2 5 0 9-16-4-26 0l-3 16-6 0Z"/><path fill="#5a4238" d="M112 64q-3-9-1-16l10 2-2 16Z"/>
+<ellipse cx="121" cy="67" rx="4" ry="5.5" fill="#e3ab86"/><circle cx="145" cy="60" r="7.5" fill="#fff" fill-opacity=".35" stroke="#d9a637" stroke-width="2.2"/><path fill="none" stroke="#d9a637" stroke-width="2.2" d="M137.500 59l-15 3M152.500 60l4-1"/><circle cx="147" cy="61.500" r="2.300" fill="#2b1c18"/><path fill="#e3ab86" d="M139 59a6.400 6.400 0 0 1 12.300 0Z"/><path stroke="#2b1c18" stroke-width="1.300" d="M139 59.200h12.300"/><path stroke="#2b1c18" stroke-width="2.4" stroke-linecap="round" d="M140 49l9-1"/>
+<!-- ręka na kierownicy -->
+<path fill="none" stroke="#2b1c18" stroke-width="4" stroke-linecap="round" d="M170 134l-4-16h-14"/><path fill="none" stroke="#a97439" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M120 116l15 17 15-9"/><path fill="none" stroke="#c9924f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M120 115l15 17 15-9"/><circle cx="157" cy="119" r="5.500" fill="#edbd9b"/>
+<!-- ona: spódnica w kratę, rajstopy, buty -->
+<path fill="none" stroke="#1b1719" stroke-width="13" stroke-linejoin="round" d="M84 158l28 10-7 28"/><path fill="none" stroke="#4b4044" stroke-width="1.500" stroke-linecap="round" d="M114 170l-6 22"/>
+<path fill="#0f0c0d" d="M95 206h28v6h-28Z"/><path fill="#231d1f" d="M95 206l1-14 14 1q3 7 13 8v5Z"/><path fill="none" stroke="#8a7c80" stroke-width="1.600" stroke-linecap="round" d="M112 198q3 3 8 4"/>
+<path fill="url(#k)" d="M50 148h44l16 14-8 17q-22 0-34-9-20 0-20-10Z"/>
+<!-- skórzana kurtka -->
+<path fill="#2a2326" d="M46 156q-6-46 22-56l18 2q14 18 10 54-24 8-50 0Z"/><path fill="none" stroke="#57494e" stroke-width="2" stroke-linecap="round" d="M52 146q-2-24 10-36M90 108q5 20 3 42"/>
+<path fill="#2a2326" d="M58 104q4-12 18-12 14 0 16 12-14 10-34 0Z"/><path fill="none" stroke="#7a6a3a" stroke-width="2" d="M68 104q18 24 14 48"/><path fill="#15110f" d="M72 148h22v14H72Z"/><path fill="none" stroke="#e0b24a" stroke-width="1.500" d="M72 150h22M83 152v7"/>
+<path fill="none" stroke="#57494e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M66 116l18 20 24-3"/><path fill="none" stroke="#2a2326" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M66 116l18 20 24-3"/>
+<path fill="#edbd9b" d="M112 127q10-2 14 3l-2 8q-6 3-13 1Z"/><path stroke="#c7291e" stroke-width="2.600" stroke-linecap="round" d="M126 130h2M126 134h2M124 138h2"/>
+<!-- głowa -->
+<path fill="#e3ab86" d="M70 84h14v14q-7 5-14 0Z"/><path fill="#edbd9b" d="M58 60q0-22 20-22 18 0 19 21l4 9-4 2q0 20-17 21-20-2-22-31Z"/>
+<path fill="#a93a1e" d="M84 32q-36-8-40 24-4 12-24 18 8 4 14 2-6 8-18 10 14 6 26 0-2 6-8 10 24 2 34-12 6-8 6-22 10-4 14-14 2 8 11 12 2-24-15-28Z"/><path fill="none" stroke="#c9552f" stroke-width="2.500" stroke-linecap="round" d="M80 38q-26-2-30 22-2 14-16 20M84 40q-14 4-18 22-2 14-14 22"/>
+<circle cx="87" cy="64" r="7.500" fill="#fff" fill-opacity=".35" stroke="#2b1c18" stroke-width="2.800"/><path stroke="#2b1c18" stroke-width="2.800" d="M79.500 63l-7 1M94.500 63l4-1"/><circle cx="89" cy="65.500" r="2.300" fill="#2b1c18"/><path fill="#e3ab86" d="M81.200 63a6.200 6.200 0 0 1 11.800 0Z"/><path stroke="#2b1c18" stroke-width="1.500" d="M81.200 63.200h12l2-1.500"/><path fill="none" stroke="#b3202a" stroke-width="3" stroke-linecap="round" d="M89 81q4 1 7-2"/>
+<path fill="#fff" d="M168 92l13 2-3 40-11-3Z" opacity=".45"/></svg>

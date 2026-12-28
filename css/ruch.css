@@ -38,7 +38,7 @@ h1 span + span b { animation-delay: .3s; }
 .plac { inset: auto 0 0; height: 64px; background: repeating-linear-gradient(90deg, rgb(120 60 35 / .16) 0 2px, transparent 2px 46px), linear-gradient(#fff0d2 0 3px, #dba878 3px, #b97a52); }
 .plac::before { content: ""; position: absolute; inset: 26px 0 auto; height: 2px; background: #7d5a48; opacity: .7; box-shadow: 0 9px 0 #7d5a48; }
 .tramwaj { left: 0; bottom: 24px; width: clamp(200px, 27vw, 340px); height: auto; will-change: transform; animation: tramwaj 24s linear infinite 1.6s both; }
-.vespa { left: 0; bottom: 2px; width: clamp(92px, 11vw, 140px); height: auto; will-change: transform; animation: vespa 21s linear infinite 6s both, podskok .22s ease-in-out infinite alternate; }
+.vespa { left: 0; bottom: 2px; width: clamp(136px, 16vw, 210px); height: auto; will-change: transform; animation: vespa 21s linear infinite 6s both, podskok .22s ease-in-out infinite alternate; }
 .golebie { left: 0; top: 11%; width: 100%; animation: przelot 26s linear infinite 3s both; }
 .golebie i { position: absolute; width: 18px; height: 7px; border: solid #5a353a; border-width: 3px 0 0; border-radius: 50% 50% 0 0; animation: skrzydla .45s ease-in-out infinite alternate; }
 .golebie i:nth-child(2) { left: 34px; top: 16px; animation-delay: -.2s; } .golebie i:nth-child(3) { left: 62px; top: -6px; animation-delay: -.35s; } .golebie i:nth-child(4) { left: 84px; top: 22px; animation-delay: -.1s; } .golebie i:nth-child(5) { left: 118px; top: 6px; animation-delay: -.28s; }
