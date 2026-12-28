@@ -68,41 +68,49 @@ const MIEJSCA = [
     rada: "Najlepszy widok na zielone wieże jest z parku Biblioteca degli Alberi." }
 ];
 
-const PLAN = [
-  { dzien: "Dzień pierwszy", tytul: "Klasyczne centrum", kroki: [
-    ["Rano", "Duomo i tarasy, zanim zrobi się tłoczno"],
-    ["Przed południem", "Galleria Vittorio Emanuele II i plac La Scali"],
-    ["Obiad", "Risotto alla milanese w okolicach Brery"],
-    ["Po południu", "Pinacoteca di Brera, z rezerwacją"],
-    ["Wieczór", "Zamek, Parco Sempione i aperitivo przy Arco della Pace"] ] },
-  { dzien: "Dzień drugi", tytul: "Leonardo, kanały i nowe miasto", kroki: [
-    ["Rano", "Ostatnia Wieczerza, o godzinie z rezerwacji"],
-    ["Przed południem", "Bazylika Sant’Ambrogio, kilkanaście minut spacerem"],
-    ["Obiad", "Coś szybkiego: panzerotto albo michetta"],
-    ["Po południu", "Porta Nuova, Bosco Verticale i dzielnica Isola"],
-    ["Wieczór", "Navigli o zachodzie słońca"] ] }
-];
-
-// Trzy dni z noclegiem w Bergamo, ułożone pod dni zamknięcia (w poniedziałek muzea są nieczynne)
-const PLAN_BERGAMO = [
-  { dzien: "Niedziela", tytul: "Mediolan", kroki: [
-    ["8:02", "Pociąg z Bergamo, o 8:51 jesteś na Milano Centrale"],
-    ["Rano", "Duomo i tarasy, potem Galleria i plac La Scali"],
-    ["Obiad", "Risotto w Trattoria Masuelli, w niedzielę czynnej tylko w porze obiadu"],
-    ["Po południu", "Ostatnia Wieczerza z rezerwacją, potem Sant’Ambrogio"],
-    ["Pod wieczór", "Navigli. W ostatnią niedzielę miesiąca zacznij od nich, bo stoi tam targ antyków"],
-    ["Powrót", "Pociąg z Milano Centrale cztery minuty po pełnej godzinie"] ] },
-  { dzien: "Poniedziałek", tytul: "Jezioro Como, bo muzea w Mediolanie są zamknięte", kroki: [
-    ["8:02", "Pociąg z Bergamo i przesiadka na Milano Centrale do Como San Giovanni"],
-    ["Przed południem", "Katedra i promenada nad jeziorem"],
-    ["Po południu", "Kolejka do Brunate, 7 minut na punkt widokowy. Po zimowym przeglądzie rusza 1 marca 2027"],
-    ["Wieczór", "Casoncelli w Bergamo. W poniedziałek działa Osteria D’Ambrosio „Da Giuliana” przy Via Broseta 58, płatność tylko gotówką"] ] },
-  { dzien: "Wtorek", tytul: "Bergamo i Górne Miasto", kroki: [
-    ["Rano", "Kolejką do Città Alta, Piazza Vecchia i dzwonnica Campanone, czynna od 10"],
-    ["Przed południem", "Bazylika Santa Maria Maggiore i kaplica Colleoni, zamykana od 12:30 do 14"],
-    ["Obiad", "Trattoria La Colombina, Via Borgo Canale 12. Zarezerwuj kilka dni wcześniej"],
-    ["Po południu", "Lody stracciatella w La Marianna przy Colle Aperto i spacer po weneckich murach"],
-    ["Zamiast tego", "Jeśli wyjeżdżasz późno, wróć do Mediolanu na Pinakotekę Brera i Porta Nuova"] ] }
+// Plany dnia. Każdy przystanek: kiedy, tytul, opis oraz jedno z pól:
+//   id: miejsce lub wycieczka z tego pliku (przycisk przeniesie do jej opisu),
+//   danie: nazwa z listy JEDZENIE (przeniesie do dania),
+//   cel: adres dla Map Google, gdy miejsca nie ma na stronie.
+// rysunek: nazwa z rysunki.js, gdy nie ma id ani dania.
+const PLANY = [
+  // Ułożony pod dni zamknięcia: w poniedziałek muzea są nieczynne
+  { id: "bergamo", nazwa: "Trzy dni z Bergamo", dni: [
+    { dzien: "Niedziela", tytul: "Mediolan", wstep: "Katedra, Leonardo i wieczór nad kanałami.",
+      powrot: "Pociągi do Bergamo odjeżdżają z Milano Centrale cztery minuty po pełnej godzinie. Ostatnie o 22:04 i 0:04.", kroki: [
+      { kiedy: "8:02", tytul: "Pociąg do Mediolanu", opis: "Z Bergamo prosto na Milano Centrale, przyjazd o 8:51.", rysunek: "pociag", cel: "Stazione di Bergamo" },
+      { kiedy: "Rano", tytul: "Duomo", opis: "Najpierw tarasy, zanim zrobi się tłoczno.", id: "duomo" },
+      { kiedy: "Przed południem", tytul: "Galleria i La Scala", opis: "Przejdź pasażem pod szklanym dachem na plac przed operą.", id: "galleria" },
+      { kiedy: "Obiad", tytul: "Risotto u Masuellego", opis: "W niedzielę trattoria działa tylko w porze obiadu.", danie: "Risotto alla milanese" },
+      { kiedy: "Po południu", tytul: "Ostatnia Wieczerza", opis: "Tylko z biletem kupionym wcześniej. Bądź 30 minut przed czasem.", id: "wieczerza" },
+      { kiedy: "Potem", tytul: "Sant’Ambrogio", opis: "Kilkanaście minut spacerem, spokojny dziedziniec z arkadami.", id: "ambrogio" },
+      { kiedy: "Pod wieczór", tytul: "Navigli", opis: "W ostatnią niedzielę miesiąca zacznij dzień od nich, bo stoi tam targ antyków.", id: "navigli" } ] },
+    { dzien: "Poniedziałek", tytul: "Jezioro Como", wstep: "Muzea w Mediolanie są zamknięte, więc jedziemy nad wodę.",
+      powrot: "Z Como San Giovanni wracasz przez Milano Centrale. Licz około 2 godzin.", kroki: [
+      { kiedy: "8:02", tytul: "Pociąg nad jezioro", opis: "Przesiadka na Milano Centrale do Como San Giovanni.", rysunek: "pociag", cel: "Stazione di Bergamo" },
+      { kiedy: "Przed południem", tytul: "Como", opis: "Marmurowa katedra i promenada nad jeziorem.", id: "como", rysunek: "como" },
+      { kiedy: "Po południu", tytul: "Kolejka do Brunate", opis: "Siedem minut na punkt widokowy. Po zimowym przeglądzie rusza 1 marca 2027.", rysunek: "brunate", cel: "Funicolare Como Brunate" },
+      { kiedy: "Wieczór", tytul: "Casoncelli w Bergamo", opis: "Osteria D’Ambrosio „Da Giuliana”, Via Broseta 58. W poniedziałek otwarta, płatność tylko gotówką.", rysunek: "casoncelli", cel: "Osteria D’Ambrosio Da Giuliana, Via Broseta 58, Bergamo" } ] },
+    { dzien: "Wtorek", tytul: "Bergamo", wstep: "Górne Miasto bez pośpiechu i bez dojazdów.",
+      powrot: "Wyjeżdżasz późno? Zamiast tego wróć do Mediolanu na Pinakotekę Brera i Porta Nuova.", kroki: [
+      { kiedy: "Rano", tytul: "Città Alta", opis: "Kolejką na górę, potem Piazza Vecchia i dzwonnica Campanone, czynna od 10.", id: "bergamo", rysunek: "bergamo" },
+      { kiedy: "Przed południem", tytul: "Santa Maria Maggiore", opis: "Bazylika i kaplica Colleoni obok. Kaplica ma przerwę od 12:30 do 14.", rysunek: "colleoni", cel: "Cappella Colleoni, Bergamo" },
+      { kiedy: "Obiad", tytul: "Trattoria La Colombina", opis: "Via Borgo Canale 12. Zarezerwuj stolik kilka dni wcześniej.", rysunek: "casoncelli", cel: "Trattoria La Colombina, Via Borgo Canale 12, Bergamo" },
+      { kiedy: "Po południu", tytul: "Lody i weneckie mury", opis: "Stracciatella w La Marianna przy Colle Aperto, a potem spacer po murach.", rysunek: "lody", cel: "La Marianna, Largo Colle Aperto 4, Bergamo" } ] } ] },
+  { id: "mediolan", nazwa: "Dwa dni w Mediolanie", dni: [
+    { dzien: "Dzień pierwszy", tytul: "Centrum", wstep: "Klasyka na piechotę, od katedry po park.", kroki: [
+      { kiedy: "Rano", tytul: "Duomo", opis: "Katedra i tarasy, zanim zrobi się tłoczno.", id: "duomo" },
+      { kiedy: "Przed południem", tytul: "Galleria i La Scala", opis: "Przejdź pasażem na plac przed operą.", id: "galleria" },
+      { kiedy: "Obiad", tytul: "Risotto alla milanese", opis: "Złote od szafranu. Sprawdź, gdzie je zjeść.", danie: "Risotto alla milanese" },
+      { kiedy: "Po południu", tytul: "Pinacoteca di Brera", opis: "Mantegna, Rafael i Caravaggio, z rezerwacją.", id: "brera" },
+      { kiedy: "Potem", tytul: "Castello Sforzesco", opis: "Dziedzińce zamku są bezpłatne.", id: "castello" },
+      { kiedy: "Wieczór", tytul: "Arco della Pace", opis: "Przez Parco Sempione na aperitivo przy łuku.", id: "sempione" } ] },
+    { dzien: "Dzień drugi", tytul: "Leonardo i kanały", wstep: "Rano mistrz, wieczorem woda.", kroki: [
+      { kiedy: "Rano", tytul: "Ostatnia Wieczerza", opis: "O godzinie z rezerwacji.", id: "wieczerza" },
+      { kiedy: "Przed południem", tytul: "Sant’Ambrogio", opis: "Kilkanaście minut spacerem.", id: "ambrogio" },
+      { kiedy: "Obiad", tytul: "Panzerotto", opis: "Coś szybkiego do ręki, przy Duomo.", danie: "Panzerotto" },
+      { kiedy: "Po południu", tytul: "Porta Nuova", opis: "Bosco Verticale i dzielnica Isola.", id: "portanuova" },
+      { kiedy: "Wieczór", tytul: "Navigli", opis: "Kanały o zachodzie słońca.", id: "navigli" } ] } ] }
 ];
 
 const DZIELNICE = [

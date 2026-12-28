@@ -6,14 +6,15 @@
 body::after { content: ""; position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: .07; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23z)'/%3E%3C/svg%3E"); }
 
 /* Nagłówek */
-#postep-strony { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--zloto); transform: scaleX(0); transform-origin: left; }
+#postep-strony { position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--zloto); transform: scaleX(0); transform-origin: left; }
 nav a { position: relative; }
-nav a::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 10px; height: 2px; background: var(--zloto); transform: scaleX(0); transition: transform .35s var(--wyjscie); }
+nav a::after { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--zloto); transform: scaleX(0); transition: transform .35s var(--wyjscie); }
+nav a.tu svg { transform: translateY(-2px) scale(1.08); }
 nav a.tu { color: var(--zloto); }
 nav a.tu::after { transform: scaleX(1); }
 
 /* ── Scena ── */
-#start { position: relative; display: flex; align-items: center; min-height: clamp(560px, calc(100vh - 60px), 860px); padding-block: 40px 200px; overflow: hidden; background: linear-gradient(#79b9c9 0%, #b9d6c8 30%, #fbe3ae 58%, #f9b978 78%, #ee9560 92%); }
+#start { position: relative; display: flex; align-items: center; min-height: clamp(560px, calc(100vh - 66px), 860px); padding-block: 40px 200px; overflow: hidden; background: linear-gradient(#79b9c9 0%, #b9d6c8 30%, #fbe3ae 58%, #f9b978 78%, #ee9560 92%); }
 .powitanie { position: relative; z-index: 2; max-width: 520px; }
 .powitanie p { font-size: 19px; margin-top: 20px;  }
 .powitanie h1 { color: #a3201a; font-size: clamp(50px, 7vw, 92px); }
@@ -68,7 +69,7 @@ section { background: var(--czern); color: var(--tekst); }
 #jedzenie { --czern: #fff8ea; --zloto: #b3221a; }
 #okolica { --czern: #bfe0e0; --czern2: #f4e7c4; --zloto: #a3301a; --zloto-cien: #c79a72; --tekst2: #4c4a48; }
 footer { --zloto: #ffd277; background: #35201a; color: #fff4dc; }
-header { box-shadow: 0 3px 14px rgb(80 35 10 / .2); }
+header { box-shadow: 0 -3px 14px rgb(80 35 10 / .2); }
 /* Pranie na sznurze między sekcjami */
 #dzielnice { position: relative; padding-top: clamp(150px, 14vw, 180px); }
 #dzielnice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 108px; background: url(../img/pranie.svg) center top / 640px 110px repeat-x; transform-origin: top; animation: markiza 3.6s ease-in-out infinite alternate; }
@@ -107,8 +108,6 @@ header { box-shadow: 0 3px 14px rgb(80 35 10 / .2); }
 @keyframes uderzenie { 40% { transform: translateY(4px) rotate(-.6deg); } }
 
 /* ── Plan: linia rysuje się przy przewijaniu ── */
-.dni ol { position: relative; border-left-color: var(--zloto-cien); }
-.dni ol::before { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: var(--zloto); transform: scaleY(var(--droga, 1)); transform-origin: top; }
 
 /* ── Dzielnice jak marmurowe tabliczki ulic ── */
 #lista-dzielnic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -185,6 +184,65 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 270px
 #miejsca, #dzielnice, #jedzenie, #okolica { overflow-x: clip; }
 
 @media (max-width: 700px) { .golebie { top: 57%; } }
+/* ── Plan: dni i trasa z przystankami ── */
+.plan { display: grid; grid-template-columns: 340px 1fr; gap: 72px; align-items: start; }
+.plan-bok { position: sticky; top: 40px; }
+#wybor-planu { margin: 0 0 28px; }
+#wybor-dnia { display: grid; }
+#wybor-dnia button { position: relative; padding: 16px 0 16px 22px; text-align: left; background: none; border: 0; border-top: 1px solid var(--zloto-cien); color: var(--tekst); cursor: pointer; transition: padding .4s var(--wyjscie); }
+#wybor-dnia button::before { content: ""; position: absolute; left: 0; top: -1px; bottom: 0; width: 4px; background: var(--zloto); transform: scaleY(0); transform-origin: top; transition: transform .4s var(--wyjscie); }
+#wybor-dnia b { display: block; font: 600 27px/1.15 var(--tytul); font-variation-settings: "opsz" 18; }
+#wybor-dnia span { font: 16px/1.4 Figtree, system-ui, sans-serif; color: var(--tekst2); }
+#wybor-dnia [aria-selected="true"] { padding-left: 32px; color: var(--zloto); }
+#wybor-dnia [aria-selected="true"]::before { transform: none; }
+#dzien:focus { outline: none; }
+.wstep { font: italic 600 clamp(24px, 2.6vw, 32px)/1.25 var(--tytul); font-variation-settings: "opsz" 18; color: var(--zloto); margin-bottom: 36px; text-wrap: balance; }
+.trasa-dnia { position: relative; display: grid; gap: 34px; }
+.trasa-dnia::before, .trasa-dnia::after { content: ""; position: absolute; left: 63px; top: 40px; bottom: 80px; width: 2px; }
+.trasa-dnia::before { background: repeating-linear-gradient(var(--zloto-cien) 0 7px, transparent 7px 14px); }
+.trasa-dnia::after { background: var(--zloto); transform: scaleY(var(--droga, 1)); transform-origin: top; }
+.trasa-dnia li { position: relative; z-index: 1; display: grid; grid-template-columns: 128px 1fr; gap: 30px; align-items: center; }
+.kadr { position: relative; display: block; aspect-ratio: 200 / 250; border: 5px solid #fffaf0; border-radius: 999px 999px 4px 4px; overflow: hidden; background: var(--czern2); box-shadow: 0 14px 22px -12px rgb(0 0 0 / .6); contain: paint; }
+.kadr svg, .kadr img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.trasa-dnia .pora { color: var(--zloto); font-weight: 600; }
+.trasa-dnia h3 { font-size: 29px; margin: 2px 0 6px; }
+.trasa-dnia .byl .pora::after { content: "  ✓ zwiedzone"; }
+.do-miejsca, .trasa-dnia a, .nastepny { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0; font: 600 16px/1.2 Figtree, system-ui, sans-serif; color: var(--zloto); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+.powrot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--zloto-cien); color: var(--tekst2); }
+.nastepny { margin-top: 24px; min-height: 48px; padding: 0 22px; border: 1px solid var(--zloto); border-radius: 3px; text-decoration: none; transition: background .25s, color .25s; }
+#do-planu { position: fixed; z-index: 6; left: 50%; bottom: calc(var(--pasek) + 14px); translate: -50% 0; min-height: 46px; padding: 0 24px; font: 600 16px/1 Figtree, system-ui, sans-serif; color: #35201a; background: #ffd277; border: 0; border-radius: 99px; box-shadow: 0 8px 22px rgb(53 32 26 / .4); cursor: pointer; animation: pojaw .5s .5s var(--wyjscie) both; }
+.trasa-dnia li, .wstep { animation: przystanek .6s var(--wyjscie) both; animation-delay: calc(var(--i, 0) * 65ms); }
+@keyframes przystanek { from { opacity: 0; transform: translateX(calc(var(--kier, 1) * 44px)); } }
+.wskazane h3 { animation: wskaz 2.2s var(--wyjscie); }
+@keyframes wskaz { from { text-decoration: underline 3px var(--zloto); text-underline-offset: 8px; color: var(--zloto); } to { text-decoration: underline 3px transparent; text-underline-offset: 8px; } }
+h3:focus { outline: none; }
+/* Przelot obrazu między planem a miejscem */
+header { view-transition-name: pasek; }
+::view-transition-group(kadr) { animation-duration: .75s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+::view-transition-old(kadr), ::view-transition-new(kadr) { height: 100%; object-fit: cover; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .55s; }
+::view-transition-group(pasek) { z-index: 2; }
+@media (max-width: 900px) {
+  .plan { grid-template-columns: 1fr; gap: 30px; }
+  .plan-bok { position: static; }
+  #wybor-dnia { grid-auto-flow: column; grid-auto-columns: auto; justify-content: stretch; gap: 12px; scroll-margin-top: 16px; }
+  #wybor-dnia button, #wybor-dnia [aria-selected="true"] { padding: 12px 0 0; }
+  #wybor-dnia button::before { right: 0; bottom: auto; width: auto; height: 3px; transform: scaleX(0); transform-origin: left; }
+  #wybor-dnia b { font-size: clamp(16px, 4.7vw, 24px); }
+  #wybor-dnia span { font-size: 14px; }
+}
+@media (max-width: 520px) {
+  .trasa-dnia { gap: 28px; }
+  .trasa-dnia li { grid-template-columns: 104px 1fr; gap: 18px; }
+  .trasa-dnia::before, .trasa-dnia::after { left: 51px; }
+  .trasa-dnia h3 { font-size: 24px; }
+}
+@media (hover: hover) {
+  .kadr svg, .kadr img { transition: transform .6s var(--wyjscie); }
+  .trasa-dnia li:hover .kadr > * { transform: scale(1.06); }
+  .nastepny:hover { background: var(--zloto); color: var(--na-akcencie); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tramwaj { transform: translateX(8vw); }

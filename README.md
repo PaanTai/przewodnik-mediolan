@@ -10,6 +10,7 @@ Strona HTML w kolorach starego włoskiego kina: Mediolan i wycieczki po okolicy.
 | `css/style.css` | Wygląd. Kolory są na samej górze pliku. |
 | `css/ruch.css`, `js/ruch.js` | Scena na początku strony, animacje i przejścia. |
 | `js/rysunki.js` | Rysunki miejsc w arkadach. |
+| `js/plan.js` | Zakładka „Plan”: dni, przystanki i przejścia do miejsc. |
 | `index.html` | Układ strony i teksty praktyczne. |
 | `js/app.js` | Składa stronę z treści. |
 | `js/ustawienia.js` | Klucz do Map Google. |

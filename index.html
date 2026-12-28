@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Przewodnik po Mediolanie</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Przewodnik po Mediolanie i okolicy: co zobaczyć, gdzie pospacerować, co zjeść i dokąd pojechać na jeden dzień.">
 <meta name="theme-color" content="#fff4dc">
 <link rel="icon" href="img/ikona.png">
@@ -21,7 +21,7 @@
 <header>
   <a class="logo" href="#start">Mediolan</a>
   <nav aria-label="Główna nawigacja">
-    <a href="#gdzie-jestem">Gdzie jestem?</a><a href="#miejsca">Miejsca</a><a href="#plan">Plan</a><a href="#dzielnice">Dzielnice</a><a href="#jedzenie">Jedzenie</a><a href="#okolica">Okolica</a><a href="#transport">Transport</a><a href="#praktyczne">Praktyczne</a>
+    <a href="#gdzie-jestem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-11.5a7 7 0 0 1 14 0C19 14.5 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>Gdzie jestem?</a><a href="#miejsca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10M2 21h20M9 21v-8a3 3 0 0 1 6 0v8"/></svg>Miejsca</a><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 6h.01M10 6h9M5 12h.01M10 12h9M5 18h.01M10 18h6"/></svg>Plan</a><a href="#dzielnice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l4-3 4 3v11M11 21V6l5-3 5 3v15M2 21h20M7 14v3M16 9v3M16 15v3"/></svg>Dzielnice</a><a href="#jedzenie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/></svg>Jedzenie</a><a href="#okolica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18l6-10 4 6 3-4 7 8M3 21q3-2 6 0t6 0 6 0"/></svg>Okolica</a><a href="#transport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM4 11h16M8 14h.01M16 14h.01M8 17l-2 4M16 17l2 4"/></svg>Transport</a><a href="#praktyczne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 11v5M12 8h.01"/></svg>Praktyczne</a>
   </nav>
   <div id="postep-strony" aria-hidden="true"></div>
 </header>
@@ -41,7 +41,7 @@
   </div>
   <div class="powitanie">
     <h1><span><b>Mediolan</b></span> <span><b>i okolice</b></span></h1>
-    <p>Przewodnik na weekend i trochę dłużej. Najważniejsze miejsca, gotowy plan na dwa dni, lokalna kuchnia i sześć wycieczek pociągiem za miasto.</p>
+    <p>Przewodnik na weekend i trochę dłużej. Najważniejsze miejsca, gotowe plany na dwa i trzy dni, lokalna kuchnia i sześć wycieczek pociągiem za miasto.</p>
     <p class="przyciski"><a href="#miejsca">Zobacz miejsca</a><a href="#okolica">Wycieczki za miasto</a></p>
   </div>
 </section>
@@ -77,10 +77,14 @@
 </section>
 
 <section id="plan">
-  <h2>Plan na trzy dni z Bergamo</h2>
-  <div id="dni-bergamo" class="dni"></div>
-  <h2 class="drugi">Dwa dni w samym Mediolanie</h2>
-  <div id="dni" class="dni"></div>
+  <div class="plan">
+    <div class="plan-bok">
+      <h2>Plan podróży</h2>
+      <div id="wybor-planu" class="start" role="group" aria-label="Wybierz plan"></div>
+      <div id="wybor-dnia" role="tablist" aria-label="Wybierz dzień"></div>
+    </div>
+    <div id="dzien" role="tabpanel" tabindex="-1"></div>
+  </div>
 </section>
 
 <section id="dzielnice">
@@ -159,6 +163,8 @@
 </section>
 </main>
 
+<button type="button" id="do-planu" hidden>Wróć do planu</button>
+
 <footer>
   <p class="fine" lang="it" aria-hidden="true">Fine</p>
   <p>Godziny i ceny sprawdzone w sieci 28 grudnia 2026. Mogą się zmienić, więc przed wizytą zajrzyj na oficjalne strony.</p>
@@ -186,6 +192,7 @@
 <script src="js/zwiedzone.js"></script>
 <script src="js/app.js"></script>
 <script src="js/gdzie-jestem.js"></script>
+<script src="js/plan.js"></script>
 <script src="js/ruch.js"></script>
 </body>
 </html>

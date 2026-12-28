@@ -11,7 +11,7 @@
       x.target.classList.replace("ukryj", "widac");
       setTimeout(() => x.target.classList.remove("widac"), 1800);
     }), { rootMargin: "0px 0px -8% 0px" });
-    wszystkie("h2:not(dialog h2, #dotarles h2), #lista-miejsc > li, .dni > article, #lista-dzielnic > li, #dania > li, .zwyczaje > div, #okolica .uklad > *, #lotniska > li, .ceny > div, .lista > li, #slowka > div").forEach(e => {
+    wszystkie("h2:not(dialog h2, #dotarles h2), #lista-miejsc > li, #lista-dzielnic > li, #dania > li, .zwyczaje > div, #okolica .uklad > *, #lotniska > li, .ceny > div, .lista > li, #slowka > div").forEach(e => {
       e.style.setProperty("--k", Math.min([...e.parentElement.children].indexOf(e) % 4, 3));
       e.classList.add("ukryj");
       odslon.observe(e);
@@ -27,7 +27,7 @@
   const nav = document.querySelector("nav");
   let aktywna = null;
 
-  const warstwy = wszystkie("[data-glebia]"), postep = document.querySelector("#postep-strony"), plany = wszystkie(".dni ol");
+  const warstwy = wszystkie("[data-glebia]"), postep = document.querySelector("#postep-strony"), trasaDnia = () => document.querySelector(".trasa-dnia");
   let czeka = false;
   const rysuj = () => {
     czeka = false;
@@ -35,7 +35,7 @@
     postep.style.transform = `scaleX(${Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - h))})`;
     if (!spokojnie) {
       if (y < h * 1.3) warstwy.forEach(e => { e.style.translate = `0 ${(y * e.dataset.glebia).toFixed(1)}px`; });
-      plany.forEach(o => { const r = o.getBoundingClientRect(); o.style.setProperty("--droga", Math.max(0, Math.min(1, (h * .72 - r.top) / r.height)).toFixed(3)); });
+      { const o = trasaDnia(); const r = o.getBoundingClientRect(); o.style.setProperty("--droga", Math.max(0, Math.min(1, (h * .72 - r.top) / r.height)).toFixed(3)); }
     }
     let teraz = null;
     for (const [sekcja, a] of zakladki) if (sekcja.getBoundingClientRect().top < h * .4) teraz = a;
@@ -44,7 +44,7 @@
       aktywna = teraz;
       if (teraz) {
         teraz.classList.add("tu"); teraz.setAttribute("aria-current", "true");
-        nav.scrollTo({ left: teraz.offsetLeft - nav.offsetLeft - 60, behavior: spokojnie ? "auto" : "smooth" });
+        nav.scrollTo({ left: teraz.offsetLeft - nav.offsetLeft - (nav.clientWidth - teraz.offsetWidth) / 2, behavior: spokojnie ? "auto" : "smooth" });
       }
     }
   };
