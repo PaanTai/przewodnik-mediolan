@@ -5,6 +5,12 @@
   const mapy = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   // Bez punktu startu Mapy Google prowadzą z miejsca, w którym jesteś
   const trasa = cel => "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=" + encodeURIComponent(cel);
+  const lista = l => `<ul class="dojazd">${l.map(([czym, jak]) => `<li><b>${esc(czym)}</b> ${esc(jak)}</li>`).join("")}</ul>`;
+  let start = "bergamo"; // skąd ruszamy: "bergamo" albo "mediolan"
+  const kroki = o => start === "bergamo" ? o.zBergamo : o.dojazd;
+  const wyborStartu = () => `<div class="start" role="group" aria-label="Skąd startujesz?">${[["bergamo", "Start z Bergamo"], ["mediolan", "Start z Mediolanu"]].map(([id, t]) =>
+    `<button type="button" data-start="${id}" aria-pressed="${start === id}">${t}</button>`).join("")}</div>`;
+  const trasaZBergamo = cel => start === "bergamo" ? zewn(trasa(cel) + "&origin=" + encodeURIComponent("Stazione di Bergamo"), "Trasa z Bergamo") : "";
   const dojazd = o => `<ul class="dojazd">${o.dojazd.map(([czym, jak]) => `<li><b>${esc(czym)}</b> ${esc(jak)}</li>`).join("")}</ul>`;
   const zewn = (url, tekst) => `<a href="${esc(url)}" target="_blank" rel="noopener">${tekst}</a>`;
 
@@ -76,10 +82,10 @@
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $("#pociag").animate?.(
       [{ transform: "translate(0, 0)", opacity: 1 }, { transform: `translate(${cx - mx}px, ${cy - my}px)`, opacity: 1, offset: .9 }, { transform: `translate(${cx - mx}px, ${cy - my}px)`, opacity: 0 }],
       { duration: 1300, easing: "ease-in-out" });
-    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(o.czas)}</p>
+    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(start === "bergamo" ? o.czasZBergamo : o.czas)}</p>
       <p>${esc(o.opis)}</p><p class="rada">${esc(o.rada)}</p>
-      <h4>Jak dojechać</h4>${dojazd(o)}
-      <p class="linki">${zewn(trasa(o.szer + "," + o.dl), "Trasa z Twojego miejsca")}${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;
+      <h4>Jak dojechać</h4>${wyborStartu()}${lista(kroki(o))}
+      <p class="linki">${o.id === "bergamo" ? "" : trasaZBergamo(o.szer + "," + o.dl)}${zewn(trasa(o.szer + "," + o.dl), "Trasa z Twojego miejsca")}${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;
   };
   $("#cele").innerHTML = OKOLICA.map(o => `<button type="button" id="cel-${o.id}" data-id="${o.id}">${esc(o.nazwa)}</button>`).join("");
   for (const s of ["#cele", "#mapa"]) $(s).addEventListener("click", e => {
@@ -93,8 +99,20 @@
   $("#dokad").innerHTML = `<optgroup label="Mediolan">${opcje(MIEJSCA)}</optgroup><optgroup label="Okolica">${opcje(OKOLICA)}</optgroup>`;
   const pokazDojazd = () => {
     const o = [...MIEJSCA, ...OKOLICA].find(x => x.id === $("#dokad").value);
-    $("#droga").innerHTML = dojazd(o) + `<p class="linki">${zewn(trasa(MIEJSCA.includes(o) ? o.nazwa + ", Milano" : o.szer + "," + o.dl), "Trasa z Twojego miejsca w Mapach Google")}</p>`;
+    const cel = MIEJSCA.includes(o) ? o.nazwa + ", Milano" : o.szer + "," + o.dl;
+    $("#skad").innerHTML = wyborStartu();
+    $("#droga").innerHTML = lista(kroki(o)) + `<p class="linki">${o.id === "bergamo" ? "" : trasaZBergamo(cel)}${zewn(trasa(cel), "Trasa z Twojego miejsca")}</p>`;
+    $("#baza").innerHTML = start === "bergamo" ? `<h3>Gdy śpisz w Bergamo</h3>${lista(BAZA_BERGAMO)}` : "";
   };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-start]");
+    if (!b || b.dataset.start === start) return;
+    const gdzie = b.closest("#cel") ? "#cel" : "#skad";
+    start = b.dataset.start;
+    pokazDojazd();
+    wybierz($("#cele [aria-pressed=true]").dataset.id);
+    $(`${gdzie} [data-start=${start}]`).focus({ preventScroll: true });
+  });
   $("#dokad").addEventListener("change", pokazDojazd);
   pokazDojazd();
 

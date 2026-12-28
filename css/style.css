@@ -122,7 +122,12 @@ footer p + p { margin-top: 10px; }
 .linki a { min-height: 44px; }
 .dojazd li { padding: 7px 0; border-top: 1px solid var(--zloto-cien); }
 .dojazd b { color: var(--zloto); margin-right: 4px; }
-.cel-podrozy { max-width: 720px; margin-bottom: 56px; }
+.podroz { margin-bottom: 56px; }
+#cel .start { grid-column: 1 / -1; }
+.start { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+#skad .start { margin: 0 0 24px; }
+.start button { min-height: 44px; padding: 8px 16px; font: 600 15px/1.2 Figtree, system-ui, sans-serif; color: var(--zloto); background: none; border: 1px solid var(--zloto); border-radius: 3px; cursor: pointer; transition: background .25s, color .25s; }
+.start button[aria-pressed="true"] { background: var(--zloto); color: var(--na-akcencie); }
 .cel-podrozy label { display: block; font: 600 25px/1.1 var(--tytul); font-variation-settings: "opsz" 18; margin-bottom: 12px; }
 .cel-podrozy select { width: 100%; min-height: 50px; margin-bottom: 14px; padding: 10px 14px; font: 600 17px Figtree, system-ui, sans-serif; color: var(--tekst); background: var(--czern2); border: 2px solid var(--zloto); border-radius: 3px; }
 .cel-podrozy .uwaga { margin-top: 10px; }
