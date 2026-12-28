@@ -3,6 +3,9 @@
   const $ = s => document.querySelector(s);
   const esc = t => String(t).replace(/[&<>"]/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[z]));
   const mapy = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  // Bez punktu startu Mapy Google prowadzą z miejsca, w którym jesteś
+  const trasa = cel => "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=" + encodeURIComponent(cel);
+  const dojazd = o => `<ul class="dojazd">${o.dojazd.map(([czym, jak]) => `<li><b>${esc(czym)}</b> ${esc(jak)}</li>`).join("")}</ul>`;
   const zewn = (url, tekst) => `<a href="${esc(url)}" target="_blank" rel="noopener">${tekst}</a>`;
 
   // Miejsca i filtry
@@ -10,10 +13,11 @@
     $("#lista-miejsc").innerHTML = MIEJSCA.filter(m => rodzaj === "wszystkie" || m.rodzaj === rodzaj).map((m, i) => `
       <li data-miejsce="${m.id}" class="${Zwiedzone.ma(m.id) ? "byl" : ""}" style="--i:${i}">
         <div class="arkada" aria-hidden="true"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">${RYSUNKI[m.id] || RYSUNKI.domyslny}</svg><span class="pieczatka">Visitato<small>Milano</small></span></div>
-        <div class="naglowek"><h3>${esc(m.nazwa)}</h3><p class="metro">${esc(m.metro)}</p>${Zwiedzone.przycisk(m.id)}</div>
+        <div class="naglowek"><h3>${esc(m.nazwa)}</h3>${Zwiedzone.przycisk(m.id)}</div>
         <div class="tresc"><p>${esc(m.opis)}</p>
         <p class="rada">${m.pilne ? "<strong>Zarezerwuj wcześniej.</strong> " : ""}${esc(m.rada)}</p>
-        <p class="linki">${zewn(mapy(m.nazwa + ", Milano"), "Pokaż na mapie")}${m.www ? zewn(m.www, "Oficjalna strona") : ""}</p></div>
+        <h4>Jak dojechać</h4>${dojazd(m)}
+        <p class="linki">${zewn(trasa(m.nazwa + ", Milano"), "Trasa z Twojego miejsca")}${zewn(mapy(m.nazwa + ", Milano"), "Pokaż na mapie")}${m.www ? zewn(m.www, "Oficjalna strona") : ""}</p></div>
       </li>`).join("");
   };
   pokazMiejsca("wszystkie");
@@ -44,7 +48,7 @@
         <figcaption>Fot. ${zewn("https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(d.plik), esc(d.autor))}, ${esc(d.licencja)}</figcaption></figure>` : `<div class="bez-zdjecia" lang="it" aria-hidden="true">${esc(d.nazwa)}</div>`}
       <h3 lang="it">${esc(d.nazwa)}</h3><p>${esc(d.opis)}</p>
       <div class="lokal"><h4 lang="it">${esc(d.lokal)}</h4><p lang="it">${esc(d.adres)}</p><p>${esc(d.kiedy)}</p>
-        ${zewn(mapy(d.lokal + ", " + d.adres + ", Milano"), "Pokaż na mapie")}</div></li>`).join("");
+        <p class="linki">${zewn(trasa(d.lokal + ", " + d.adres + ", Milano"), "Jak dojechać")}${zewn(mapy(d.lokal + ", " + d.adres + ", Milano"), "Pokaż na mapie")}</p></div></li>`).join("");
 
   // Mapa okolicy
   const pin = (o, klasa) => {
@@ -72,9 +76,10 @@
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $("#pociag").animate?.(
       [{ transform: "translate(0, 0)", opacity: 1 }, { transform: `translate(${cx - mx}px, ${cy - my}px)`, opacity: 1, offset: .9 }, { transform: `translate(${cx - mx}px, ${cy - my}px)`, opacity: 0 }],
       { duration: 1300, easing: "ease-in-out" });
-    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(o.czas)}</p><p class="skad">Pociągiem ${esc(o.skad)}.</p>
+    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(o.czas)}</p>
       <p>${esc(o.opis)}</p><p class="rada">${esc(o.rada)}</p>
-      <p class="linki">${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;
+      <h4>Jak dojechać</h4>${dojazd(o)}
+      <p class="linki">${zewn(trasa(o.szer + "," + o.dl), "Trasa z Twojego miejsca")}${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;
   };
   $("#cele").innerHTML = OKOLICA.map(o => `<button type="button" id="cel-${o.id}" data-id="${o.id}">${esc(o.nazwa)}</button>`).join("");
   for (const s of ["#cele", "#mapa"]) $(s).addEventListener("click", e => {
@@ -82,6 +87,16 @@
     if (c) wybierz(c.dataset.id);
   });
   wybierz(OKOLICA[0].id);
+
+  // Transport: wybór celu
+  const opcje = l => l.map(o => `<option value="${o.id}">${esc(o.nazwa)}</option>`).join("");
+  $("#dokad").innerHTML = `<optgroup label="Mediolan">${opcje(MIEJSCA)}</optgroup><optgroup label="Okolica">${opcje(OKOLICA)}</optgroup>`;
+  const pokazDojazd = () => {
+    const o = [...MIEJSCA, ...OKOLICA].find(x => x.id === $("#dokad").value);
+    $("#droga").innerHTML = dojazd(o) + `<p class="linki">${zewn(trasa(MIEJSCA.includes(o) ? o.nazwa + ", Milano" : o.szer + "," + o.dl), "Trasa z Twojego miejsca w Mapach Google")}</p>`;
+  };
+  $("#dokad").addEventListener("change", pokazDojazd);
+  pokazDojazd();
 
   const max = Math.max(...LOTNISKA.map(l => l.min));
   $("#lotniska").innerHTML = LOTNISKA.map(l => `

@@ -32,7 +32,7 @@
   const pokazKarte = () => {
     $("#karta").hidden = !wybrany;
     if (wybrany) $("#karta").innerHTML = `<h3>${esc(wybrany.nazwa)}</h3><button type="button" class="zamknij" aria-label="Zamknij">×</button>
-      <p>${ja ? odleglosc(metry(ja, wybrany)) + " stąd w linii prostej" : esc(wybrany.metro || wybrany.czas)}</p><div>${Zwiedzone.przycisk(wybrany.id)}${trasa(wybrany)}</div>`;
+      <p>${ja ? odleglosc(metry(ja, wybrany)) + " stąd w linii prostej" : esc(wybrany.czas || wybrany.dojazd[0][1])}</p><div>${Zwiedzone.przycisk(wybrany.id)}${trasa(wybrany)}</div>`;
   };
   const wybierz = id => { wybrany = PUNKTY.find(p => p.id === id) || null; pokazKarte(); };
   $("#blisko").addEventListener("click", e => {
