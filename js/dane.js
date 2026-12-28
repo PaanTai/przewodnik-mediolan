@@ -1,0 +1,117 @@
+// ─────────────────────────────────────────────────────────────
+//  TREŚĆ PRZEWODNIKA
+//  Chcesz coś dodać lub poprawić? Zmień tylko ten plik.
+//  Skopiuj istniejący wpis w nawiasach { ... }, i podmień tekst.
+// ─────────────────────────────────────────────────────────────
+
+// rodzaj: "zabytki" | "sztuka" | "spacery"
+const MIEJSCA = [
+  { nazwa: "Duomo", rodzaj: "zabytki", metro: "M1, M3 Duomo",
+    opis: "Katedra, od której wszystko się tu zaczyna. Budowę rozpoczęto w 1386 roku i prowadzono przez niemal pięć stuleci. Najwyższa iglica ze złotą Madonniną sięga 108,5 m.",
+    rada: "Wejdź na tarasy. Spaceruje się po dachu między iglicami, a przy dobrej pogodzie widać Alpy. Zwykle czynne 9–19, ostatnie bilety około 18.",
+    www: "https://www.duomomilano.it" },
+  { nazwa: "Ostatnia Wieczerza", rodzaj: "sztuka", metro: "M1 Conciliazione, M1 i M2 Cadorna",
+    opis: "Malowidło Leonarda da Vinci w dawnym refektarzu klasztoru Santa Maria delle Grazie. Wchodzi się w małych grupach, najwyżej 40 osób, na 15 minut.",
+    rada: "Rezerwacja jest obowiązkowa dla każdego, także dla niemowląt. Bądź 30 minut przed czasem. W poniedziałki zamknięte.",
+    www: "https://cenacolovinciano.org/en/info/", pilne: true },
+  { nazwa: "Galleria Vittorio Emanuele II", rodzaj: "zabytki", metro: "M1, M3 Duomo",
+    opis: "XIX-wieczny pasaż pod szklanym dachem, łączący plac katedralny z placem przed La Scalą. Wejście jest bezpłatne.",
+    rada: "Przyjdź rano, zanim zrobi się tłoczno, i spójrz w górę pod centralną kopułą." },
+  { nazwa: "Teatro alla Scala", rodzaj: "sztuka", metro: "M1, M3 Duomo",
+    opis: "Jedna z najsłynniejszych oper świata, otwarta w 1778 roku. Skromna fasada kryje złoto-czerwoną widownię.",
+    rada: "Nie masz biletu na spektakl? Przy teatrze działa muzeum. Godziny sprawdź na stronie opery.",
+    www: "https://www.teatroallascala.org" },
+  { nazwa: "Pinacoteca di Brera", rodzaj: "sztuka", metro: "M2 Lanza, M3 Montenapoleone",
+    opis: "Najważniejsza galeria malarstwa w mieście: Mantegna, Rafael, Caravaggio i „Pocałunek” Hayeza.",
+    rada: "Czynna od wtorku do niedzieli, 8:30–19:15, ostatnie wejście o 18. Potrzebna rezerwacja, a spóźnienie powyżej 15 minut oznacza utratę wejścia.",
+    www: "https://pinacotecabrera.org/en/visit/hours/", pilne: true },
+  { nazwa: "Castello Sforzesco", rodzaj: "zabytki", metro: "M1 Cairoli, M2 Lanza",
+    opis: "Zamek Sforzów z rozległymi dziedzińcami. W środku czeka Pietà Rondanini, ostatnia, niedokończona rzeźba Michała Anioła.",
+    rada: "Dziedzińce są bezpłatne i otwarte codziennie od rana. Muzea od wtorku do niedzieli, 10–17:30.",
+    www: "https://www.milanocastello.it" },
+  { nazwa: "Parco Sempione i Arco della Pace", rodzaj: "spacery", metro: "M1 Cairoli, M2 Lanza",
+    opis: "Park zaczyna się tuż za zamkiem. Na jego drugim końcu stoi Łuk Pokoju, przed którym wieczorem spotyka się pół miasta.",
+    rada: "Połącz park z zamkiem w jeden spacer i zakończ go aperitivo przy łuku." },
+  { nazwa: "Sant’Ambrogio", rodzaj: "zabytki", metro: "M2, M4 Sant’Ambrogio",
+    opis: "Romańska bazylika patrona miasta, założona w IV wieku. Ma ceglany dziedziniec z arkadami i dużo spokojniejszą atmosferę niż Duomo.",
+    rada: "To czynny kościół, więc zwiedzaj poza godzinami mszy i zakryj ramiona." },
+  { nazwa: "Navigli", rodzaj: "spacery", metro: "M2 Porta Genova",
+    opis: "Dwa kanały, stare kamienice i mosty. Najładniej jest tu przed zachodem słońca, kiedy zapełniają się stoliki nad wodą.",
+    rada: "Zwykle w ostatnią niedzielę miesiąca wzdłuż Naviglio Grande rozstawia się wielki targ antyków." },
+  { nazwa: "Porta Nuova i Bosco Verticale", rodzaj: "spacery", metro: "M2, M5 Garibaldi FS, M5 Isola",
+    opis: "Nowy Mediolan: wieżowce wokół placu Gae Aulenti i dwie wieże mieszkalne porośnięte drzewami.",
+    rada: "Najlepszy widok na zielone wieże jest z parku Biblioteca degli Alberi." }
+];
+
+const PLAN = [
+  { dzien: "Dzień pierwszy", tytul: "Klasyczne centrum", kroki: [
+    ["Rano", "Duomo i tarasy, zanim zrobi się tłoczno"],
+    ["Przed południem", "Galleria Vittorio Emanuele II i plac La Scali"],
+    ["Obiad", "Risotto alla milanese w okolicach Brery"],
+    ["Po południu", "Pinacoteca di Brera, z rezerwacją"],
+    ["Wieczór", "Zamek, Parco Sempione i aperitivo przy Arco della Pace"] ] },
+  { dzien: "Dzień drugi", tytul: "Leonardo, kanały i nowe miasto", kroki: [
+    ["Rano", "Ostatnia Wieczerza, o godzinie z rezerwacji"],
+    ["Przed południem", "Bazylika Sant’Ambrogio, kilkanaście minut spacerem"],
+    ["Obiad", "Coś szybkiego: panzerotto albo michetta"],
+    ["Po południu", "Porta Nuova, Bosco Verticale i dzielnica Isola"],
+    ["Wieczór", "Navigli o zachodzie słońca"] ] }
+];
+
+const DZIELNICE = [
+  { nazwa: "Brera", dla: "na pierwszy raz", opis: "Brukowane uliczki, galerie i historyczne kawiarnie. Blisko do wszystkiego, ale ceny są wysokie." },
+  { nazwa: "Navigli", dla: "na wieczór", opis: "Kanały, bary i restauracje jedna przy drugiej. Głośno do późna." },
+  { nazwa: "Isola", dla: "na kolację", opis: "Dawna dzielnica robotnicza u stóp wieżowców. Małe lokale i kreatywne bary." },
+  { nazwa: "Porta Venezia", dla: "na różnorodność", opis: "Wielokulturowa okolica z secesyjnymi kamienicami i ogrodami Indro Montanelli." },
+  { nazwa: "Paolo Sarpi", dla: "na przekąskę", opis: "Mediolańskie Chinatown. Deptak pełen barów z pierożkami i sklepów." },
+  { nazwa: "CityLife", dla: "na architekturę", opis: "Trzy wieżowce, park i trasa sztuki w plenerze na dawnych terenach targowych. Metro M5 Tre Torri." }
+];
+
+const JEDZENIE = [
+  ["Risotto alla milanese", "Kremowe risotto zabarwione szafranem na złoto. Obowiązkowe na początek."],
+  ["Ossobuco", "Duszona goleń cielęca z kością szpikową, często podawana właśnie z risotto."],
+  ["Cotoletta alla milanese", "Kotlet cielęcy w panierce. Wzmianka o nim pochodzi już z 1148 roku."],
+  ["Mondeghili", "Mediolańskie klopsiki z wołowiny, chleba i jajek. Dobre do aperitivo."],
+  ["Cassœula", "Sycący gulasz z wieprzowiny i kapusty. Danie na zimę."],
+  ["Michetta", "Pusta w środku bułka w kształcie róży, idealna na kanapkę."],
+  ["Panettone", "Wysoka bożonarodzeniowa babka, która narodziła się w Mediolanie."],
+  ["Barbajada", "Kawa z czekoladą, wymyślona w kawiarni obok La Scali."]
+];
+
+// szer/dl: współrzędne geograficzne (z Map Google: kliknij prawym przyciskiem na miejsce)
+// podpis: po której stronie kropki stoi nazwa: "l" (lewa) albo "p" (prawa)
+const OKOLICA = [
+  { id: "como", nazwa: "Como", szer: 45.810, dl: 9.084, podpis: "l", czas: "około 40 min", skad: "z Milano Centrale do Como San Giovanni, albo około godziny z Cadorna do Como Lago, tuż przy jeziorze",
+    opis: "Najprostsza droga nad słynne jezioro. Pasiasta marmurowa katedra, promenada i kolejka linowo-terenowa do Brunate, która w siedem minut wjeżdża na punkt widokowy.",
+    rada: "Kolejka bywa zamykana na przegląd, zwykle w chłodnych miesiącach." },
+  { id: "varenna", nazwa: "Varenna", szer: 46.010, dl: 9.284, podpis: "p", czas: "nieco ponad godzinę", skad: "z Milano Centrale, mniej więcej co godzinę",
+    opis: "Kolorowa wioska na wschodnim brzegu jeziora Como, ze stromymi uliczkami i ogrodami Villa Monastero.",
+    rada: "Prom do Bellagio płynie stąd około 15 minut, więc zobaczysz dwa miejsca w jeden dzień." },
+  { id: "bergamo", nazwa: "Bergamo", szer: 45.704, dl: 9.662, podpis: "p", czas: "około 50 min", skad: "z Milano Centrale lub Porta Garibaldi",
+    opis: "Górne Miasto, Città Alta, otoczone weneckimi murami z listy UNESCO. Piazza Vecchia, kaplica Colleoni i bazylika Santa Maria Maggiore.",
+    rada: "Ze stacji na górę jedzie autobus nr 1. Na obiad zamów casoncelli, miejscowe pierożki." },
+  { id: "monza", nazwa: "Monza", szer: 45.584, dl: 9.274, podpis: "p", czas: "około 15 min", skad: "z Milano Centrale lub Porta Garibaldi",
+    opis: "Willa królewska, ogromny park i tor Formuły 1. Najbliższa wycieczka, dobra na pół dnia.",
+    rada: "Podczas wrześniowego Grand Prix Włoch omijaj, jeśli nie jedziesz na wyścig." },
+  { id: "pavia", nazwa: "Pawia", szer: 45.186, dl: 9.158, podpis: "p", czas: "S13 co pół godziny", skad: "między innymi z Milano Porta Garibaldi",
+    opis: "Miasto uniwersyteckie nad Ticino z krytym mostem. Po drodze stoi Certosa di Pavia, jeden z najpiękniejszych klasztorów Lombardii.",
+    rada: "Klasztor ma własną stację, Certosa di Pavia. Idzie się stamtąd około 20 minut." },
+  { id: "stresa", nazwa: "Stresa", szer: 45.883, dl: 8.534, podpis: "p", czas: "60–70 min", skad: "z Milano Centrale",
+    opis: "Elegancki kurort nad Lago Maggiore i przystań na Wyspy Boromejskie. Isola Bella ma barokowy pałac i ogrody opadające tarasami do wody.",
+    rada: "Przed wyjazdem sprawdź rozkład. Z powodu prac na torach część pociągów bywa zastępowana autobusami." }
+];
+
+const LOTNISKA = [
+  { nazwa: "Linate", min: 12, jak: "metrem M4 do San Babila", cena: "zwykły bilet miejski, 2,20 €" },
+  { nazwa: "Malpensa", min: 37, jak: "pociągiem Malpensa Express do Cadorna, 52 min do Centrale", cena: "15 € w jedną stronę" },
+  { nazwa: "Bergamo (Orio al Serio)", min: 50, jak: "autobusem do Milano Centrale, w korkach dłużej", cena: "około 5–10 €" }
+];
+
+const ROZMOWKI = [
+  ["Dzień dobry", "Buongiorno", "błondżorno"],
+  ["Dziękuję", "Grazie", "gracje"],
+  ["Poproszę rachunek", "Il conto, per favore", "il konto, per fawore"],
+  ["Stolik dla dwojga", "Un tavolo per due", "un tawolo per due"],
+  ["Gdzie jest metro?", "Dov’è la metro?", "dowe la metro"],
+  ["Ile to kosztuje?", "Quanto costa?", "kłanto kosta"]
+];

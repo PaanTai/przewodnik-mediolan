@@ -1,0 +1,75 @@
+// Buduje stronę z treści zapisanej w dane.js.
+{
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"]/g, z => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[z]));
+  const mapy = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  const zewn = (url, tekst) => `<a href="${esc(url)}" target="_blank" rel="noopener">${tekst}</a>`;
+
+  // Miejsca i filtry
+  const pokazMiejsca = rodzaj => {
+    $("#lista-miejsc").innerHTML = MIEJSCA.filter(m => rodzaj === "wszystkie" || m.rodzaj === rodzaj).map(m => `
+      <li>
+        <h3>${esc(m.nazwa)}</h3>
+        <p class="metro">${esc(m.metro)}</p>
+        <p>${esc(m.opis)}</p>
+        <p class="rada">${m.pilne ? "<strong>Zarezerwuj wcześniej.</strong> " : ""}${esc(m.rada)}</p>
+        <p class="linki">${zewn(mapy(m.nazwa + ", Milano"), "Pokaż na mapie")}${m.www ? zewn(m.www, "Oficjalna strona") : ""}</p>
+      </li>`).join("");
+  };
+  pokazMiejsca("wszystkie");
+  $("#filtry").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    document.querySelectorAll("#filtry button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    pokazMiejsca(b.dataset.rodzaj);
+  });
+
+  $("#dni").innerHTML = PLAN.map(d => `
+    <article><h3>${esc(d.dzien)}</h3><p>${esc(d.tytul)}</p>
+      <ol>${d.kroki.map(([kiedy, co]) => `<li><span>${esc(kiedy)}</span>${esc(co)}</li>`).join("")}</ol></article>`).join("");
+
+  $("#lista-dzielnic").innerHTML = DZIELNICE.map(d =>
+    `<li><h3>${esc(d.nazwa)} <small>${esc(d.dla)}</small></h3><p>${esc(d.opis)}</p></li>`).join("");
+
+  $("#dania").innerHTML = JEDZENIE.map(([n, o]) => `<div><dt lang="it">${esc(n)}</dt><dd>${esc(o)}</dd></div>`).join("");
+
+  // Mapa okolicy
+  const pin = (o, klasa) => {
+    const [x, y] = MAPA.naMapie(o.szer, o.dl), lewo = o.podpis === "l";
+    return `<g class="${klasa}" ${o.id ? `data-id="${o.id}"` : ""} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+      <circle class="pole" r="30"/><circle class="kropka" r="8"/>
+      <text x="${lewo ? -16 : 16}" y="7" text-anchor="${lewo ? "end" : "start"}">${esc(o.nazwa)}</text></g>`;
+  };
+  const [mx, my] = MAPA.naMapie(45.464, 9.190);
+  $("#mapa").innerHTML = `
+    <path class="rzeki" d="${MAPA.rzeki}"/><path class="jeziora" d="${MAPA.jeziora}"/><path class="granica" d="${MAPA.granica}"/>
+    ${OKOLICA.map(o => { const [x, y] = MAPA.naMapie(o.szer, o.dl); return `<path class="trasa" data-id="${o.id}" d="M${mx} ${my}L${x} ${y}"/>`; }).join("")}
+    <text class="woda" x="275" y="205" text-anchor="end">Lago Maggiore</text>
+    <text class="woda" x="560" y="150">Lago di Como</text>
+    <text class="kraj" x="330" y="112" text-anchor="middle">Szwajcaria</text>
+    ${pin({ nazwa: "Mediolan", szer: 45.464, dl: 9.190, podpis: "l" }, "stolica")}
+    ${OKOLICA.map(o => pin(o, "cel")).join("")}`;
+
+  const wybierz = id => {
+    const o = OKOLICA.find(x => x.id === id);
+    document.querySelectorAll("#mapa [data-id]").forEach(e => e.classList.toggle("wybrany", e.dataset.id === id));
+    document.querySelectorAll("#cele button").forEach(e => e.setAttribute("aria-pressed", e.dataset.id === id));
+    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3><p class="czas">${esc(o.czas)}</p><p class="skad">Pociągiem ${esc(o.skad)}.</p>
+      <p>${esc(o.opis)}</p><p class="rada">${esc(o.rada)}</p>
+      <p class="linki">${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;
+  };
+  $("#cele").innerHTML = OKOLICA.map(o => `<button type="button" id="cel-${o.id}" data-id="${o.id}">${esc(o.nazwa)}</button>`).join("");
+  for (const s of ["#cele", "#mapa"]) $(s).addEventListener("click", e => {
+    const c = e.target.closest("[data-id]");
+    if (c) wybierz(c.dataset.id);
+  });
+  wybierz(OKOLICA[0].id);
+
+  const max = Math.max(...LOTNISKA.map(l => l.min));
+  $("#lotniska").innerHTML = LOTNISKA.map(l => `
+    <li><h4>${esc(l.nazwa)}</h4><div class="pasek"><i style="width:${l.min / max * 100}%"></i></div><b>${l.min} min</b>
+      <p>${esc(l.jak)}. ${esc(l.cena[0].toUpperCase() + l.cena.slice(1))}.</p></li>`).join("");
+
+  $("#slowka").innerHTML = ROZMOWKI.map(([pl, it, w]) =>
+    `<div><dt>${esc(pl)}</dt><dd><b lang="it">${esc(it)}</b> <span>${esc(w)}</span></dd></div>`).join("");
+}
