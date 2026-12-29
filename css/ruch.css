@@ -226,7 +226,7 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 270px
 .tylko-czytnik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .do-miejsca, .trasa-dnia a, .nastepny { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0; font: 600 16px/1.2 Figtree, system-ui, sans-serif; color: var(--zloto); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
 .powrot + .uwaga { margin-top: 14px; }
-.trasa-dnia .do-miejsca:hover, .trasa-dnia a:hover { background: none; color: var(--tekst); }
+.trasa-dnia .do-miejsca:hover, .trasa-dnia a:hover { background: none !important; color: var(--tekst) !important; }
 .powrot { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--zloto-cien); color: var(--tekst2); }
 .nastepny { margin-top: 24px; min-height: 48px; padding: 0 22px; border: 1px solid var(--zloto); border-radius: 3px; text-decoration: none; transition: background .25s, color .25s; }
 #do-planu { position: fixed; z-index: 6; left: 50%; bottom: calc(var(--pasek) + 14px); translate: -50% 0; min-height: 46px; padding: 0 24px; font: 600 16px/1 Figtree, system-ui, sans-serif; color: #35201a; background: #ffd277; border: 0; border-radius: 99px; box-shadow: 0 8px 22px rgb(53 32 26 / .4); cursor: pointer; animation: pojaw .5s .5s var(--wyjscie) both; }

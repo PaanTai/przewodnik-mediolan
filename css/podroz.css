@@ -41,3 +41,14 @@
 .telefon .przyciski:not(:has(button:not([hidden]))) { display: none; }
 @media (max-width: 900px) { #przed, .telefon { grid-template-columns: 1fr; } #przed { gap: 32px; } .telefon { padding: 22px 20px; } }
 @media (prefers-reduced-motion: reduce) { #przed input::before, .lista-wstep .pasek i { transition: none; } }
+
+/* Rezerwacja biletów */
+.bilet { margin: 18px 0 6px; padding: 16px 0 14px; border-block: 1px solid var(--zloto-cien); }
+.rezerwacje { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.rezerwuj, .trasa-dnia a.rezerwuj { display: inline-flex; align-items: center; min-height: 46px; margin: 0; padding: 12px 20px; font: 600 16px/1.2 Figtree, system-ui, sans-serif; color: var(--na-akcencie); background: var(--zloto); border: 1px solid var(--zloto); border-radius: 3px; text-decoration: none; transition: transform .2s var(--wyjscie); }
+.rezerwuj + .rezerwuj { color: var(--zloto); background: none; }
+.rezerwuj:active { transform: scale(.96); }
+#cel .bilet { grid-column: 1 / -1; }
+#cel .bilet p:first-child { margin-top: 0; }
+.trasa-dnia a.rezerwuj { margin: 12px 20px 6px 0; }
+@media (hover: hover) { .rezerwuj:hover, .trasa-dnia a.rezerwuj:hover { color: #fff4dc !important; background: #7d2712 !important; border-color: #7d2712; } }
