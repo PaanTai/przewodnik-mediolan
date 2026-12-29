@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-wersja="8f94c72b96">
+<html lang="pl" data-wersja="2d8c81a8ec">
 <head>
 <meta charset="utf-8">
 <title>Przewodnik po Mediolanie</title>
@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" href="img/ikona.png">
 <meta name="apple-mobile-web-app-title" content="Mediolan">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/czcionki.css?v=8f94c72b96">
-<link rel="stylesheet" href="css/style.css?v=8f94c72b96">
-<link rel="stylesheet" href="css/ruch.css?v=8f94c72b96">
-<link rel="stylesheet" href="css/podroz.css?v=8f94c72b96">
-<script src="js/swieze.js?v=8f94c72b96" defer></script>
+<link rel="stylesheet" href="css/czcionki.css?v=2d8c81a8ec">
+<link rel="stylesheet" href="css/style.css?v=2d8c81a8ec">
+<link rel="stylesheet" href="css/ruch.css?v=2d8c81a8ec">
+<link rel="stylesheet" href="css/podroz.css?v=2d8c81a8ec">
+<script src="js/swieze.js?v=2d8c81a8ec" defer></script>
 </head>
 <body>
 <a class="pomin" href="#miejsca">Przejdź do treści</a>
@@ -162,6 +162,28 @@
     <div class="pasek"><i id="lista-pasek"></i></div>
   </div>
   <div id="przed"></div>
+  <div id="budzet">
+    <h3>Budżet wyjazdu</h3>
+    <div class="uklad">
+      <div>
+        <div class="osoby"><span id="ile-osob">Liczba osób</span><div role="group" aria-labelledby="ile-osob"><button type="button" data-osoby="-1" aria-label="Mniej osób">−</button><output id="osoby"></output><button type="button" data-osoby="1" aria-label="Więcej osób">+</button></div></div>
+        <div id="koszty"></div>
+      </div>
+      <div class="portfel">
+        <p id="suma" role="status"></p>
+        <div class="pasek"><i id="budzet-pasek"></i></div>
+        <p id="zostalo"></p>
+        <form id="wydatek">
+          <label>Na co<input name="co" maxlength="60" required autocomplete="off" placeholder="np. kawa"></label>
+          <label>Kwota w €<input name="ile" inputmode="decimal" required autocomplete="off" placeholder="0,00"></label>
+          <button>Dopisz wydatek</button>
+          <p id="blad" role="alert"></p>
+        </form>
+        <ul id="wydatki"></ul>
+        <p class="uwaga">Wydatki wpisuj łącznie za wszystkich. Kwoty zostają tylko w tym telefonie.</p>
+      </div>
+    </div>
+  </div>
   <div class="telefon">
     <div>
       <h3>Przewodnik bez internetu</h3>
@@ -215,16 +237,17 @@
   <div class="przyciski"><button type="button" id="dotarles-tak">Tak, zwiedzone</button><button type="button" id="dotarles-nie">Jeszcze nie</button></div>
 </div>
 
-<script src="js/ustawienia.js?v=8f94c72b96"></script>
-<script src="js/mapa.js?v=8f94c72b96"></script>
-<script src="js/dane.js?v=8f94c72b96"></script>
-<script src="js/rysunki.js?v=8f94c72b96"></script>
-<script src="js/zwiedzone.js?v=8f94c72b96"></script>
-<script src="js/app.js?v=8f94c72b96"></script>
-<script src="js/gdzie-jestem.js?v=8f94c72b96"></script>
-<script src="js/plan.js?v=8f94c72b96"></script>
-<script src="js/teraz.js?v=8f94c72b96"></script>
-<script src="js/lista.js?v=8f94c72b96"></script>
-<script src="js/ruch.js?v=8f94c72b96"></script>
+<script src="js/ustawienia.js?v=2d8c81a8ec"></script>
+<script src="js/mapa.js?v=2d8c81a8ec"></script>
+<script src="js/dane.js?v=2d8c81a8ec"></script>
+<script src="js/rysunki.js?v=2d8c81a8ec"></script>
+<script src="js/zwiedzone.js?v=2d8c81a8ec"></script>
+<script src="js/app.js?v=2d8c81a8ec"></script>
+<script src="js/gdzie-jestem.js?v=2d8c81a8ec"></script>
+<script src="js/plan.js?v=2d8c81a8ec"></script>
+<script src="js/teraz.js?v=2d8c81a8ec"></script>
+<script src="js/lista.js?v=2d8c81a8ec"></script>
+<script src="js/budzet.js?v=2d8c81a8ec"></script>
+<script src="js/ruch.js?v=2d8c81a8ec"></script>
 </body>
 </html>

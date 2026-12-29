@@ -85,7 +85,21 @@ const MIEJSCA = [
 // odjazd: true, gdy „do” to godzina odjazdu pociągu, a nie wyjścia
 const PLANY = [
   // Ułożony pod dni zamknięcia: w poniedziałek muzea są nieczynne
-  { id: "bergamo", nazwa: "Trzy dni z Bergamo", uwaga: "Godziny pociągów pochodzą z rozkładu z grudnia 2026. Sprawdź je dzień wcześniej, bo mogą się zmienić.", dni: [
+  { id: "bergamo", nazwa: "Trzy dni z Bergamo", uwaga: "Godziny pociągów pochodzą z rozkładu z grudnia 2026. Sprawdź je dzień wcześniej, bo mogą się zmienić.",
+    // koszty na osobę w euro: [id, dział, nazwa, kwota, uwaga]
+    koszty: [
+      ["ivol", "Transport", "Io viaggio ovunque in Lombardia, 3 dni", 35.5, "Jeden bilet na pociągi, metro, kolejki i autobus na lotnisko w Bergamo. Osobne bilety to około 54 €."],
+      ["duomo", "Bilety wstępu", "Duomo z tarasami, winda", 26, "Schodami około 22 €."],
+      ["castello", "Bilety wstępu", "Muzea zamku Sforzów", 10, "Źródła podają 5 albo 10 €. Dziedzińce są bezpłatne."],
+      ["campanone", "Bilety wstępu", "Dzwonnica Campanone", 9, "Razem z Palazzo del Podestà."],
+      ["maggiore", "Bilety wstępu", "Santa Maria Maggiore", 5, "Kaplica Colleoni obok jest bezpłatna."],
+      ["masuelli", "Jedzenie", "Obiad u Masuellego", 25, "Szacunek. Samo risotto kosztuje około 15 €."],
+      ["navigli", "Jedzenie", "Kolacja nad kanałem", 25, "Szacunek."],
+      ["como", "Jedzenie", "Obiad w Como", 20, "Szacunek."],
+      ["giuliana", "Jedzenie", "Kolacja u Giuliany", 25, "Menu z winem, wodą, kawą i deserem. Tylko gotówka."],
+      ["colombina", "Jedzenie", "Obiad w La Colombinie", 25, "Szacunek z opinii gości."],
+      ["lody", "Jedzenie", "Lody w La Marianna", 4, "Szacunek."],
+      ["sniadania", "Jedzenie", "Śniadania i kawa, 3 dni", 15, "Szacunek, około 5 € dziennie."] ], dni: [
     { dzien: "Niedziela", tytul: "Mediolan", wstep: "Katedra, zamek i wieczór nad kanałami.",
       powrot: "Spóźnisz się na 20:04? Następne pociągi do Bergamo odjeżdżają cztery minuty po każdej pełnej godzinie, ostatnie o 22:04 i 0:04.", kroki: [
       { od: "7:50", do: "8:02", odjazd: true, dalej: "O 8:51 jesteś na Milano Centrale. Potem metro M3 do stacji Duomo, około 15 min.", tytul: "Pociąg do Mediolanu", opis: "Bądź na dworcu w Bergamo 10 minut wcześniej, z kupionym biletem.", rysunek: "pociag", cel: "Stazione di Bergamo" },
@@ -109,7 +123,17 @@ const PLANY = [
       { od: "11:05", do: "12:25", dalej: "Około 15 min pieszo przez Górne Miasto.", tytul: "Santa Maria Maggiore", opis: "Zacznij od kaplicy Colleoni obok, bo o 12:30 zamyka się na przerwę. Bazylika jest otwarta od 9 do 18.", rysunek: "colleoni", cel: "Cappella Colleoni, Bergamo" },
       { od: "12:45", do: "14:15", dalej: "Około 5 min pieszo.", kiedy: "Obiad", tytul: "Trattoria La Colombina", opis: "Via Borgo Canale 12. Zarezerwuj stolik na 12:45 kilka dni wcześniej.", danie: "Polenta e formaggio", rysunek: "casoncelli" },
       { od: "14:20", do: "16:00", dalej: "Z Colle Aperto zjedziesz autobusem linii 1 pod dworzec. Na lotnisko dolicz z dworca około 20 min.", tytul: "Lody i weneckie mury", opis: "Stracciatella w La Marianna przy Colle Aperto, a potem spacer po murach.", danie: "Gelato stracciatella" } ] } ] },
-  { id: "mediolan", nazwa: "Dwa dni w Mediolanie", dni: [
+  { id: "mediolan", nazwa: "Dwa dni w Mediolanie",
+    koszty: [
+      ["miasto", "Transport", "Bilet miejski na 24 godziny, 2 razy", 15.2, "Bez dojazdu do Mediolanu. Pociąg z Bergamo to 6,30 € w jedną stronę."],
+      ["duomo", "Bilety wstępu", "Duomo z tarasami, winda", 26, "Schodami około 22 €."],
+      ["brera", "Bilety wstępu", "Pinacoteca di Brera", 25, "Cena od 2027 roku."],
+      ["scala", "Bilety wstępu", "Muzeum La Scali", 12, "Cena z 2026 roku."],
+      ["masuelli", "Jedzenie", "Obiad z risotto", 25, "Szacunek. Samo risotto kosztuje około 15 €."],
+      ["aperitivo", "Jedzenie", "Aperitivo przy łuku", 15, "Szacunek."],
+      ["panzerotto", "Jedzenie", "Panzerotto z napojem", 6, "Szacunek."],
+      ["navigli", "Jedzenie", "Kolacja nad kanałem", 25, "Szacunek."],
+      ["sniadania", "Jedzenie", "Śniadania i kawa, 2 dni", 10, "Szacunek, około 5 € dziennie."] ], dni: [
     { dzien: "Dzień pierwszy", tytul: "Centrum", wstep: "Klasyka na piechotę, od katedry po park.", kroki: [
       { od: "9:00", do: "11:00", dalej: "Pasaż zaczyna się przy placu, 3 min pieszo.", tytul: "Duomo", opis: "Katedra i tarasy, zanim zrobi się tłoczno.", id: "duomo" },
       { od: "11:05", do: "11:50", dalej: "Komunikacją miejską około 30 min.", tytul: "Galleria i La Scala", opis: "Przejdź pasażem na plac przed operą.", id: "galleria" },
@@ -219,6 +243,26 @@ const OKOLICA = [
     bilet: { stan: "warto", opis: "Pałac i ogrody na Isola Bella, w 2026 roku 27 €. Sezon zaczyna się w marcu.", linki: [["Kup bilet na wyspy", "https://terreborromeo.it/en/ticket"]] } }
 ];
 
+// Miejsca na zdjęcia, klucz to id z MIEJSCA albo OKOLICA: [gdzie stanąć, co w kadrze, kiedy jest światło, czego szukać w Mapach Google]
+const FOTO = {
+  duomo: [["Przy pomniku konnym na placu", "Cała fasada na wprost, z daleka i bez zadzierania telefonu.", "Późne popołudnie, zimą od około 15:30. Pusty plac jest przed 8 rano.", "Monumento a Vittorio Emanuele II, Milano"], ["Na tarasach, między iglicami", "Ustaw się w osi łuków, żeby tworzyły tunel.", "Rano, zaraz po otwarciu.", "Terrazze del Duomo, Milano"]],
+  wieczerza: [["Via Caradosso, za kościołem", "Okrągła część kościoła z kopułą przypisywana Bramantemu.", "Przed południem.", "Via Caradosso, Milano"]],
+  galleria: [["Środek pasażu, pod kopułą", "Połóż telefon ekranem do góry i zrób zdjęcie przednią kamerą, kopuła wyjdzie równo.", "Około 8 rano bez tłumu, przed południem z najlepszym światłem.", "Ottagono Galleria Vittorio Emanuele II, Milano"]],
+  scala: [["Piazza della Scala", "Pomnik Leonarda na pierwszym planie, za nim teatr.", "O zmierzchu, gdy zapalają się latarnie.", "Piazza della Scala, Milano"]],
+  brera: [["Dziedziniec pinakoteki", "Napoleon w środku i dwa piętra arkad dookoła.", "W dzień, najlepiej przy lekkich chmurach.", "Cortile di Brera, Milano"], ["Via Madonnina", "Wąska, zakręcająca uliczka z kolorowymi domami.", "Późne popołudnie.", "Via Madonnina, Milano"]],
+  castello: [["Fontanna na Piazza Castello", "Woda na pierwszym planie, wieża zegarowa na wprost.", "Od rana do wczesnego popołudnia.", "Fontana di Piazza Castello, Milano"]],
+  sempione: [["Aleja przed Arco della Pace", "Stań na środku, żeby łuk wypadł w osi parku.", "Tuż po zachodzie słońca, gdy niebo jest jeszcze niebieskie.", "Arco della Pace, Milano"]],
+  ambrogio: [["Wejście na dziedziniec", "Fasada i dwie wieże w ramie z ceglanych arkad.", "Po południu.", "Basilica di Sant'Ambrogio, Milano"]],
+  navigli: [["Mostek przy Vicolo dei Lavandai", "Kanał w głąb i odbicia domów w wodzie.", "Od godziny przed zachodem słońca do zmroku, zimą od około 17.", "Vicolo dei Lavandai, Milano"]],
+  portanuova: [["Park Biblioteca degli Alberi", "Obie zielone wieże od dołu, z kawałkiem parku.", "Późny ranek, przy niebieskim niebie.", "Biblioteca degli Alberi, Milano"], ["Piazza Gae Aulenti", "Wieżowce odbite w wodzie.", "Po zachodzie, gdy świecą się okna.", "Piazza Gae Aulenti, Milano"]],
+  como: [["Falochron z rzeźbą Life Electric", "Miasto, jezioro i wzgórze Brunate za plecami.", "Po południu, gdy słońce oświetla wzgórze.", "Life Electric, Como"], ["Punkt widokowy w Brunate", "Como i jezioro z góry.", "Przed zachodem słońca.", "Belvedere Brunate, Como"]],
+  varenna: [["Passeggiata degli Innamorati", "Kolorowe domy nad samą wodą.", "Po południu, brzeg jest zwrócony na zachód.", "Passeggiata degli Innamorati, Varenna"]],
+  bergamo: [["Porta San Giacomo", "Biała brama i mury, a w dole całe Dolne Miasto.", "Tuż przed zachodem słońca, potem światła miasta.", "Porta San Giacomo, Bergamo"], ["Piazza Vecchia, pod ratuszem", "Kaplica Colleoni w ramie z łuków. W samej kaplicy nie wolno robić zdjęć.", "Rano, zanim plac się zapełni.", "Palazzo della Ragione, Bergamo"]],
+  monza: [["Na wprost głównego dziedzińca willi", "Symetryczna fasada z oboma skrzydłami.", "Po południu.", "Villa Reale di Monza"]],
+  pavia: [["Brzeg Ticino w Borgo Ticino", "Kryty most, a za nim kopuła katedry.", "W środku dnia, słońce jest za plecami.", "Borgo Ticino, Pavia"], ["Dziedziniec przed Certosą", "Marmurowa fasada klasztoru na wprost.", "Po południu, ale przed zamknięciem o 16.", "Certosa di Pavia"]],
+  stresa: [["Promenada nad jeziorem", "Isola Bella na tle gór.", "Po południu.", "Lungolago di Stresa"]]
+};
+
 // Praktyczne informacje dla osób z noclegiem w Bergamo (widoczne po wybraniu startu z Bergamo)
 const BAZA_BERGAMO = [
   ["Rano", "Pierwszy pociąg do Milano Centrale odjeżdża o 5:00."],
@@ -256,7 +300,7 @@ const PRZED = [
     { id: "colombina", co: "Stolik w La Colombinie", opis: "Wtorek, 12:45.", linki: [["Zadzwoń", "tel:+39035261402"]] } ] },
   { kiedy: "Dzień wcześniej", rzeczy: [
     { id: "strajki", co: "Strajki i rozkład pociągów", opis: "Strajki kolei zdarzają się często i są zapowiadane.", linki: [["Lista strajków", "https://www.mit.gov.it/calendario-scioperi"], ["Trenord", "https://www.trenord.it/en/"]] },
-    { id: "pociag", co: "Bilety na pociąg", opis: "Regionalne mają stałą cenę i kupisz je w aplikacji Trenord nawet tuż przed odjazdem." },
+    { id: "pociag", co: "Bilet na pociągi i metro", opis: "Io viaggio ovunque in Lombardia na 3 dni, 35,50 € od osoby. Kupisz w aplikacji Trenord, wybierając dzień startu." },
     { id: "gotowka", co: "Trochę gotówki", opis: "Na kolację w Bergamo i drobne zakupy na targu." },
     { id: "offline", co: "Przewodnik zapisany w telefonie", opis: "Otwórz go raz w domu, najlepiej z ikony na ekranie." } ] }
 ];

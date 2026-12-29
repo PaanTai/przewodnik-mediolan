@@ -17,6 +17,10 @@
   const bilet = o => o.bilet ? `<div class="bilet"><p><b>${REZERWACJA[o.bilet.stan]}.</b> ${esc(o.bilet.opis)}</p>
     <p class="rezerwacje">${o.bilet.linki.map(([t, url]) => `<a class="rezerwuj" href="${esc(url)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</p></div>` : "";
 
+  const APARAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4ZM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/></svg>';
+  const foto = o => FOTO[o.id] ? `<details class="foto"><summary>${APARAT}${FOTO[o.id].length > 1 ? "Najlepsze zdjęcia" : "Najlepsze zdjęcie"}</summary><ul>${FOTO[o.id].map(([gdzie, kadr, kiedy, szukaj]) =>
+    `<li><b>${esc(gdzie)}</b><span>${esc(kadr)}</span><span class="swiatlo">${esc(kiedy)}</span>${zewn(mapy(szukaj), "Pokaż punkt na mapie")}</li>`).join("")}</ul></details>` : "";
+
   // Miejsca i filtry
   const pokazMiejsca = rodzaj => {
     $("#lista-miejsc").innerHTML = MIEJSCA.filter(m => rodzaj === "wszystkie" || m.rodzaj === rodzaj).map((m, i) => `
@@ -24,7 +28,7 @@
         <div class="arkada" aria-hidden="true"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">${RYSUNKI[m.id] || RYSUNKI.domyslny}</svg>${Zwiedzone.para}</div>
         <div class="naglowek"><h3>${esc(m.nazwa)}</h3>${Zwiedzone.przycisk(m.id)}</div>
         <div class="tresc"><p>${esc(m.opis)}</p>
-        <p class="rada">${esc(m.rada)}</p>${bilet(m)}
+        <p class="rada">${esc(m.rada)}</p>${bilet(m)}${foto(m)}
         <h4>Jak dojechać</h4>${dojazd(m)}
         <p class="linki">${zewn(trasa(m.nazwa + ", Milano"), "Trasa z Twojego miejsca")}${zewn(mapy(m.nazwa + ", Milano"), "Pokaż na mapie")}${m.www ? zewn(m.www, "Oficjalna strona") : ""}</p></div>
       </li>`).join("");
@@ -89,7 +93,7 @@
     $("#cel").classList.remove("stempel");
     $("#cel").classList.toggle("byl", Zwiedzone.ma(o.id));
     $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(start === "bergamo" ? o.czasZBergamo : o.czas)}</p>${Zwiedzone.para}
-      <p>${esc(o.opis)}</p><p class="rada">${esc(o.rada)}</p>${bilet(o)}
+      <p>${esc(o.opis)}</p><p class="rada">${esc(o.rada)}</p>${bilet(o)}${foto(o)}
       <h4>Jak dojechać</h4>${wyborStartu()}${lista(kroki(o))}
       <p class="linki">${o.id === "bergamo" ? "" : trasaZBergamo(o.szer + "," + o.dl)}${zewn(trasa(o.szer + "," + o.dl), "Trasa z Twojego miejsca")}${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;
   };

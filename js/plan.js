@@ -41,6 +41,7 @@
         <div><p class="pora">${pora(k)}</p><h3>${esc(k.tytul)}</h3><p>${esc(k.opis)}</p>${rezerwuj(k)}${przycisk(k)}</div>${dalej(k)}</li>`).join("")}</ol>
       ${d.powrot ? `<p class="powrot">${esc(d.powrot)}</p>` : ""}
       ${p.uwaga ? `<p class="uwaga">${esc(p.uwaga)}</p>` : ""}
+      <p class="ile"><a href="#budzet">Ile to kosztuje?</a></p>
       ${nast ? `<button type="button" class="nastepny" data-dzien="${dzien + 1}">Następny dzień: ${esc(nast.tytul)}</button>` : ""}`;
     try { sessionStorage.setItem("plan", plan + "," + dzien); } catch { /* tryb prywatny */ }
     dispatchEvent(new Event("scroll"));

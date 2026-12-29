@@ -14,6 +14,7 @@ Strona HTML w kolorach starego włoskiego kina: Mediolan i wycieczki po okolicy.
 | `js/swieze.js` | Wczytuje nowszą wersję strony, gdy taka jest na serwerze. |
 | `js/teraz.js` | „Co teraz?”: odliczanie do wyjścia w dniu podróży. |
 | `js/lista.js` | Lista przed wyjazdem. |
+| `js/budzet.js` | Budżet: `koszty` z `PLANY` i własne wydatki w telefonie. |
 | `sw.js` | Zapisuje stronę w telefonie, żeby działała bez internetu. |
 | `js/plan.js` | Zakładka „Plan”: dni, przystanki i przejścia do miejsc. |
 | `index.html` | Układ strony i teksty praktyczne. |
