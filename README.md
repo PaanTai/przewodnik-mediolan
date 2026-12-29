@@ -12,6 +12,9 @@ Strona HTML w kolorach starego włoskiego kina: Mediolan i wycieczki po okolicy.
 | `js/rysunki.js` | Rysunki miejsc w arkadach. |
 | `wersja.sh` | Uruchom przed każdą publikacją. Nadaje plikom numer wersji, żeby telefony pokazały nową stronę. |
 | `js/swieze.js` | Wczytuje nowszą wersję strony, gdy taka jest na serwerze. |
+| `js/teraz.js` | „Co teraz?”: odliczanie do wyjścia w dniu podróży. |
+| `js/lista.js` | Lista przed wyjazdem. |
+| `sw.js` | Zapisuje stronę w telefonie, żeby działała bez internetu. |
 | `js/plan.js` | Zakładka „Plan”: dni, przystanki i przejścia do miejsc. |
 | `index.html` | Układ strony i teksty praktyczne. |
 | `js/app.js` | Składa stronę z treści. |

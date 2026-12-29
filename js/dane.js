@@ -231,3 +231,21 @@ const ROZMOWKI = [
   ["Gdzie jest metro?", "Dov’è la metro?", "dowe la metro"],
   ["Ile to kosztuje?", "Quanto costa?", "kłanto kosta"]
 ];
+
+// Lista przed wyjazdem, ułożona pod plan „Trzy dni z Bergamo”. „id” zapisuje się w telefonie, więc go nie zmieniaj.
+const PRZED = [
+  { kiedy: "Jak najszybciej", rzeczy: [
+    { id: "wieczerza", co: "Bilety na Ostatnią Wieczerzę", opis: "Na niedzielę, najlepiej na 15:30. 25 € od osoby. Znikają najszybciej.", linki: [["Kup bilety", "https://lastsupper.shop/en/"]] },
+    { id: "ekuz", co: "Karty EKUZ", opis: "Po jednej dla każdej osoby, bezpłatnie z NFZ.", linki: [["Jak złożyć wniosek", "https://www.nfz.gov.pl/dla-pacjenta/nasze-zdrowie-w-ue/leczenie-w-krajach-unii-europejskiej-i-efta/wypoczynek-w-panstwach-czlonkowskich-ueefta-ekuz/"]] },
+    { id: "dokumenty", co: "Dowód osobisty lub paszport", opis: "Sprawdź datę ważności. mObywatel za granicą nie wystarczy." } ] },
+  { kiedy: "Tydzień lub dwa wcześniej", rzeczy: [
+    { id: "duomo", co: "Bilety na tarasy Duomo", opis: "Na niedzielę rano, około 9:15.", linki: [["Oficjalna kasa", "https://ticket.duomomilano.it/"]] },
+    { id: "masuelli", co: "Stolik w Trattorii Masuelli", opis: "Niedziela, 12:30.", linki: [["Rezerwacja", "https://masuellitrattoria.com/"], ["Zadzwoń", "tel:+393701341450"]] },
+    { id: "giuliana", co: "Stolik w D’Ambrosio da Giuliana", opis: "Poniedziałek, 19:30. Weź gotówkę.", linki: [["Zadzwoń", "tel:+39035402926"]] },
+    { id: "colombina", co: "Stolik w La Colombinie", opis: "Wtorek, 12:45.", linki: [["Zadzwoń", "tel:+39035261402"]] } ] },
+  { kiedy: "Dzień wcześniej", rzeczy: [
+    { id: "strajki", co: "Strajki i rozkład pociągów", opis: "Strajki kolei zdarzają się często i są zapowiadane.", linki: [["Lista strajków", "https://www.mit.gov.it/calendario-scioperi"], ["Trenord", "https://www.trenord.it/en/"]] },
+    { id: "pociag", co: "Bilety na pociąg", opis: "Regionalne mają stałą cenę i kupisz je w aplikacji Trenord nawet tuż przed odjazdem." },
+    { id: "gotowka", co: "Trochę gotówki", opis: "Na kolację w Bergamo i drobne zakupy na targu." },
+    { id: "offline", co: "Przewodnik zapisany w telefonie", opis: "Otwórz go raz w domu, najlepiej z ikony na ekranie." } ] }
+];

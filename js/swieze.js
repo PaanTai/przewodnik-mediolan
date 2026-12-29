@@ -17,7 +17,8 @@
 
   // Przycisk „Odśwież”: zawsze pobiera stronę z serwera, z pominięciem pamięci telefonu
   const przycisk = document.querySelector("#odswiez"), wiesc = document.querySelector("#wiesc");
-  const powiedz = t => { wiesc.textContent = t; setTimeout(() => { wiesc.textContent = ""; }, 3500); };
+  let zniknie;
+  const powiedz = t => { wiesc.textContent = t; clearTimeout(zniknie); zniknie = setTimeout(() => { wiesc.textContent = ""; }, 3500); };
   // Po przewinięciu zostaje sama ikona, żeby nie zasłaniać treści
   const maly = () => przycisk.classList.toggle("maly", scrollY > 80);
   addEventListener("scroll", maly, { passive: true });
@@ -39,6 +40,17 @@
   try {
     if (sessionStorage.getItem("odswiezono")) { sessionStorage.removeItem("odswiezono"); powiedz("Masz najnowszą wersję strony."); }
   } catch { /* tryb prywatny */ }
+
+  // Zapis strony w telefonie
+  if ("serviceWorker" in navigator && /^(https:|http:\/\/localhost)/.test(location.href)) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => { /* bez zapisu strona działa jak dotąd */ });
+    navigator.serviceWorker.ready.then(() => {
+      document.querySelector("#offline-stan").innerHTML = "<b>✓ Zapisany w tym telefonie.</b> Plan, miejsca i jedzenie działają także w pociągu i w metrze. Mapa i trasy Google potrzebują sieci.";
+    });
+  }
+  const bezSieci = () => powiedz("Jesteś bez internetu. Plan i miejsca działają dalej.");
+  addEventListener("offline", bezSieci);
+  if (!navigator.onLine) bezSieci();
 
   // Powrót do karty otwartej wcześniej
   document.addEventListener("visibilitychange", () => { if (!document.hidden) sprawdz(); });

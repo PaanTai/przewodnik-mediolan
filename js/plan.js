@@ -39,6 +39,7 @@
       ${nast ? `<button type="button" class="nastepny" data-dzien="${dzien + 1}">Następny dzień: ${esc(nast.tytul)}</button>` : ""}`;
     try { sessionStorage.setItem("plan", plan + "," + dzien); } catch { /* tryb prywatny */ }
     dispatchEvent(new Event("scroll"));
+    document.dispatchEvent(new Event("plan"));
   };
 
   const naGore = el => {
@@ -110,5 +111,7 @@
     const k = PLANY[plan].dni[dzien].kroki[li.dataset.nr];
     li.classList.toggle("byl", !!k.id && Zwiedzone.ma(k.id));
   }));
+  // Dla teraz.js: który plan widać i przełączenie na dzisiejszy dzień
+  window.Plan = { teraz: () => ({ plan: PLANY[plan], dzien }), pokaz: d => { if (d !== dzien) { dzien = d; rysuj(); } } };
   rysuj();
 }
