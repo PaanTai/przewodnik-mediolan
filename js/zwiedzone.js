@@ -21,6 +21,17 @@ const Zwiedzone = (() => {
   });
 
   return {
+    // Para z mapą, pokazywana przy odhaczonych miejscach
+    para: `<span class="bylismy"><span class="para"><img src="img/bylismy.svg" alt="" width="300" height="262" loading="lazy"></span><b>Byliśmy tu</b></span>`,
+    pocztowka: nazwa => {
+      const p = document.createElement("div");
+      p.className = "pocztowka";
+      p.setAttribute("role", "status");
+      p.innerHTML = `<img src="img/bylismy.svg" alt="" width="300" height="262"><b>Byliśmy tu</b><span></span>`;
+      p.lastChild.textContent = nazwa;
+      document.body.append(p);
+      setTimeout(() => p.remove(), 4000);
+    },
     ma: id => lista.has(id),
     ustaw,
     przycisk: id => `<button type="button" class="odhacz" data-zwiedzone="${id}" aria-pressed="${lista.has(id)}">${lista.has(id) ? "✓ Zwiedzone" : "Odhacz"}</button>`

@@ -98,13 +98,27 @@ header { box-shadow: 0 -3px 14px rgb(80 35 10 / .2); }
 .odhacz { transition: background .25s, color .25s, transform .15s; }
 .odhacz:active, .przyciski a:active, .przyciski button:active, #filtry button:active, #cele button:active { transform: scale(.96); }
 
-.pieczatka { position: absolute; left: 50%; top: 56%; width: 122px; height: 122px; margin: -61px; display: grid; place-content: center; text-align: center; font: 600 21px/1 var(--tytul); font-variation-settings: "opsz" 11; color: #fff0d0; background: rgb(141 31 26 / .9); border: 3px double #fff0d0; outline: 4px solid rgb(141 31 26 / .9); border-radius: 50%; transform: rotate(-14deg) scale(0); opacity: 0; }
-.pieczatka small { font-size: 15px; margin-top: 5px; padding-top: 5px; border-top: 1px solid; }
-.byl .pieczatka { transform: rotate(-14deg); opacity: 1; }
-.byl .arkada svg { filter: sepia(.5) saturate(.8); }
-.stempel .pieczatka { animation: stempel .55s cubic-bezier(.3, 1.4, .5, 1); }
+/* Para z mapą i napis „Byliśmy tu” */
+.bylismy { display: none; }
+.bylismy img { display: block; width: 100%; height: auto; }
+.byl .bylismy { display: block; }
+.arkada .bylismy, .kadr .bylismy { position: absolute; inset: 0; }
+.para { position: absolute; inset: 0; display: flex; align-items: flex-end; overflow: hidden; border-radius: inherit; }
+.arkada .para img { margin: 0 0 15px; }
+.bylismy b { position: absolute; z-index: 2; left: -12px; right: -12px; bottom: -4px; padding: 7px 4px 8px; text-align: center; font: italic 600 21px/1.1 var(--tytul); font-variation-settings: "opsz" 11; color: #fff4dc; background: #a4351c; box-shadow: 0 4px 10px rgb(53 32 26 / .35); }
+.kadr .bylismy b { display: none; }
+#cel > .bylismy { grid-column: 1 / -1; position: relative; max-width: 260px; margin: 18px 12px 12px; }
+#cel:not(.byl) > .bylismy { display: none; }
+#cel .para { position: static; }
+.stempel .para img { animation: wyskok .7s .1s cubic-bezier(.3, 1.4, .5, 1) both; }
+.stempel .bylismy b { animation: wstega .45s .5s var(--wyjscie) both; }
 .stempel .arkada { animation: uderzenie .3s .2s; }
-@keyframes stempel { from { transform: rotate(16deg) scale(2.6); opacity: 0; } 45% { transform: rotate(-14deg) scale(.92); opacity: 1; } }
+@keyframes wyskok { from { transform: translateY(100%); } }
+@keyframes wstega { from { transform: scaleX(0); } }
+.pocztowka { position: fixed; z-index: 1200; left: 50%; top: calc(16px + env(safe-area-inset-top)); width: min(270px, 74vw); translate: -50% 0; padding: 14px 14px 16px; text-align: center; background: #fffaf0; color: #35201a; box-shadow: 0 18px 44px rgb(53 32 26 / .5); pointer-events: none; animation: pocztowka 4s var(--wyjscie) both; }
+.pocztowka img { display: block; width: 100%; height: auto; padding: 14px 12px 0; background: linear-gradient(#79b5c9, #f3cf8b); }
+.pocztowka b { display: block; margin-top: 12px; font: italic 600 30px/1.1 var(--tytul); color: #a4351c; }
+@keyframes pocztowka { 0% { opacity: 0; transform: translateY(-40px) rotate(-7deg); } 12%, 88% { opacity: 1; transform: rotate(-2deg); } 100% { opacity: 0; transform: translateY(-24px) rotate(-2deg); } }
 @keyframes uderzenie { 40% { transform: translateY(4px) rotate(-.6deg); } }
 
 /* ── Plan: linia rysuje się przy przewijaniu ── */
@@ -174,8 +188,6 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 270px
   .tresc { grid-column: 1 / -1; margin-top: 28px; }
   .naglowek { align-self: center; }
   .naglowek h3 { font-size: 26px; }
-  .pieczatka { width: 92px; height: 92px; margin: -46px; font-size: 16px; }
-  .pieczatka small { font-size: 13px; }
   #lista-dzielnic { grid-template-columns: 1fr; }
   #jedzenie::before { background-size: 66px 46px; height: 46px; }
 }
@@ -206,7 +218,7 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 270px
 .kadr svg, .kadr img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .trasa-dnia .pora { color: var(--zloto); font-weight: 600; }
 .trasa-dnia h3 { font-size: 29px; margin: 2px 0 6px; }
-.trasa-dnia .byl .pora::after { content: "  ✓ zwiedzone"; }
+.trasa-dnia .byl .pora::after { content: "Byliśmy tu"; display: block; font: italic 600 20px/1.3 var(--tytul); font-variation-settings: "opsz" 11; }
 .trasa-dnia .pora time { font-size: 19px; font-variant-numeric: tabular-nums; }
 .dalej { grid-column: 1 / -1; display: grid; grid-template-columns: 128px 1fr; gap: 30px; align-items: center; margin-top: -6px; color: var(--tekst2); line-height: 1.45; }
 .dalej b { color: var(--tekst); }

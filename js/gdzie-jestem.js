@@ -195,7 +195,7 @@
     navigator.vibrate?.(200);
   };
   const zamknijPytanie = () => { pytanie = null; $("#dotarles").hidden = true; };
-  $("#dotarles-tak").addEventListener("click", () => { const { id } = pytanie; zamknijPytanie(); Zwiedzone.ustaw(id, true); });
+  $("#dotarles-tak").addEventListener("click", () => { const { id, nazwa } = pytanie; zamknijPytanie(); Zwiedzone.pocztowka(nazwa); Zwiedzone.ustaw(id, true); });
   $("#dotarles-nie").addEventListener("click", () => { odlozone.add(pytanie.id); zamknijPytanie(); if (ja) sprawdzMiejsca(); });
 
   document.addEventListener("zwiedzone", () => {

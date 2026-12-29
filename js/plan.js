@@ -14,7 +14,7 @@
   const kadr = k => {
     const d = k.danie && !k.rysunek && JEDZENIE.find(x => x.nazwa === k.danie);
     return `<span class="kadr" aria-hidden="true">${d ? `<img src="img/jedzenie/${esc(d.zdjecie)}" alt="" loading="lazy">`
-      : `<svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">${RYSUNKI[k.rysunek || k.id] || RYSUNKI.domyslny}</svg>`}</span>`;
+      : `<svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">${RYSUNKI[k.rysunek || k.id] || RYSUNKI.domyslny}</svg>`}${k.id ? Zwiedzone.para : ""}</span>`;
   };
   const przycisk = k => {
     if (k.id || k.danie) return `<button type="button" class="do-miejsca" data-krok>${k.danie ? "Zobacz danie i lokal" : "Zobacz miejsce"}</button>`;

@@ -18,7 +18,7 @@
   const pokazMiejsca = rodzaj => {
     $("#lista-miejsc").innerHTML = MIEJSCA.filter(m => rodzaj === "wszystkie" || m.rodzaj === rodzaj).map((m, i) => `
       <li data-miejsce="${m.id}" class="${Zwiedzone.ma(m.id) ? "byl" : ""}" style="--i:${i}">
-        <div class="arkada" aria-hidden="true"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">${RYSUNKI[m.id] || RYSUNKI.domyslny}</svg><span class="pieczatka">Visitato<small>Milano</small></span></div>
+        <div class="arkada" aria-hidden="true"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">${RYSUNKI[m.id] || RYSUNKI.domyslny}</svg>${Zwiedzone.para}</div>
         <div class="naglowek"><h3>${esc(m.nazwa)}</h3>${Zwiedzone.przycisk(m.id)}</div>
         <div class="tresc"><p>${esc(m.opis)}</p>
         <p class="rada">${m.pilne ? "<strong>Zarezerwuj wcześniej.</strong> " : ""}${esc(m.rada)}</p>
@@ -35,7 +35,7 @@
     pokazMiejsca(b.dataset.rodzaj);
   });
 
-  // Pieczątka na rysunku po odhaczeniu
+  // Para z mapą na rysunku po odhaczeniu
   document.addEventListener("zwiedzone", () => document.querySelectorAll("[data-miejsce]").forEach(li => {
     const jest = Zwiedzone.ma(li.dataset.miejsce);
     li.classList.toggle("stempel", jest && (li.classList.contains("stempel") || !li.classList.contains("byl")));
@@ -82,7 +82,10 @@
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $("#pociag").animate?.(
       [{ transform: "translate(0, 0)", opacity: 1 }, { transform: `translate(${cx - mx}px, ${cy - my}px)`, opacity: 1, offset: .9 }, { transform: `translate(${cx - mx}px, ${cy - my}px)`, opacity: 0 }],
       { duration: 1300, easing: "ease-in-out" });
-    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(start === "bergamo" ? o.czasZBergamo : o.czas)}</p>
+    $("#cel").dataset.miejsce = o.id;
+    $("#cel").classList.remove("stempel");
+    $("#cel").classList.toggle("byl", Zwiedzone.ma(o.id));
+    $("#cel").innerHTML = `<h3>${esc(o.nazwa)}</h3>${Zwiedzone.przycisk(o.id)}<p class="czas">${esc(start === "bergamo" ? o.czasZBergamo : o.czas)}</p>${Zwiedzone.para}
       <p>${esc(o.opis)}</p><p class="rada">${esc(o.rada)}</p>
       <h4>Jak dojechać</h4>${wyborStartu()}${lista(kroki(o))}
       <p class="linki">${o.id === "bergamo" ? "" : trasaZBergamo(o.szer + "," + o.dl)}${zewn(trasa(o.szer + "," + o.dl), "Trasa z Twojego miejsca")}${zewn(mapy(o.nazwa === "Pawia" ? "Pavia, Italia" : o.nazwa + ", Italia"), "Pokaż na mapie")}${zewn("https://www.trenord.it/en/", "Rozkład pociągów")}</p>`;
