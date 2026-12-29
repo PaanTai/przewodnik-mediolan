@@ -14,6 +14,32 @@
     } catch { /* bez sieci zostaje to, co jest */ }
   };
   sprawdz();
+
+  // Przycisk „Odśwież”: zawsze pobiera stronę z serwera, z pominięciem pamięci telefonu
+  const przycisk = document.querySelector("#odswiez"), wiesc = document.querySelector("#wiesc");
+  const powiedz = t => { wiesc.textContent = t; setTimeout(() => { wiesc.textContent = ""; }, 3500); };
+  // Po przewinięciu zostaje sama ikona, żeby nie zasłaniać treści
+  const maly = () => przycisk.classList.toggle("maly", scrollY > 80);
+  addEventListener("scroll", maly, { passive: true });
+  maly();
+  przycisk.addEventListener("click", async () => {
+    if (przycisk.getAttribute("aria-busy") === "true") return;
+    przycisk.setAttribute("aria-busy", "true");
+    try {
+      const o = await fetch(location.href.split("#")[0], { cache: "reload" });
+      if (!o.ok) throw 0;
+      await o.text();
+      try { sessionStorage.setItem("odswiezono", "1"); } catch { /* tryb prywatny */ }
+      location.reload();
+    } catch {
+      przycisk.removeAttribute("aria-busy");
+      powiedz("Nie udało się odświeżyć. Sprawdź internet.");
+    }
+  });
+  try {
+    if (sessionStorage.getItem("odswiezono")) { sessionStorage.removeItem("odswiezono"); powiedz("Masz najnowszą wersję strony."); }
+  } catch { /* tryb prywatny */ }
+
   // Powrót do karty otwartej wcześniej
   document.addEventListener("visibilitychange", () => { if (!document.hidden) sprawdz(); });
   addEventListener("pageshow", e => { if (e.persisted) sprawdz(); });

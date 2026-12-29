@@ -181,7 +181,7 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 270px
 }
 @media (max-height: 520px) and (min-width: 821px), (max-height: 520px) and (orientation: landscape) { #start { padding-block: 28px 110px; } .powitanie { max-width: 50vw; } .katedra { width: min(42vw, 115vh); right: 2vw; transform: none; } .dachy, .dachy.dalsze { height: 90px; } .ksiezyc { right: 7%; top: 24%; width: clamp(90px, 13vw, 180px); aspect-ratio: 1; border-radius: 50%; background: #fff3c9; box-shadow: 0 0 90px 40px rgb(255 236 170 / .75); } }
 
-#miejsca, #dzielnice, #jedzenie, #okolica { overflow-x: clip; }
+#miejsca, #plan, #dzielnice, #jedzenie, #okolica { overflow-x: clip; }
 
 @media (max-width: 700px) { .golebie { top: 57%; } }
 /* ── Plan: dni i trasa z przystankami ── */
@@ -223,6 +223,15 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 270px
 .wskazane h3 { animation: wskaz 2.2s var(--wyjscie); }
 @keyframes wskaz { from { text-decoration: underline 3px var(--zloto); text-underline-offset: 8px; color: var(--zloto); } to { text-decoration: underline 3px transparent; text-underline-offset: 8px; } }
 h3:focus { outline: none; }
+/* Odświeżanie strony */
+#odswiez { position: fixed; z-index: 1040; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; background: #fff4dc; border: 1px solid #a4351c; border-radius: 99px; color: #a4351c; font: 600 15px/1 Figtree, system-ui, sans-serif; box-shadow: 0 4px 14px rgb(53 32 26 / .22); cursor: pointer; }
+#odswiez.maly { width: 44px; padding: 0; gap: 0; justify-content: center; }
+#odswiez.maly span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#odswiez svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#odswiez[aria-busy="true"] svg { animation: obrot .8s linear infinite; }
+@keyframes obrot { to { transform: rotate(360deg); } }
+#wiesc { position: fixed; z-index: 1060; left: 50%; bottom: calc(var(--pasek) + 14px); translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); padding: 12px 20px; background: #35201a; color: #fff4dc; border-radius: 99px; font-weight: 600; box-shadow: 0 8px 22px rgb(53 32 26 / .4); animation: pojaw .4s var(--wyjscie) both; }
+#wiesc:empty { display: none; }
 /* Przelot obrazu między planem a miejscem */
 header { view-transition-name: pasek; }
 ::view-transition-group(kadr) { animation-duration: .75s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }

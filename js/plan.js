@@ -5,6 +5,12 @@
   const spokojnie = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let plan = 0, dzien = 0, ostatni = null, skok = 0;
 
+  // Po odświeżeniu strony zostaje ten sam dzień
+  try {
+    const [p, d] = (sessionStorage.getItem("plan") || "0,0").split(",").map(Number);
+    if (PLANY[p]?.dni[d]) { plan = p; dzien = d; }
+  } catch { /* tryb prywatny */ }
+
   const kadr = k => {
     const d = k.danie && !k.rysunek && JEDZENIE.find(x => x.nazwa === k.danie);
     return `<span class="kadr" aria-hidden="true">${d ? `<img src="img/jedzenie/${esc(d.zdjecie)}" alt="" loading="lazy">`
@@ -31,6 +37,7 @@
       ${d.powrot ? `<p class="powrot">${esc(d.powrot)}</p>` : ""}
       ${p.uwaga ? `<p class="uwaga">${esc(p.uwaga)}</p>` : ""}
       ${nast ? `<button type="button" class="nastepny" data-dzien="${dzien + 1}">Następny dzień: ${esc(nast.tytul)}</button>` : ""}`;
+    try { sessionStorage.setItem("plan", plan + "," + dzien); } catch { /* tryb prywatny */ }
     dispatchEvent(new Event("scroll"));
   };
 
