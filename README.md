@@ -10,6 +10,8 @@ Strona HTML w kolorach starego włoskiego kina: Mediolan i wycieczki po okolicy.
 | `css/style.css` | Wygląd. Kolory są na samej górze pliku. |
 | `css/ruch.css`, `js/ruch.js` | Scena na początku strony, animacje i przejścia. |
 | `js/rysunki.js` | Rysunki miejsc w arkadach. |
+| `wersja.sh` | Uruchom przed każdą publikacją. Nadaje plikom numer wersji, żeby telefony pokazały nową stronę. |
+| `js/swieze.js` | Wczytuje nowszą wersję strony, gdy taka jest na serwerze. |
 | `js/plan.js` | Zakładka „Plan”: dni, przystanki i przejścia do miejsc. |
 | `index.html` | Układ strony i teksty praktyczne. |
 | `js/app.js` | Składa stronę z treści. |
