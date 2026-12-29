@@ -11,7 +11,7 @@
 // zBergamo: to samo dla osób, które startują z Bergamo
 // promien: z ilu metrów strona ma zapytać, czy odhaczyć miejsce
 // bilet: stan "wymagana" (bez rezerwacji nie wejdziesz), "warto" albo "opcja"; linki prowadzą na oficjalne strony sprzedaży.
-// W Planie przycisk rezerwacji mają tylko "wymagana" i "warto".
+// W Planie przycisk mają "wymagana" i "warto", a "opcja" tylko przy kroku z polem bilet: true.
 const REZERWACJA = { wymagana: "Rezerwacja obowiązkowa", warto: "Warto zarezerwować", opcja: "Bilet, jeśli wchodzisz" };
 const MIEJSCA = [
   { id: "duomo", nazwa: "Duomo", szer: 45.4642, dl: 9.1914, promien: 130, rodzaj: "zabytki",
@@ -86,14 +86,14 @@ const MIEJSCA = [
 const PLANY = [
   // Ułożony pod dni zamknięcia: w poniedziałek muzea są nieczynne
   { id: "bergamo", nazwa: "Trzy dni z Bergamo", uwaga: "Godziny pociągów pochodzą z rozkładu z grudnia 2026. Sprawdź je dzień wcześniej, bo mogą się zmienić.", dni: [
-    { dzien: "Niedziela", tytul: "Mediolan", wstep: "Katedra, Leonardo i wieczór nad kanałami.",
+    { dzien: "Niedziela", tytul: "Mediolan", wstep: "Katedra, zamek i wieczór nad kanałami.",
       powrot: "Spóźnisz się na 20:04? Następne pociągi do Bergamo odjeżdżają cztery minuty po każdej pełnej godzinie, ostatnie o 22:04 i 0:04.", kroki: [
       { od: "7:50", do: "8:02", odjazd: true, dalej: "O 8:51 jesteś na Milano Centrale. Potem metro M3 do stacji Duomo, około 15 min.", tytul: "Pociąg do Mediolanu", opis: "Bądź na dworcu w Bergamo 10 minut wcześniej, z kupionym biletem.", rysunek: "pociag", cel: "Stazione di Bergamo" },
       { od: "9:15", do: "11:00", dalej: "Pasaż zaczyna się przy placu, 3 min pieszo.", tytul: "Duomo", opis: "Najpierw tarasy, zanim zrobi się tłoczno, potem wnętrze katedry.", id: "duomo" },
       { od: "11:05", do: "11:50", dalej: "Komunikacją miejską około 30 min. Zostaje chwila zapasu.", tytul: "Galleria i La Scala", opis: "Przejdź pasażem pod szklanym dachem na plac przed operą.", id: "galleria" },
-      { od: "12:30", do: "14:10", dalej: "Komunikacją miejską około 40 min. To najważniejsza godzina dnia, więc nie wychodź później.", kiedy: "Obiad", tytul: "Risotto u Masuellego", opis: "W niedzielę trattoria działa tylko od 12:30 do 14:30. Zarezerwuj stolik na 12:30.", danie: "Risotto alla milanese" },
-      { od: "15:00", do: "15:50", dalej: "Około 10 min pieszo.", tytul: "Ostatnia Wieczerza", opis: "Kup bilet na 15:30 i bądź pół godziny wcześniej. Spóźnionych nie wpuszczają.", id: "wieczerza" },
-      { od: "16:00", do: "16:45", dalej: "Metro M2 do Porta Genova i spacer, razem około 20 min.", tytul: "Sant’Ambrogio", opis: "W niedzielę zwiedzanie tylko od 15 do 17.", id: "ambrogio" },
+      { od: "12:30", do: "14:10", dalej: "Komunikacją miejską około 40 min.", kiedy: "Obiad", tytul: "Risotto u Masuellego", opis: "W niedzielę trattoria działa tylko od 12:30 do 14:30. Zarezerwuj stolik na 12:30.", danie: "Risotto alla milanese" },
+      { od: "14:50", do: "16:00", dalej: "Około 15 min pieszo.", tytul: "Castello Sforzesco", opis: "Dziedzińce zamku i Pietà Rondanini, ostatnia rzeźba Michała Anioła. Muzea są w niedzielę czynne do 17:30.", id: "castello", bilet: true },
+      { od: "16:15", do: "16:45", dalej: "Metro M2 do Porta Genova i spacer, razem około 20 min.", tytul: "Sant’Ambrogio", opis: "W niedzielę zwiedzanie tylko od 15 do 17.", id: "ambrogio" },
       { od: "17:05", do: "19:15", dalej: "Metro M2 z Porta Genova na Centrale, z dojściem około 30 min.", tytul: "Navigli", opis: "Zachód słońca i kolacja nad wodą. W ostatnią niedzielę miesiąca do 18:30 trwa tu targ antyków.", id: "navigli" },
       { od: "19:45", do: "20:04", odjazd: true, dalej: "W Bergamo jesteś około 20:53.", tytul: "Pociąg do Bergamo", opis: "Z dworca Milano Centrale. Na koniec dnia masz jeszcze kwadrans zapasu.", rysunek: "pociag", cel: "Milano Centrale" } ] },
     { dzien: "Poniedziałek", tytul: "Jezioro Como", wstep: "Muzea w Mediolanie są zamknięte, więc jedziemy nad wodę.",
@@ -117,9 +117,9 @@ const PLANY = [
       { od: "14:30", do: "16:15", dalej: "Około 15 min pieszo.", tytul: "Pinacoteca di Brera", opis: "Zarezerwuj wejście na 14:30. W poniedziałek zamknięte.", id: "brera" },
       { od: "16:30", do: "17:15", dalej: "Przez Parco Sempione, około 15 min pieszo.", tytul: "Castello Sforzesco", opis: "Dziedzińce zamku są bezpłatne.", id: "castello" },
       { od: "17:30", kiedy: "Aperitivo", tytul: "Arco della Pace", opis: "Drink z przekąskami przy łuku.", id: "sempione" } ] },
-    { dzien: "Dzień drugi", tytul: "Leonardo i kanały", wstep: "Rano mistrz, wieczorem woda.", kroki: [
-      { od: "9:00", do: "9:50", dalej: "Około 10 min pieszo.", tytul: "Ostatnia Wieczerza", opis: "Kup bilet na 9:30 i bądź pół godziny wcześniej. W poniedziałek zamknięte.", id: "wieczerza" },
-      { od: "10:05", do: "11:00", dalej: "Metrem i pieszo około 20 min.", tytul: "Sant’Ambrogio", opis: "Od poniedziałku do soboty zwiedzanie od 10 do 12 i od 14:30 do 18.", id: "ambrogio" },
+    { dzien: "Dzień drugi", tytul: "Opera i kanały", wstep: "Rano La Scala, wieczorem woda.", kroki: [
+      { od: "9:30", do: "10:15", dalej: "Metrem i pieszo około 25 min.", tytul: "Muzeum La Scali", opis: "Kostiumy, instrumenty i widok na widownię z lóż, jeśli nie trwa próba.", id: "scala", bilet: true },
+      { od: "10:40", do: "11:10", dalej: "Metrem i pieszo około 20 min.", tytul: "Sant’Ambrogio", opis: "Od poniedziałku do soboty zwiedzanie od 10 do 12 i od 14:30 do 18.", id: "ambrogio" },
       { od: "11:30", do: "12:15", dalej: "Metrem i pieszo około 25 min.", kiedy: "Obiad", tytul: "Panzerotto", opis: "Coś szybkiego do ręki, przy Duomo. W niedzielę zamknięte.", danie: "Panzerotto" },
       { od: "12:45", do: "15:45", dalej: "Metro M2 z Garibaldi FS do Porta Genova, z dojściem około 30 min.", tytul: "Porta Nuova", opis: "Bosco Verticale i dzielnica Isola.", id: "portanuova" },
       { od: "16:15", kiedy: "Wieczór", tytul: "Navigli", opis: "Kanały o zachodzie słońca.", id: "navigli" } ] } ] }
@@ -247,7 +247,6 @@ const ROZMOWKI = [
 // Lista przed wyjazdem, ułożona pod plan „Trzy dni z Bergamo”. „id” zapisuje się w telefonie, więc go nie zmieniaj.
 const PRZED = [
   { kiedy: "Jak najszybciej", rzeczy: [
-    { id: "wieczerza", co: "Bilety na Ostatnią Wieczerzę", opis: "Na niedzielę, najlepiej na 15:30. 25 € od osoby. Znikają najszybciej.", linki: [["Kup bilety", "https://lastsupper.shop/en/"]] },
     { id: "ekuz", co: "Karty EKUZ", opis: "Po jednej dla każdej osoby, bezpłatnie z NFZ.", linki: [["Jak złożyć wniosek", "https://www.nfz.gov.pl/dla-pacjenta/nasze-zdrowie-w-ue/leczenie-w-krajach-unii-europejskiej-i-efta/wypoczynek-w-panstwach-czlonkowskich-ueefta-ekuz/"]] },
     { id: "dokumenty", co: "Dowód osobisty lub paszport", opis: "Sprawdź datę ważności. mObywatel za granicą nie wystarczy." } ] },
   { kiedy: "Tydzień lub dwa wcześniej", rzeczy: [

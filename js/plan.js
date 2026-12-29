@@ -21,9 +21,10 @@
     return `<a href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(k.cel)}" target="_blank" rel="noopener">Pokaż trasę</a>`;
   };
 
+  const napis = b => b.stan === "opcja" ? esc(b.linki[0][0]) : "Zarezerwuj bilet";
   const rezerwuj = k => {
     const b = k.id && MIEJSCA.find(m => m.id === k.id)?.bilet;
-    return b && b.stan !== "opcja" ? `<a class="rezerwuj" href="${esc(b.linki[0][1])}" target="_blank" rel="noopener" aria-label="Zarezerwuj bilet: ${esc(k.tytul)}">Zarezerwuj bilet</a>` : "";
+    return b && (b.stan !== "opcja" || k.bilet) ? `<a class="rezerwuj" href="${esc(b.linki[0][1])}" target="_blank" rel="noopener" aria-label="${napis(b)}: ${esc(k.tytul)}">${napis(b)}</a>` : "";
   };
   const pora = k => (k.od ? `<time>${k.od}</time>${k.do ? ` do <time>${k.do}</time>` : ""}` : "") + (k.od && k.kiedy ? ", " : "") + (k.od ? esc(k.kiedy || "").toLowerCase() : esc(k.kiedy || ""));
   const dalej = k => k.dalej ? `<p class="dalej"><span class="godzina"><span class="tylko-czytnik">${k.odjazd ? "Odjazd" : "Wyjdź"} o </span>${k.do}</span><span><b aria-hidden="true">${k.odjazd ? "Odjazd." : "Wyjdź."}</b> ${esc(k.dalej)}</span></p>` : "";
