@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#8fb7ae"/><path d="M0 380h800v220H0z" fill="#c9683f"/><path d="M0 380h800v10H0z" fill="#a84e2b"/>
+<path d="M0 0h800v70q-40 44-80 0-40 44-80 0-40 44-80 0-40 44-80 0-40 44-80 0-40 44-80 0-40 44-80 0-40 44-80 0-40 44-80 0-40 44-80 0z" fill="#fff4dc"/>
+<path d="M340 520h120l34 34H306z" fill="#e2d3b4"/><ellipse cx="400" cy="506" rx="292" ry="40" fill="#8b3f22" opacity=".25"/>
+<ellipse cx="400" cy="478" rx="286" ry="46" fill="#fffaf0"/><ellipse cx="400" cy="472" rx="250" ry="34" fill="#efe2c6"/>
+<path d="M176 330C168 400 178 456 196 470c48 24 360 24 408 0 18-14 28-70 20-140z" fill="#c98534"/>
+<path d="M224 360c-6 50 2 96 14 116M296 376c-4 48 0 88 6 110M400 380v110M504 376c4 48 0 88-6 110M576 360c6 50-2 96-14 116" stroke="#a5661f" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse cx="400" cy="326" rx="224" ry="74" fill="#e0a552"/>
+<path d="M178 318c8-46 104-72 222-72s214 26 222 72c4 26-20 30-34 48-16 20-34-2-54 14-22 18-36-4-60 8-26 14-46-6-74 2-30 8-46-10-74-2-26 8-36-16-58-8-24 8-34-18-52-20-22-4-42-20-38-42z" fill="#fffaf0"/>
+<ellipse cx="400" cy="306" rx="78" ry="24" fill="#a5661f"/><ellipse cx="400" cy="313" rx="62" ry="15" fill="#7d4615"/>
+<g><path d="M262 300l26-10 14 16-26 12z" fill="#f2b22e"/><path d="M514 288l28 4-4 18-28-4z" fill="#f2b22e"/><path d="M344 356l26-6 8 16-26 8z" fill="#f2b22e"/><circle cx="318" cy="276" r="12" fill="#e5762c"/><circle cx="480" cy="352" r="12" fill="#e5762c"/><circle cx="566" cy="326" r="11" fill="#e5762c"/><circle cx="238" cy="330" r="11" fill="#e5762c"/></g>
+</svg>

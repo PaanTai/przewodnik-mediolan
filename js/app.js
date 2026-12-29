@@ -45,12 +45,16 @@
   $("#lista-dzielnic").innerHTML = DZIELNICE.map(d =>
     `<li><h3>${esc(d.nazwa)} <small>${esc(d.dla)}</small></h3><p>${esc(d.opis)}</p></li>`).join("");
 
-  $("#dania").innerHTML = JEDZENIE.map(d => `
-    <li>${d.zdjecie ? `<figure><img src="img/jedzenie/${esc(d.zdjecie)}" alt="${esc(d.nazwa)}" width="800" height="600" loading="lazy">
-        <figcaption>Fot. ${zewn("https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(d.plik), esc(d.autor))}, ${esc(d.licencja)}</figcaption></figure>` : `<div class="bez-zdjecia" lang="it" aria-hidden="true">${esc(d.nazwa)}</div>`}
+  const danie = d => `
+    <li data-danie="${esc(d.nazwa)}">${d.zdjecie ? `<figure><img src="img/jedzenie/${esc(d.zdjecie)}" alt="${esc(d.nazwa)}" width="800" height="600" loading="lazy">
+        <figcaption>${d.plik ? `Fot. ${zewn("https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(d.plik), esc(d.autor))}, ${esc(d.licencja)}` : "Rysunek"}</figcaption></figure>` : `<div class="bez-zdjecia" lang="it" aria-hidden="true">${esc(d.nazwa)}</div>`}
       <h3 lang="it">${esc(d.nazwa)}</h3><p>${esc(d.opis)}</p>
       <div class="lokal"><h4 lang="it">${esc(d.lokal)}</h4><p lang="it">${esc(d.adres)}</p><p>${esc(d.kiedy)}</p>
-        <p class="linki">${zewn(trasa(d.lokal + ", " + d.adres + ", Milano"), "Jak dojechać")}${zewn(mapy(d.lokal + ", " + d.adres + ", Milano"), "Pokaż na mapie")}</p></div></li>`).join("");
+        <p class="linki">${zewn(trasa(d.lokal + ", " + d.adres + ", " + (d.miasto || "Milano")), "Jak dojechać")}${zewn(mapy(d.lokal + ", " + d.adres + ", " + (d.miasto || "Milano")), "Pokaż na mapie")}</p></div></li>`;
+
+  const zMiasta = bergamo => JEDZENIE.filter(d => (d.miasto === "Bergamo") === bergamo).map(danie).join("");
+  $("#dania").innerHTML = zMiasta(false);
+  $("#dania-bergamo").innerHTML = zMiasta(true);
 
   // Mapa okolicy
   const pin = (o, klasa) => {

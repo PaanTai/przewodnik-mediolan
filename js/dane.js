@@ -90,13 +90,13 @@ const PLANY = [
       { kiedy: "8:02", tytul: "Pociąg nad jezioro", opis: "Przesiadka na Milano Centrale do Como San Giovanni.", rysunek: "pociag", cel: "Stazione di Bergamo" },
       { kiedy: "Przed południem", tytul: "Como", opis: "Marmurowa katedra i promenada nad jeziorem.", id: "como", rysunek: "como" },
       { kiedy: "Po południu", tytul: "Kolejka do Brunate", opis: "Siedem minut na punkt widokowy. Po zimowym przeglądzie rusza 1 marca 2027.", rysunek: "brunate", cel: "Funicolare Como Brunate" },
-      { kiedy: "Wieczór", tytul: "Casoncelli w Bergamo", opis: "Osteria D’Ambrosio „Da Giuliana”, Via Broseta 58. W poniedziałek otwarta, płatność tylko gotówką.", rysunek: "casoncelli", cel: "Osteria D’Ambrosio Da Giuliana, Via Broseta 58, Bergamo" } ] },
+      { kiedy: "Wieczór", tytul: "Casoncelli w Bergamo", opis: "Trattoria D’Ambrosio da Giuliana, Via Broseta 58. W poniedziałek otwarta, płatność tylko gotówką.", danie: "Casoncelli" } ] },
     { dzien: "Wtorek", tytul: "Bergamo", wstep: "Górne Miasto bez pośpiechu i bez dojazdów.",
       powrot: "Wyjeżdżasz późno? Zamiast tego wróć do Mediolanu na Pinakotekę Brera i Porta Nuova.", kroki: [
       { kiedy: "Rano", tytul: "Città Alta", opis: "Kolejką na górę, potem Piazza Vecchia i dzwonnica Campanone, czynna od 10.", id: "bergamo", rysunek: "bergamo" },
       { kiedy: "Przed południem", tytul: "Santa Maria Maggiore", opis: "Bazylika i kaplica Colleoni obok. Kaplica ma przerwę od 12:30 do 14.", rysunek: "colleoni", cel: "Cappella Colleoni, Bergamo" },
-      { kiedy: "Obiad", tytul: "Trattoria La Colombina", opis: "Via Borgo Canale 12. Zarezerwuj stolik kilka dni wcześniej.", rysunek: "casoncelli", cel: "Trattoria La Colombina, Via Borgo Canale 12, Bergamo" },
-      { kiedy: "Po południu", tytul: "Lody i weneckie mury", opis: "Stracciatella w La Marianna przy Colle Aperto, a potem spacer po murach.", rysunek: "lody", cel: "La Marianna, Largo Colle Aperto 4, Bergamo" } ] } ] },
+      { kiedy: "Obiad", tytul: "Trattoria La Colombina", opis: "Via Borgo Canale 12. Zarezerwuj stolik kilka dni wcześniej.", danie: "Polenta e formaggio", rysunek: "casoncelli" },
+      { kiedy: "Po południu", tytul: "Lody i weneckie mury", opis: "Stracciatella w La Marianna przy Colle Aperto, a potem spacer po murach.", danie: "Gelato stracciatella" } ] } ] },
   { id: "mediolan", nazwa: "Dwa dni w Mediolanie", dni: [
     { dzien: "Dzień pierwszy", tytul: "Centrum", wstep: "Klasyka na piechotę, od katedry po park.", kroki: [
       { kiedy: "Rano", tytul: "Duomo", opis: "Katedra i tarasy, zanim zrobi się tłoczno.", id: "duomo" },
@@ -147,7 +147,25 @@ const JEDZENIE = [
     zdjecie: "michetta.jpg", autor: "Yorick39", licencja: "CC BY-SA 3.0", plik: "Micchetta_(Milano).jpg" },
   { nazwa: "Panettone", opis: "Wysoka bożonarodzeniowa babka, która narodziła się w Mediolanie.",
     lokal: "Pasticceria Cucchi", adres: "Corso Genova 1", kiedy: "Cukiernia z 1936 roku. Panettone piecze przez cały rok.",
-    zdjecie: "panettone.jpg", autor: "Nicola", licencja: "CC BY 2.0", plik: "Panettone_-_Nicolettone_2017_-_IMG_7092_(31752504105).jpg" }
+    zdjecie: "panettone.jpg", autor: "Nicola", licencja: "CC BY 2.0", plik: "Panettone_-_Nicolettone_2017_-_IMG_7092_(31752504105).jpg" },
+  { miasto: "Bergamo", nazwa: "Casoncelli", opis: "Pierożki z mięsnym farszem, polane masłem z szałwią i boczkiem. Najważniejsze danie Bergamo.",
+    lokal: "Trattoria D’Ambrosio da Giuliana", adres: "Via Broseta 58", kiedy: "Od poniedziałku do piątku obiad i kolacja, w sobotę tylko kolacja, w niedzielę zamknięte. Płatność gotówką.",
+    zdjecie: "casoncelli.jpg", autor: "Sciking", licencja: "CC BY-SA 4.0", plik: "Casonsei.jpg" },
+  { miasto: "Bergamo", nazwa: "Polenta e formaggio", opis: "Gorąca polenta z roztopionym serem Taleggio. Spróbuj też wersji taragna, ciemniejszej, z mąką gryczaną.",
+    lokal: "Antica Trattoria La Colombina", adres: "Via Borgo Canale 12", kiedy: "Obiad i kolacja od wtorku do niedzieli, w poniedziałek zamknięte. Zarezerwuj kilka dni wcześniej.",
+    zdjecie: "polenta.jpg", autor: "philip.mallis", licencja: "CC BY-SA 2.0", plik: "Polenta_with_melted_taleggio,_Bergamo.jpg" },
+  { miasto: "Bergamo", nazwa: "Formai de Mut", opis: "Górski ser z doliny Brembana. Zamów deskę miejscowych serów i salami do kieliszka wina.",
+    lokal: "Vineria Cozzi", adres: "Via Bartolomeo Colleoni 22", kiedy: "Winiarnia w Górnym Mieście. Obiad i kolacja, w środę zamknięte.",
+    zdjecie: "formai.jpg", autor: "MOs810", licencja: "CC BY-SA 3.0", plik: "Formai_de_mut.jpg" },
+  { miasto: "Bergamo", nazwa: "Gelato stracciatella", opis: "Śmietankowe lody z kawałkami czekolady. Wymyślił je w 1961 roku Enrico Panattoni, właśnie w tym lokalu.",
+    lokal: "La Marianna", adres: "Largo Colle Aperto 4", kiedy: "Przy bramie Sant’Alessandro. Otwarta codziennie od rana.",
+    zdjecie: "stracciatella.jpg", autor: "BeaC", licencja: "CC BY-SA 4.0", plik: "Cono_LaStracciatellailgelatodiBergamo.jpg" },
+  { miasto: "Bergamo", nazwa: "Polenta e osei", opis: "Biszkopt z kremem w żółtym marcepanie, który udaje polentę, z ptaszkami na wierzchu.",
+    lokal: "Pasticceria Cavour 1880", adres: "Via Gombito 7", kiedy: "Od czwartku do wtorku, 7:30–19. W środę zamknięte.",
+    zdjecie: "osei.jpg", autor: "Mike Rosenberg", licencja: "CC BY 2.0", plik: "Polenta_e_osei_(dolce).jpg" },
+  { miasto: "Bergamo", nazwa: "Torta Donizetti", opis: "Maślana babka z kandyzowanym ananasem i morelą. Powstała w 1948 roku na cześć kompozytora z Bergamo.",
+    lokal: "Balzer", adres: "Via Portici Sentierone 41", kiedy: "W Dolnym Mieście, naprzeciw teatru Donizettiego. Otwarty codziennie od rana do wieczora.",
+    zdjecie: "torta-donizetti.svg", autor: "", licencja: "", plik: "" }
 ];
 
 // szer/dl i promien: jak w MIEJSCA (bez promienia przyjmujemy 1500 m od centrum)

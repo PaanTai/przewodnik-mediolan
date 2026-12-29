@@ -6,7 +6,7 @@
   let plan = 0, dzien = 0, ostatni = null, skok = 0;
 
   const kadr = k => {
-    const d = k.danie && JEDZENIE.find(x => x.nazwa === k.danie);
+    const d = k.danie && !k.rysunek && JEDZENIE.find(x => x.nazwa === k.danie);
     return `<span class="kadr" aria-hidden="true">${d ? `<img src="img/jedzenie/${esc(d.zdjecie)}" alt="" loading="lazy">`
       : `<svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">${RYSUNKI[k.rysunek || k.id] || RYSUNKI.domyslny}</svg>`}</span>`;
   };
@@ -48,7 +48,7 @@
     if (c) c.style.viewTransitionName = "";
   };
   const gdzie = k => {
-    if (k.danie) return [...document.querySelectorAll("#dania > li")][JEDZENIE.findIndex(x => x.nazwa === k.danie)];
+    if (k.danie) return $(`#jedzenie [data-danie="${k.danie}"]`);
     if (OKOLICA.some(o => o.id === k.id)) return $("#cel");
     return $(`#lista-miejsc [data-miejsce="${k.id}"]`);
   };
