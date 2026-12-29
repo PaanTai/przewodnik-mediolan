@@ -15,6 +15,9 @@
     return `<a href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(k.cel)}" target="_blank" rel="noopener">Pokaż trasę</a>`;
   };
 
+  const pora = k => (k.od ? `<time>${k.od}</time>${k.do ? ` do <time>${k.do}</time>` : ""}` : "") + (k.od && k.kiedy ? ", " : "") + (k.od ? esc(k.kiedy || "").toLowerCase() : esc(k.kiedy || ""));
+  const dalej = k => k.dalej ? `<p class="dalej"><span class="godzina"><span class="tylko-czytnik">${k.odjazd ? "Odjazd" : "Wyjdź"} o </span>${k.do}</span><span><b aria-hidden="true">${k.odjazd ? "Odjazd." : "Wyjdź."}</b> ${esc(k.dalej)}</span></p>` : "";
+
   const rysuj = (kierunek = 1) => {
     const p = PLANY[plan], d = p.dni[dzien], nast = p.dni[dzien + 1];
     $("#wybor-planu").innerHTML = PLANY.map((x, i) => `<button type="button" data-plan="${i}" aria-pressed="${i === plan}">${esc(x.nazwa)}</button>`).join("");
@@ -24,8 +27,9 @@
     pole.style.setProperty("--kier", kierunek);
     pole.innerHTML = `<p class="wstep">${esc(d.wstep)}</p>
       <ol class="trasa-dnia">${d.kroki.map((k, i) => `<li style="--i:${i}" data-nr="${i}" class="${k.id && Zwiedzone.ma(k.id) ? "byl" : ""}">${kadr(k)}
-        <div><p class="pora">${esc(k.kiedy)}</p><h3>${esc(k.tytul)}</h3><p>${esc(k.opis)}</p>${przycisk(k)}</div></li>`).join("")}</ol>
+        <div><p class="pora">${pora(k)}</p><h3>${esc(k.tytul)}</h3><p>${esc(k.opis)}</p>${przycisk(k)}</div>${dalej(k)}</li>`).join("")}</ol>
       ${d.powrot ? `<p class="powrot">${esc(d.powrot)}</p>` : ""}
+      ${p.uwaga ? `<p class="uwaga">${esc(p.uwaga)}</p>` : ""}
       ${nast ? `<button type="button" class="nastepny" data-dzien="${dzien + 1}">Następny dzień: ${esc(nast.tytul)}</button>` : ""}`;
     dispatchEvent(new Event("scroll"));
   };

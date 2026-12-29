@@ -73,44 +73,48 @@ const MIEJSCA = [
 //   danie: nazwa z listy JEDZENIE (przeniesie do dania),
 //   cel: adres dla Map Google, gdy miejsca nie ma na stronie.
 // rysunek: nazwa z rysunki.js, gdy nie ma id ani dania.
+// od, do: godzina przyjścia i wyjścia; dalej: jak i ile się jedzie do następnego przystanku
+// odjazd: true, gdy „do” to godzina odjazdu pociągu, a nie wyjścia
 const PLANY = [
   // Ułożony pod dni zamknięcia: w poniedziałek muzea są nieczynne
-  { id: "bergamo", nazwa: "Trzy dni z Bergamo", dni: [
+  { id: "bergamo", nazwa: "Trzy dni z Bergamo", uwaga: "Godziny pociągów pochodzą z rozkładu z grudnia 2026. Sprawdź je dzień wcześniej, bo mogą się zmienić.", dni: [
     { dzien: "Niedziela", tytul: "Mediolan", wstep: "Katedra, Leonardo i wieczór nad kanałami.",
-      powrot: "Pociągi do Bergamo odjeżdżają z Milano Centrale cztery minuty po pełnej godzinie. Ostatnie o 22:04 i 0:04.", kroki: [
-      { kiedy: "8:02", tytul: "Pociąg do Mediolanu", opis: "Z Bergamo prosto na Milano Centrale, przyjazd o 8:51.", rysunek: "pociag", cel: "Stazione di Bergamo" },
-      { kiedy: "Rano", tytul: "Duomo", opis: "Najpierw tarasy, zanim zrobi się tłoczno.", id: "duomo" },
-      { kiedy: "Przed południem", tytul: "Galleria i La Scala", opis: "Przejdź pasażem pod szklanym dachem na plac przed operą.", id: "galleria" },
-      { kiedy: "Obiad", tytul: "Risotto u Masuellego", opis: "W niedzielę trattoria działa tylko w porze obiadu.", danie: "Risotto alla milanese" },
-      { kiedy: "Po południu", tytul: "Ostatnia Wieczerza", opis: "Tylko z biletem kupionym wcześniej. Bądź 30 minut przed czasem.", id: "wieczerza" },
-      { kiedy: "Potem", tytul: "Sant’Ambrogio", opis: "Kilkanaście minut spacerem, spokojny dziedziniec z arkadami.", id: "ambrogio" },
-      { kiedy: "Pod wieczór", tytul: "Navigli", opis: "W ostatnią niedzielę miesiąca zacznij dzień od nich, bo stoi tam targ antyków.", id: "navigli" } ] },
+      powrot: "Spóźnisz się na 20:04? Następne pociągi do Bergamo odjeżdżają cztery minuty po każdej pełnej godzinie, ostatnie o 22:04 i 0:04.", kroki: [
+      { od: "7:50", do: "8:02", odjazd: true, dalej: "O 8:51 jesteś na Milano Centrale. Potem metro M3 do stacji Duomo, około 15 min.", tytul: "Pociąg do Mediolanu", opis: "Bądź na dworcu w Bergamo 10 minut wcześniej, z kupionym biletem.", rysunek: "pociag", cel: "Stazione di Bergamo" },
+      { od: "9:15", do: "11:00", dalej: "Pasaż zaczyna się przy placu, 3 min pieszo.", tytul: "Duomo", opis: "Najpierw tarasy, zanim zrobi się tłoczno, potem wnętrze katedry.", id: "duomo" },
+      { od: "11:05", do: "11:50", dalej: "Komunikacją miejską około 30 min. Zostaje chwila zapasu.", tytul: "Galleria i La Scala", opis: "Przejdź pasażem pod szklanym dachem na plac przed operą.", id: "galleria" },
+      { od: "12:30", do: "14:10", dalej: "Komunikacją miejską około 40 min. To najważniejsza godzina dnia, więc nie wychodź później.", kiedy: "Obiad", tytul: "Risotto u Masuellego", opis: "W niedzielę trattoria działa tylko od 12:30 do 14:30. Zarezerwuj stolik na 12:30.", danie: "Risotto alla milanese" },
+      { od: "15:00", do: "15:50", dalej: "Około 10 min pieszo.", tytul: "Ostatnia Wieczerza", opis: "Kup bilet na 15:30 i bądź pół godziny wcześniej. Spóźnionych nie wpuszczają.", id: "wieczerza" },
+      { od: "16:00", do: "16:45", dalej: "Metro M2 do Porta Genova i spacer, razem około 20 min.", tytul: "Sant’Ambrogio", opis: "W niedzielę zwiedzanie tylko od 15 do 17.", id: "ambrogio" },
+      { od: "17:05", do: "19:15", dalej: "Metro M2 z Porta Genova na Centrale, z dojściem około 30 min.", tytul: "Navigli", opis: "Zachód słońca i kolacja nad wodą. W ostatnią niedzielę miesiąca do 18:30 trwa tu targ antyków.", id: "navigli" },
+      { od: "19:45", do: "20:04", odjazd: true, dalej: "W Bergamo jesteś około 20:53.", tytul: "Pociąg do Bergamo", opis: "Z dworca Milano Centrale. Na koniec dnia masz jeszcze kwadrans zapasu.", rysunek: "pociag", cel: "Milano Centrale" } ] },
     { dzien: "Poniedziałek", tytul: "Jezioro Como", wstep: "Muzea w Mediolanie są zamknięte, więc jedziemy nad wodę.",
-      powrot: "Z Como San Giovanni wracasz przez Milano Centrale. Licz około 2 godzin.", kroki: [
-      { kiedy: "8:02", tytul: "Pociąg nad jezioro", opis: "Przesiadka na Milano Centrale do Como San Giovanni.", rysunek: "pociag", cel: "Stazione di Bergamo" },
-      { kiedy: "Przed południem", tytul: "Como", opis: "Marmurowa katedra i promenada nad jeziorem.", id: "como", rysunek: "como" },
-      { kiedy: "Po południu", tytul: "Kolejka do Brunate", opis: "Siedem minut na punkt widokowy. Po zimowym przeglądzie rusza 1 marca 2027.", rysunek: "brunate", cel: "Funicolare Como Brunate" },
-      { kiedy: "Wieczór", tytul: "Casoncelli w Bergamo", opis: "Trattoria D’Ambrosio da Giuliana, Via Broseta 58. W poniedziałek otwarta, płatność tylko gotówką.", danie: "Casoncelli" } ] },
+      powrot: "Spóźnisz się na 16:36? Kolejne pociągi do Milano Centrale odjeżdżają o 17:36 i 18:36. Wtedy przesuń kolację o godzinę.", kroki: [
+      { od: "7:50", do: "8:02", odjazd: true, dalej: "O 8:51 przesiadka na Milano Centrale. Pociąg RE80 do Como odjeżdża o 9:44 i dojeżdża o 10:23.", tytul: "Pociąg nad jezioro", opis: "Między pociągami masz prawie godzinę, w sam raz na śniadanie na dworcu.", rysunek: "pociag", cel: "Stazione di Bergamo" },
+      { od: "10:40", do: "13:45", dalej: "Promenadą do dolnej stacji kolejki, około 10 min pieszo.", tytul: "Como", opis: "Marmurowa katedra, w poniedziałek otwarta dla zwiedzających od 10:30 do 17:30, promenada i obiad.", id: "como", rysunek: "como" },
+      { od: "14:00", do: "15:45", dalej: "Kolejką na dół 7 min, potem około 25 min pieszo na dworzec San Giovanni.", tytul: "Kolejka do Brunate", opis: "Kursuje co 15 minut i wjeżdża na punkt widokowy. Po zimowym przeglądzie rusza 1 marca 2027.", rysunek: "brunate", cel: "Funicolare Como Brunate" },
+      { od: "16:20", do: "16:36", odjazd: true, dalej: "O 17:16 przesiadka na Milano Centrale. Pociąg o 18:04 dojeżdża do Bergamo około 18:53. Do trattorii idzie się stamtąd około 20 min.", tytul: "Pociąg powrotny", opis: "Z dworca Como San Giovanni do Milano Centrale.", rysunek: "pociag", cel: "Como San Giovanni" },
+      { od: "19:30", kiedy: "Kolacja", tytul: "Casoncelli w Bergamo", opis: "Trattoria D’Ambrosio da Giuliana, Via Broseta 58. Kuchnia rusza o 19:30, płatność tylko gotówką.", danie: "Casoncelli" } ] },
     { dzien: "Wtorek", tytul: "Bergamo", wstep: "Górne Miasto bez pośpiechu i bez dojazdów.",
       powrot: "Wyjeżdżasz późno? Zamiast tego wróć do Mediolanu na Pinakotekę Brera i Porta Nuova.", kroki: [
-      { kiedy: "Rano", tytul: "Città Alta", opis: "Kolejką na górę, potem Piazza Vecchia i dzwonnica Campanone, czynna od 10.", id: "bergamo", rysunek: "bergamo" },
-      { kiedy: "Przed południem", tytul: "Santa Maria Maggiore", opis: "Bazylika i kaplica Colleoni obok. Kaplica ma przerwę od 12:30 do 14.", rysunek: "colleoni", cel: "Cappella Colleoni, Bergamo" },
-      { kiedy: "Obiad", tytul: "Trattoria La Colombina", opis: "Via Borgo Canale 12. Zarezerwuj stolik kilka dni wcześniej.", danie: "Polenta e formaggio", rysunek: "casoncelli" },
-      { kiedy: "Po południu", tytul: "Lody i weneckie mury", opis: "Stracciatella w La Marianna przy Colle Aperto, a potem spacer po murach.", danie: "Gelato stracciatella" } ] } ] },
+      { od: "9:30", do: "11:00", dalej: "Dwie minuty pieszo, przez łuk pod ratuszem.", tytul: "Città Alta", opis: "Z Dolnego Miasta wyrusz około 9:10 i wjedź kolejką. Najpierw Piazza Vecchia, a o 10 otwiera się dzwonnica Campanone.", id: "bergamo", rysunek: "bergamo" },
+      { od: "11:05", do: "12:25", dalej: "Około 15 min pieszo przez Górne Miasto.", tytul: "Santa Maria Maggiore", opis: "Zacznij od kaplicy Colleoni obok, bo o 12:30 zamyka się na przerwę. Bazylika jest otwarta od 9 do 18.", rysunek: "colleoni", cel: "Cappella Colleoni, Bergamo" },
+      { od: "12:45", do: "14:15", dalej: "Około 5 min pieszo.", kiedy: "Obiad", tytul: "Trattoria La Colombina", opis: "Via Borgo Canale 12. Zarezerwuj stolik na 12:45 kilka dni wcześniej.", danie: "Polenta e formaggio", rysunek: "casoncelli" },
+      { od: "14:20", do: "16:00", dalej: "Z Colle Aperto zjedziesz autobusem linii 1 pod dworzec. Na lotnisko dolicz z dworca około 20 min.", tytul: "Lody i weneckie mury", opis: "Stracciatella w La Marianna przy Colle Aperto, a potem spacer po murach.", danie: "Gelato stracciatella" } ] } ] },
   { id: "mediolan", nazwa: "Dwa dni w Mediolanie", dni: [
     { dzien: "Dzień pierwszy", tytul: "Centrum", wstep: "Klasyka na piechotę, od katedry po park.", kroki: [
-      { kiedy: "Rano", tytul: "Duomo", opis: "Katedra i tarasy, zanim zrobi się tłoczno.", id: "duomo" },
-      { kiedy: "Przed południem", tytul: "Galleria i La Scala", opis: "Przejdź pasażem na plac przed operą.", id: "galleria" },
-      { kiedy: "Obiad", tytul: "Risotto alla milanese", opis: "Złote od szafranu. Sprawdź, gdzie je zjeść.", danie: "Risotto alla milanese" },
-      { kiedy: "Po południu", tytul: "Pinacoteca di Brera", opis: "Mantegna, Rafael i Caravaggio, z rezerwacją.", id: "brera" },
-      { kiedy: "Potem", tytul: "Castello Sforzesco", opis: "Dziedzińce zamku są bezpłatne.", id: "castello" },
-      { kiedy: "Wieczór", tytul: "Arco della Pace", opis: "Przez Parco Sempione na aperitivo przy łuku.", id: "sempione" } ] },
+      { od: "9:00", do: "11:00", dalej: "Pasaż zaczyna się przy placu, 3 min pieszo.", tytul: "Duomo", opis: "Katedra i tarasy, zanim zrobi się tłoczno.", id: "duomo" },
+      { od: "11:05", do: "11:50", dalej: "Komunikacją miejską około 30 min.", tytul: "Galleria i La Scala", opis: "Przejdź pasażem na plac przed operą.", id: "galleria" },
+      { od: "12:30", do: "13:45", dalej: "Komunikacją miejską około 40 min.", kiedy: "Obiad", tytul: "Risotto alla milanese", opis: "Obiad od środy do niedzieli, 12:30–14:30. W poniedziałek i wtorek wybierz inny lokal.", danie: "Risotto alla milanese" },
+      { od: "14:30", do: "16:15", dalej: "Około 15 min pieszo.", tytul: "Pinacoteca di Brera", opis: "Zarezerwuj wejście na 14:30. W poniedziałek zamknięte.", id: "brera" },
+      { od: "16:30", do: "17:15", dalej: "Przez Parco Sempione, około 15 min pieszo.", tytul: "Castello Sforzesco", opis: "Dziedzińce zamku są bezpłatne.", id: "castello" },
+      { od: "17:30", kiedy: "Aperitivo", tytul: "Arco della Pace", opis: "Drink z przekąskami przy łuku.", id: "sempione" } ] },
     { dzien: "Dzień drugi", tytul: "Leonardo i kanały", wstep: "Rano mistrz, wieczorem woda.", kroki: [
-      { kiedy: "Rano", tytul: "Ostatnia Wieczerza", opis: "O godzinie z rezerwacji.", id: "wieczerza" },
-      { kiedy: "Przed południem", tytul: "Sant’Ambrogio", opis: "Kilkanaście minut spacerem.", id: "ambrogio" },
-      { kiedy: "Obiad", tytul: "Panzerotto", opis: "Coś szybkiego do ręki, przy Duomo.", danie: "Panzerotto" },
-      { kiedy: "Po południu", tytul: "Porta Nuova", opis: "Bosco Verticale i dzielnica Isola.", id: "portanuova" },
-      { kiedy: "Wieczór", tytul: "Navigli", opis: "Kanały o zachodzie słońca.", id: "navigli" } ] } ] }
+      { od: "9:00", do: "9:50", dalej: "Około 10 min pieszo.", tytul: "Ostatnia Wieczerza", opis: "Kup bilet na 9:30 i bądź pół godziny wcześniej. W poniedziałek zamknięte.", id: "wieczerza" },
+      { od: "10:05", do: "11:00", dalej: "Metrem i pieszo około 20 min.", tytul: "Sant’Ambrogio", opis: "Od poniedziałku do soboty zwiedzanie od 10 do 12 i od 14:30 do 18.", id: "ambrogio" },
+      { od: "11:30", do: "12:15", dalej: "Metrem i pieszo około 25 min.", kiedy: "Obiad", tytul: "Panzerotto", opis: "Coś szybkiego do ręki, przy Duomo. W niedzielę zamknięte.", danie: "Panzerotto" },
+      { od: "12:45", do: "15:45", dalej: "Metro M2 z Garibaldi FS do Porta Genova, z dojściem około 30 min.", tytul: "Porta Nuova", opis: "Bosco Verticale i dzielnica Isola.", id: "portanuova" },
+      { od: "16:15", kiedy: "Wieczór", tytul: "Navigli", opis: "Kanały o zachodzie słońca.", id: "navigli" } ] } ] }
 ];
 
 const DZIELNICE = [
